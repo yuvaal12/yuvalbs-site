@@ -141,6 +141,18 @@ var KEY='sidedoor.v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load()||{prefs:null,items:{},skipped:{},privacy:{hide:true,nofollow:true,updates:false,approve:true}};
+/* import from a private link: #import=<base64url JSON [{t,c,l,u,st,ap,fu}]> (stays in the hash, never sent to the server) */
+var IMPORTED=0;
+(function(){var m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/);if(!m)return;
+ try{var b64=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var arr=JSON.parse(new TextDecoder().decode(bytes));
+  arr.forEach(function(x){if(!x||!x.t||!x.c)return;var j={t:String(x.t),c:String(x.c),l:String(x.l||''),u:/^https:\/\//.test(x.u||'')?x.u:''};var id=idOf(j);var old=S.items[id]||{};
+   S.items[id]={j:j,st:x.st||'applied',ap:x.ap||old.ap||'',fu:x.fu||old.fu||'',at:old.at||(x.ap?x.ap+'T08:00:00Z':'2026-01-01T00:00:00Z')};IMPORTED++});
+  save();}catch(e){}
+ history.replaceState(null,'',location.pathname+location.search);})();
+addEventListener("hashchange",function(){if(/^#import=/.test(location.hash))location.reload()});
+
 
 /* ---------- helpers ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -327,7 +339,7 @@ function installAvail(){return !standalone()&&(deferred||isIOS())}
 function doInstall(){if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;render()})}else sheet('<h4>להוסיף למסך הבית</h4><p style="margin:0">באייפון: לוחצים על כפתור השיתוף <b>(הריבוע עם החץ)</b> בתחתית ספארי, ובוחרים <b>"הוסף למסך הבית"</b>.</p><div class="acts"><button class="b main" data-a="cancel">הבנתי</button></div>')}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 
-render();
+render();if(IMPORTED){setTimeout(function(){toast(IMPORTED+" הגשות נטענו ללוח");if(S.prefs)nav("board")},300)}
 })();
 </script>
 </body>
