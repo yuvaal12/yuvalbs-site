@@ -188,7 +188,7 @@ footer a{color:var(--ink)}
 <main id="top">
 <div class="hero"><div class="wrap">
   <div>
-    <div class="pill" id="liveBox" hidden><i class="dot"></i><b id="liveCount">0</b> משרות פתוחות בישראל היום</div>
+    <div class="pill" id="liveBox" hidden><i class="dot"></i><b id="liveCount">0</b> משרות פתוחות ב-<span id="liveCos">—</span> חברות הייטק</div>
     <h1><span class="l">הבוס</span><span class="l">לא צריך</span><span class="l"><span class="hl">לדעת.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 80 6, 200 4, 296 14"/></svg></span></span></h1>
     <p class="lede"><span class="en">Sidedoor</span> מוצא בשבילך משרות, מתאים את קורות החיים לכל אחת ומגיש. אתה רק מאשר בלחיצה בוואטסאפ.</p>
     <div class="ctas"><a class="btn" href="app/">לפתוח את האפליקציה <svg class="arr"><use href="#arrL"/></svg></a><a class="btn ghost" href="#how">איך זה עובד?</a></div>
@@ -203,8 +203,8 @@ footer a{color:var(--ink)}
 <div class="count" id="jobs"><div class="wrap"><div class="cbox rv">
   <div class="big" id="bigCount">—</div>
   <div>
-    <h2>משרות פתוחות בישראל, נכון להיום.</h2>
-    <p>כל בוקר אנחנו סורקים את לוחות הדרושים של חברות הייטק בישראל וסופרים כמה משרות פתוחות יש. מזה <span class="en">Sidedoor</span> בוחר את מה שמתאים לך.</p>
+    <h2>משרות פתוחות עכשיו ב-<span id="cosN">—</span> חברות הייטק בישראל.</h2>
+    <p>כל בוקר אנחנו סורקים את אתרי הדרושים של חברות הייטק ישראליות וסופרים כל משרה פתוחה. זה לא כל השוק, ואנחנו מוסיפים חברות כל הזמן. מזה <span class="en">Sidedoor</span> בוחר את מה שמתאים לך.</p>
     <small id="jobsMeta">המספר מתעדכן כל בוקר.</small>
   </div>
   <div class="mini"><b id="designCount">—</b><span>מהן בעיצוב ו-UX</span></div>
@@ -286,10 +286,10 @@ footer a{color:var(--ink)}
   function countUp(el,to){if(reduce){el.textContent=to;return}var t0=performance.now(),d=1400;(function f(t){var k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
   fetch('data/jobs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     if(!d||typeof d.count!=='number')return;
-    countUp(document.getElementById('liveCount'),d.count);document.getElementById('liveBox').hidden=false;
+    countUp(document.getElementById('liveCount'),d.count);document.getElementById('liveBox').hidden=false;document.getElementById('liveCos').textContent=d.companies;document.getElementById('cosN').textContent=d.companies;
     var started=false,band=document.getElementById('jobs');
     var bio=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;countUp(document.getElementById('bigCount'),d.count);countUp(document.getElementById('designCount'),d.design||0);bio.disconnect()}},{threshold:.4});bio.observe(band);
-    var dt=new Date(d.updated);document.getElementById('jobsMeta').textContent='מ-'+d.companies+' חברות הייטק עם לוחות דרושים פתוחים. עודכן ב-'+dt.toLocaleDateString('he-IL')+'.';
+    var dt=new Date(d.updated);document.getElementById('jobsMeta').textContent='עודכן ב-'+dt.toLocaleDateString('he-IL')+'.';
   }).catch(function(){});
   var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){document.querySelectorAll('#switches .tog[data-on]').forEach(function(t,i){setTimeout(function(){t.classList.add('on')},reduce?0:300+i*240)});sio.disconnect()}},{threshold:.4});
   sio.observe(document.getElementById('switches'));

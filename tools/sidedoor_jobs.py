@@ -1,9 +1,9 @@
 """Counts open jobs in Israel from public company job boards (Greenhouse, Lever, Ashby).
 Writes sidedoor/data/jobs.json. Runs daily from GitHub Actions."""
 import json, urllib.request, concurrent.futures as cf, datetime, re, pathlib
-GH = "wizinc riskified payoneer taboola similarweb catonetworks axonius transmitsecurity gongio appsflyer yotpo island orcasecurity jfrog forter connecteam via bigid duda fireblocks lightricks melio pagaya".split()
-LV = "walkme".split()
-ASH = "1password matia lemonade wonderful harmony lumana deel".split()
+GH = "apiiro appsflyer axonius bigid bringg catonetworks chainguard connecteam cymulate doitintl dreamgames duda encore fireblocks forter gongio hyperproof island jfrog lightrun nanit nice optimove pagaya payoneer riskified saltsecurity scaleops sentinellabs similarweb taboola transmitsecurity via wizinc yotpo zoominfo".split()
+LV = "cloudinary dreamgames walkme".split()
+ASH = "1password aim bounce doit finout harmonic harmony honeybook lemonade lumana matia moonactive oneschema orca paddle prompt redis sisense snappy snyk unit vio wonderful".split()
 CITIES = ['israel','tel aviv','tel-aviv','haifa','herzliya','jerusalem','petah','petach','ramat gan','yokneam','netanya','raanana',"ra'anana",'caesarea','beer sheva','rehovot','hod hasharon','kfar saba','givatayim','bnei brak','or yehuda','airport city','modiin','nazareth','karmiel','hadera','רמת גן','תל אביב','חיפה','ישראל']
 DESIGN = re.compile(r'design|ux|ui\b|ui/|product designer|creative|brand', re.I)
 def get(u):
@@ -13,7 +13,7 @@ def get(u):
     except Exception:
         return None
 def isr(text): t = text.lower(); return any(c in t for c in CITIES)
-NAMES = {'wizinc':'Wiz','riskified':'Riskified','payoneer':'Payoneer','taboola':'Taboola','similarweb':'Similarweb','catonetworks':'Cato Networks','axonius':'Axonius','transmitsecurity':'Transmit Security','gongio':'Gong','appsflyer':'AppsFlyer','yotpo':'Yotpo','island':'Island','orcasecurity':'Orca Security','jfrog':'JFrog','forter':'Forter','connecteam':'Connecteam','via':'Via','bigid':'BigID','duda':'Duda','fireblocks':'Fireblocks','lightricks':'Lightricks','melio':'Melio','pagaya':'Pagaya','walkme':'WalkMe','1password':'1Password','matia':'Matia','lemonade':'Lemonade','wonderful':'Wonderful','harmony':'Harmony','lumana':'Lumana','deel':'Deel'}
+NAMES = {'apiiro':'Apiiro','bringg':'Bringg','chainguard':'Chainguard','cymulate':'Cymulate','doitintl':'DoiT','doit':'DoiT','dreamgames':'Dream Games','encore':'Encore','finout':'Finout','harmonic':'Harmonic','honeybook':'HoneyBook','hyperproof':'Hyperproof','lightrun':'Lightrun','moonactive':'Moon Active','nanit':'Nanit','nice':'NICE','oneschema':'OneSchema','optimove':'Optimove','orca':'Orca Security','paddle':'Paddle','prompt':'Prompt Security','redis':'Redis','saltsecurity':'Salt Security','scaleops':'ScaleOps','sentinellabs':'SentinelOne','sisense':'Sisense','snappy':'Snappy','snyk':'Snyk','unit':'Unit','vio':'Vio','zoominfo':'ZoomInfo','cloudinary':'Cloudinary','aim':'Aim Security','bounce':'Bounce','wizinc':'Wiz','riskified':'Riskified','payoneer':'Payoneer','taboola':'Taboola','similarweb':'Similarweb','catonetworks':'Cato Networks','axonius':'Axonius','transmitsecurity':'Transmit Security','gongio':'Gong','appsflyer':'AppsFlyer','yotpo':'Yotpo','island':'Island','orcasecurity':'Orca Security','jfrog':'JFrog','forter':'Forter','connecteam':'Connecteam','via':'Via','bigid':'BigID','duda':'Duda','fireblocks':'Fireblocks','lightricks':'Lightricks','melio':'Melio','pagaya':'Pagaya','walkme':'WalkMe','1password':'1Password','matia':'Matia','lemonade':'Lemonade','wonderful':'Wonderful','harmony':'Harmony','lumana':'Lumana','deel':'Deel'}
 def gh(t):
     d = get(f'https://boards-api.greenhouse.io/v1/boards/{t}/jobs') or {}
     return [dict(t=j.get('title',''), c=t, l=(j.get('location') or {}).get('name',''), u=j.get('absolute_url',''), d=(j.get('updated_at') or '')[:10]) for j in d.get('jobs', []) if isr(json.dumps(j.get('location', {}), ensure_ascii=False))]
