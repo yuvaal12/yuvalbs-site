@@ -1,0 +1,18 @@
+name: Sidedoor job counter
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sidedoor_jobs.py
+      - run: |
+          git config user.name "sidedoor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add sidedoor/data/jobs.json
+          git diff --cached --quiet || (git commit -m "Sidedoor: daily job count" && git push)
