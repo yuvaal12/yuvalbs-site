@@ -14,5 +14,5 @@ jobs:
       - run: |
           git config user.name "sidedoor-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add sidedoor/data/jobs.json
+          git add sidedoor/data/jobs.json sidedoor/data/jobs_list.json
           git diff --cached --quiet || (git commit -m "Sidedoor: daily job count" && git push)

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sidedoor</title>
+<meta name="description" content="משרות שמתאימות לך, לוח מעקב והגשה בלחיצה. בלי שהבוס ידע.">
+<meta name="theme-color" content="#f6b70c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sidedoor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Anton&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f6b70c;--y2:#ffe39a;--k:#111;--w:#fff;--g:#666;--line:#e7e2d6;--bg:#faf7f0;--wa:#25d366;
+  --disp:"Karantina","Heebo",system-ui,sans-serif;--lat:"Anton",Impact,sans-serif;--b:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --torn:polygon(0 8%,5% 0,14% 6%,25% 1%,36% 7%,48% 0,59% 6%,70% 1%,82% 7%,92% 0,100% 6%,98% 52%,100% 95%,91% 100%,79% 94%,66% 100%,54% 94%,41% 100%,29% 94%,17% 100%,7% 94%,0 100%,2% 50%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--k);color:var(--k);font:16px/1.5 var(--b);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.en{direction:ltr;unicode-bidi:isolate}
+.torn{display:inline-block;background:var(--k);color:var(--w);padding:.1em .22em .02em;clip-path:var(--torn)}
+.torn.y{background:var(--y);color:var(--k)}
+[hidden]{display:none!important}
+
+/* app frame: full screen on phones, centered phone on desktop */
+.app{position:relative;max-width:480px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column}
+@media(min-width:600px){body{background:#1a1a1a}.app{min-height:100vh;box-shadow:0 0 0 1px #2a2a2a}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--y);padding:calc(env(safe-area-inset-top) + 12px) 18px 14px;border-bottom:3px solid var(--k)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:8px;direction:ltr;text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:7px;border:2px solid var(--k)}
+.logo b{font:400 22px/1 var(--lat);letter-spacing:.02em}
+.counter{display:flex;align-items:center;gap:8px;background:var(--w);border:2px solid var(--k);padding:5px 10px 3px;font-weight:700;font-size:13px;line-height:1.1}
+.counter b{font:700 28px/.8 var(--disp)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--wa);flex:none;animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+
+main{flex:1;padding:18px 18px calc(96px + env(safe-area-inset-bottom))}
+.h{font:700 54px/.82 var(--disp);margin:6px 0 12px}
+.muted{color:var(--g);font-size:14.5px}
+.sec{font:800 13px var(--b);letter-spacing:.03em;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.sec::before{content:"";width:22px;height:3px;background:var(--k)}
+
+/* cards */
+.card{background:var(--w);border:2px solid var(--k);padding:14px 14px 12px;margin-bottom:12px;position:relative}
+.card .co{font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .co time{font-weight:500;color:var(--g);font-size:12.5px}
+.card h3{font-size:18px;line-height:1.25;margin:6px 0 4px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.card .loc{font-size:13.5px;color:#444;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;background:var(--y2);padding:2px 8px}
+.pill.k{background:var(--k);color:var(--y)}
+.acts{display:flex;gap:8px;margin-top:12px}
+.b{flex:1;border:2px solid var(--k);background:var(--w);padding:10px 8px;font-weight:800;font-size:14.5px;min-height:44px}
+.b.main{background:var(--k);color:var(--y)}
+.b.y{background:var(--y)}
+.b:active{transform:translateY(1px)}
+.empty{border:2px dashed #bbb;padding:26px 18px;text-align:center;color:#555}
+
+/* banner */
+.banner{background:var(--k);color:var(--w);padding:14px 16px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.banner b{font:700 40px/.8 var(--disp);color:var(--y)}
+.banner button{margin-inline-start:auto;background:var(--y);border:0;padding:8px 12px;font-weight:800;min-height:40px}
+
+/* board */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:2px solid var(--k);background:var(--w);padding:7px 12px;font-weight:800;font-size:14px;min-height:40px;display:flex;align-items:center;gap:6px}
+.tab em{font-style:normal;background:var(--bg);padding:0 6px;font-size:12px}
+.tab[aria-pressed="true"]{background:var(--k);color:var(--y)}
+.tab[aria-pressed="true"] em{background:var(--y);color:var(--k)}
+select.st{border:2px solid var(--k);background:var(--y2);padding:6px 8px;font-weight:800;font-size:13.5px;min-height:40px}
+.fu{font-size:13px;color:#444;margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fu.due{color:#b3261e;font-weight:800}
+
+/* forms */
+label.f{display:block;font-weight:800;font-size:14px;margin:16px 0 6px}
+input.t,textarea.t{width:100%;border:2px solid var(--k);background:var(--w);padding:12px;font-size:16px;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--k);background:var(--w);padding:9px 14px;font-weight:700;font-size:15px;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--k);color:var(--y)}
+.search{position:relative;margin-bottom:12px}
+.search input{padding-inline-start:40px}
+.search svg{position:absolute;top:14px;right:12px;width:20px;height:20px}
+
+/* switches */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:2px solid var(--line)}
+.sw strong{display:block;font-size:15.5px}
+.sw span{font-size:13.5px;color:var(--g)}
+.tog{width:56px;height:32px;flex:none;border:3px solid var(--k);background:#ddd;position:relative;padding:0}
+.tog::after{content:"";position:absolute;top:2px;right:2px;width:22px;height:22px;background:var(--w);border:2px solid var(--k);transition:right .25s}
+.tog[aria-checked="true"]{background:var(--k)}.tog[aria-checked="true"]::after{right:26px;background:var(--y)}
+
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:20;background:var(--k);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav button{background:none;border:0;color:#bbb;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:6px 0;min-height:52px}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current="page"]{color:var(--y)}
+.nav .badge{position:absolute;margin:-4px 0 0 -22px;background:var(--y);color:var(--k);font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.nav button{position:relative}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:480px;background:var(--bg);border-top:4px solid var(--k);padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%)}}
+.sheet h4{font:700 40px/.85 var(--disp);margin:0 0 10px}
+.sheet .acts{margin-top:18px}
+
+/* onboarding */
+.ob{min-height:100vh;background:var(--y);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 26px) 22px calc(26px + env(safe-area-inset-bottom))}
+.ob .big{font:700 92px/.8 var(--disp);margin:22px 0 18px}
+.ob p{font-size:17px;font-weight:500;margin:0 0 6px}
+.ob .chip{background:transparent}
+.ob .chip[aria-pressed="true"]{background:var(--k)}
+.ob input.t{background:var(--w)}
+.ob .steps{display:flex;gap:6px;margin-top:auto;padding-top:26px}
+.ob .steps i{flex:1;height:4px;background:rgba(0,0,0,.18)}
+.ob .steps i.on{background:var(--k)}
+.ob .go{margin-top:18px;background:var(--k);color:var(--y);border:0;padding:17px;font-weight:800;font-size:18px;width:100%;min-height:56px;clip-path:polygon(0 0,100% 4%,99% 100%,1% 94%)}
+.ob .skip{background:none;border:0;text-decoration:underline;font-weight:700;margin-top:12px;align-self:center;min-height:44px}
+.install{background:var(--w);border:2px solid var(--k);padding:12px 14px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.install img{width:44px;height:44px;border:2px solid var(--k)}
+.install p{margin:0;font-size:14px;line-height:1.4}
+.install button{margin-inline-start:auto;border:2px solid var(--k);background:var(--y);font-weight:800;padding:8px 12px;min-height:40px}
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--k);color:var(--y);font-weight:800;padding:12px 18px;z-index:40;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- onboarding -->
+  <section class="ob" id="ob" hidden aria-label="הגדרה ראשונה"></section>
+
+  <!-- main shell -->
+  <div id="shell" hidden style="display:flex;flex-direction:column;min-height:100vh">
+    <header class="top"><div class="row">
+      <a class="logo" href="../" aria-label="Sidedoor, לאתר"><img src="icons/icon-192.png" alt=""><b>SIDEDOOR</b></a>
+      <div class="counter" id="counter" title="משרות פתוחות בישראל היום"><i class="dot"></i><b id="cTotal">…</b><span>משרות<br>פתוחות</span></div>
+    </div></header>
+    <main id="view"></main>
+    <nav class="nav" aria-label="ניווט">
+      <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V4h12v17"/><path d="M14 4l-5 2v15"/></svg>היום</button>
+      <button data-v="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16"/><rect x="10" y="4" width="5" height="11"/><rect x="17" y="4" width="4" height="7"/></svg>הלוח<span class="badge" id="dueBadge" hidden></span></button>
+      <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>כל המשרות</button>
+      <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>אני</button>
+    </nav>
+  </div>
+</div>
+<div id="layer"></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- storage (local to this phone) ---------- */
+var KEY='sidedoor.v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load()||{prefs:null,items:{},skipped:{},privacy:{hide:true,nofollow:true,updates:false,approve:true}};
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function safeUrl(u){return /^https:\/\//.test(u||'')?u:''}
+function today(){return new Date().toISOString().slice(0,10)}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function fmt(d){if(!d)return'';var p=d.split('-');return +p[2]+'.'+(+p[1])}
+function ago(d){if(!d)return'';var n=Math.round((Date.now()-new Date(d))/864e5);return n<=0?'היום':n===1?'אתמול':'לפני '+n+' ימים'}
+function $(s,r){return (r||document).querySelector(s)}
+function toast(t){var el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(function(){el.remove()},2200)}
+function idOf(j){return (j.c+'|'+j.t+'|'+(j.u||'')).toLowerCase()}
+
+/* ---------- options ---------- */
+var ROLES=[
+ {k:'design',n:'עיצוב מוצר / UX',re:/design|ux|ui\b|ui\/|designer/i},
+ {k:'brand',n:'מותג וקריאייטיב',re:/brand|creative|graphic|art director|motion|video|content design/i},
+ {k:'lead',n:'ניהול צוות',re:/lead|manager|head of|director|vp\b/i},
+ {k:'dev',n:'פיתוח',re:/engineer|developer|frontend|front-end|backend|full ?stack|devops|software/i},
+ {k:'product',n:'ניהול מוצר',re:/product manager|product owner|\bpm\b/i},
+ {k:'marketing',n:'שיווק',re:/marketing|growth|seo|campaign|communications/i},
+ {k:'data',n:'דאטה ו-AI',re:/data|analyst|machine learning|\bml\b|\bai\b|scientist/i},
+ {k:'sales',n:'מכירות ולקוחות',re:/sales|account|customer|success|support|solution/i}
+];
+var AREAS=[
+ {k:'north',n:'חיפה והצפון',re:/haifa|yokneam|caesarea|hadera|nazareth|karmiel|krayot|north|חיפה/i},
+ {k:'center',n:'מרכז',re:/herzliya|petah|petach|ramat gan|givatayim|bnei brak|raanana|ra'anana|kfar saba|hod hasharon|netanya|or yehuda|airport|rehovot|modiin|רמת גן/i},
+ {k:'tlv',n:'תל אביב',re:/tel ?aviv|tel-aviv|תל אביב/i},
+ {k:'remote',n:'מהבית',re:/remote|anywhere|home/i},
+ {k:'jlm',n:'ירושלים',re:/jerusalem/i},
+ {k:'israel',n:'כל הארץ',re:/./}
+];
+var STATUS=[['saved','שמור'],['applied','הוגש'],['call','שיחה'],['interview','ראיון'],['task','מטלה'],['offer','הצעה'],['rejected','נדחה']];
+var STN={};STATUS.forEach(function(s){STN[s[0]]=s[1]});
+
+/* ---------- data ---------- */
+var JOBS=[],META=null;
+fetch('../data/jobs_list.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){JOBS=(d&&d.jobs)||[];META=d;$('#cTotal').textContent=JOBS.length;render()}).catch(function(){$('#cTotal').textContent='—';render()});
+
+function matches(j){
+  var p=S.prefs||{};var hay=j.t+' '+(j.w||'');var loc=(j.l||'')+' '+(j.w||'');
+  var rs=(p.roles||[]).map(function(k){return ROLES.find(function(r){return r.k===k})}).filter(Boolean);
+  var core=rs.filter(function(r){return r.k!=='lead'});
+  if(core.length){if(!core.some(function(r){return r.re.test(hay)}))return false}
+  else if(rs.length&&!rs.some(function(r){return r.re.test(hay)}))return false;
+  if(p.kw&&!(new RegExp(p.kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')).test(hay))return false;
+  var as=(p.areas||[]).map(function(k){return AREAS.find(function(a){return a.k===k})}).filter(Boolean);
+  if(as.length&&!as.some(function(a){return a.re.test(loc)}))return false;
+  if(p.hide&&p.hide.trim()&&j.c.toLowerCase().indexOf(p.hide.trim().toLowerCase())>-1)return false;
+  return true;
+}
+
+/* ---------- views ---------- */
+var V='today',BOARD='all',Q='';
+function nav(v){V=v;document.querySelectorAll('.nav button').forEach(function(b){b.toggleAttribute('aria-current',false);if(b.dataset.v===v)b.setAttribute('aria-current','page')});render();scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(function(b){b.addEventListener('click',function(){nav(b.dataset.v)})});
+
+function jobCard(j,opts){
+  var id=idOf(j),it=S.items[id];
+  var tags='<span class="pill">'+esc(j.l||'ישראל')+'</span>'+(j.w?'<span class="pill k">'+esc(j.w)+'</span>':'');
+  var acts=opts&&opts.board?'':(it?'<div class="acts"><span class="pill k" style="padding:8px 10px">'+esc(STN[it.st])+'</span></div>':
+    '<div class="acts"><button class="b main" data-a="apply" data-id="'+esc(id)+'">להגיש</button><button class="b" data-a="save" data-id="'+esc(id)+'">לשמור</button><button class="b" data-a="skip" data-id="'+esc(id)+'" aria-label="לדלג על המשרה">לדלג</button></div>');
+  return '<article class="card"><div class="co"><span>'+esc(j.c)+'</span><time>'+esc(ago(j.d))+'</time></div><h3>'+esc(j.t)+'</h3><div class="loc">'+tags+'</div>'+acts+'</article>';
+}
+function due(){var t=today();return Object.keys(S.items).filter(function(k){var it=S.items[k];return it.st==='applied'&&it.fu&&it.fu<=t})}
+
+function vToday(){
+  var p=S.prefs||{},name=p.name?esc(p.name):'';
+  var wantLead=(p.roles||[]).indexOf('lead')>-1,LR=ROLES[2].re;
+  var list=JOBS.filter(function(j){var id=idOf(j);return matches(j)&&!S.items[id]&&!S.skipped[id]});
+  if(wantLead)list.sort(function(a,b){return (LR.test(b.t)?1:0)-(LR.test(a.t)?1:0)});
+  var d=due().length,h='';
+  h+='<h1 class="h">'+(name?'בוקר טוב, '+name+'.':'בוקר טוב.')+'<br><span class="torn">'+list.length+' משרות</span> בשבילך.</h1>';
+  h+='<p class="muted">מתוך '+JOBS.length+' משרות פתוחות בישראל'+(META&&META.updated?', עודכן '+esc(new Date(META.updated).toLocaleDateString('he-IL')):'')+'. מסונן לפי מה שביקשת.</p>';
+  if(installAvail())h+='<div class="install"><img src="icons/icon-192.png" alt=""><p><b>להוסיף למסך הבית</b><br>ככה Sidedoor נפתח כמו אפליקציה.</p><button data-a="install">להוסיף</button></div>';
+  if(d)h+='<div class="banner"><b>'+d+'</b><span>מעקבים מחכים לך. עבר שבוע מההגשה.</span><button data-a="gofu">לראות</button></div>';
+  h+='<div class="sec">מתאים לך היום</div>';
+  if(!JOBS.length)h+='<div class="empty">טוען משרות…</div>';
+  else if(!list.length)h+='<div class="empty">אין כרגע משרות חדשות שמתאימות לסינון שלך.<br><button class="b y" style="margin-top:12px;flex:none;padding:10px 16px" data-a="editprefs">לשנות סינון</button></div>';
+  else h+=list.slice(0,40).map(function(j){return jobCard(j)}).join('');
+  return h;
+}
+function vAll(){
+  var q=Q.trim().toLowerCase();
+  var list=JOBS.filter(function(j){return !q||(j.t+' '+j.c+' '+j.l).toLowerCase().indexOf(q)>-1});
+  var h='<h1 class="h">כל<br><span class="torn">המשרות.</span></h1><p class="muted">'+JOBS.length+' משרות פתוחות בישראל מ-'+(META?new Set(JOBS.map(function(j){return j.c})).size:'')+' חברות. בלי סינון.</p>';
+  h+='<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><label class="f" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">חיפוש</label><input class="t" id="q" type="search" placeholder="תפקיד, חברה או עיר" value="'+esc(Q)+'"></div>';
+  h+='<p class="muted" style="margin-top:-4px">'+list.length+' תוצאות</p>';
+  h+=list.slice(0,60).map(function(j){return jobCard(j)}).join('');
+  return h;
+}
+function vBoard(){
+  var keys=Object.keys(S.items),cnt={all:keys.length};STATUS.forEach(function(s){cnt[s[0]]=0});keys.forEach(function(k){cnt[S.items[k].st]=(cnt[S.items[k].st]||0)+1});
+  var h='<h1 class="h">הלוח<br><span class="torn">שלך.</span></h1><p class="muted">כל המועמדויות במקום אחד. נשמר רק בטלפון הזה.</p>';
+  h+='<div class="tabs" role="group" aria-label="סינון לפי סטטוס"><button class="tab" data-a="bt" data-k="all" aria-pressed="'+(BOARD==='all')+'">הכל<em>'+cnt.all+'</em></button>'+STATUS.map(function(s){return '<button class="tab" data-a="bt" data-k="'+s[0]+'" aria-pressed="'+(BOARD===s[0])+'">'+s[1]+'<em>'+cnt[s[0]]+'</em></button>'}).join('')+'</div>';
+  h+='<div style="margin:14px 0"><button class="b y" style="width:100%" data-a="add">+ להוסיף משרה מלינקדאין או מכל מקום</button></div>';
+  var t=today();
+  var ks=keys.filter(function(k){return BOARD==='all'||S.items[k].st===BOARD}).sort(function(a,b){return (S.items[b].at||'').localeCompare(S.items[a].at||'')});
+  if(!ks.length)h+='<div class="empty">עוד אין כאן כלום. מגישים מהמסך "היום", או מוסיפים משרה בכפתור למעלה.</div>';
+  ks.forEach(function(k){var it=S.items[k],j=it.j;
+    var isDue=it.st==='applied'&&it.fu&&it.fu<=t;
+    h+='<article class="card"><div class="co"><span>'+esc(j.c)+'</span><time>'+(it.ap?'הוגש '+esc(fmt(it.ap)):'')+'</time></div><h3>'+esc(j.t)+'</h3><div class="loc"><span class="pill">'+esc(j.l||'')+'</span></div>';
+    h+='<div class="acts" style="align-items:center"><label style="position:absolute;width:1px;height:1px;overflow:hidden" for="st-'+esc(k)+'">סטטוס</label><select class="st" id="st-'+esc(k)+'" data-a="st" data-id="'+esc(k)+'">'+STATUS.map(function(s){return '<option value="'+s[0]+'"'+(it.st===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select>'+(safeUrl(j.u)?'<a class="b" style="text-align:center;text-decoration:none;display:grid;place-items:center" href="'+esc(safeUrl(j.u))+'" target="_blank" rel="noopener">למשרה</a>':'')+'<button class="b" data-a="del" data-id="'+esc(k)+'" aria-label="להסיר מהלוח" style="flex:0 0 52px">✕</button></div>';
+    if(it.fu&&it.st==='applied')h+='<div class="fu'+(isDue?' due':'')+'">'+(isDue?'⏰ הגיע הזמן לשלוח מעקב':'מעקב ב-'+esc(fmt(it.fu)))+(isDue?' <button class="b" style="flex:0;padding:6px 10px;min-height:36px" data-a="fudone" data-id="'+esc(k)+'">שלחתי</button>':'')+'</div>';
+    h+='</article>'});
+  return h;
+}
+function vMe(){
+  var p=S.prefs||{};
+  var h='<h1 class="h">ההגדרות<br><span class="torn">שלך.</span></h1>';
+  h+='<div class="card"><div class="co"><span>מה אני מחפש</span></div><p style="margin:8px 0 0">'+esc((p.roles||[]).map(function(k){var r=ROLES.find(function(x){return x.k===k});return r?r.n:''}).join(' · ')||'הכל')+'<br><span class="muted">'+esc((p.areas||[]).map(function(k){var a=AREAS.find(function(x){return x.k===k});return a?a.n:''}).join(' · ')||'כל הארץ')+(p.hide?' · מסתיר את '+esc(p.hide):'')+'</span></p><div class="acts"><button class="b y" data-a="editprefs">לערוך</button></div></div>';
+  h+='<div class="sec">פרטיות</div>';
+  [['hide','להסתיר מהמעסיק שלי','משרות של החברה שלך לא יופיעו, ותזכורת להגדיר "פתוח להצעות" רק למגייסים'],['nofollow','לא לעקוב אחרי חברות','תזכורת לבטל את הסימון "Follow" בכל הגשה בלינקדאין'],['updates','עדכוני פרופיל לחברים','מומלץ כבוי, כדי ששום שינוי לא יופיע בפיד'],['approve','אישור לפני כל שליחה','שום הגשה לא יוצאת בלי שלחצת']].forEach(function(x){
+    h+='<div class="sw"><div><strong id="l-'+x[0]+'">'+x[1]+'</strong><span>'+x[2]+'</span></div><button class="tog" role="switch" aria-labelledby="l-'+x[0]+'" aria-checked="'+!!S.privacy[x[0]]+'" data-a="pv" data-k="'+x[0]+'"></button></div>'});
+  h+='<div class="sec">וואטסאפ</div><div class="card"><p style="margin:0">בקרוב: רשימת המשרות של הבוקר תגיע ישר לוואטסאפ, ותאשר שם בלחיצה.</p></div>';
+  h+='<div class="sec">הנתונים שלך</div><p class="muted" style="margin-top:0">הכל נשמר רק בטלפון הזה, בלי שרת ובלי חשבון.</p><div class="acts"><button class="b" data-a="export">לשמור גיבוי</button><button class="b" data-a="reset">למחוק הכל</button></div>';
+  return h;
+}
+function render(){
+  if(!S.prefs){$('#shell').hidden=true;$('#ob').hidden=false;renderOb();return}
+  $('#ob').hidden=true;$('#shell').hidden=false;$('#shell').style.display='flex';
+  var v=$('#view');v.innerHTML=V==='today'?vToday():V==='all'?vAll():V==='board'?vBoard():vMe();
+  var d=due().length,b=$('#dueBadge');b.hidden=!d;b.textContent=d;
+  var q=$('#q');if(q){q.addEventListener('input',function(){Q=q.value;var pos=q.selectionStart;render();var n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}})}
+}
+
+/* ---------- onboarding ---------- */
+var OB={step:0,name:'',roles:[],areas:[],hide:'',kw:''};
+function renderOb(){
+  var o=$('#ob'),s=OB.step,h='<a class="logo" href="../" aria-label="Sidedoor"><img src="icons/icon-192.png" alt=""><b>SIDEDOOR</b></a>';
+  if(s===0){h+='<div class="big">העבודה<br>הבאה.<br><span class="torn">בשקט.</span></div><p>משרות שמתאימות לך, לוח מעקב והגשה בלחיצה. בלי שהבוס ידע.</p><label class="f" for="nm">איך לקרוא לך?</label><input class="t" id="nm" autocomplete="given-name" placeholder="השם הפרטי שלך" value="'+esc(OB.name)+'">'}
+  if(s===1){h+='<div class="big">מה אתה<br><span class="torn">מחפש?</span></div><p>אפשר לבחור כמה.</p><div class="chips" style="margin-top:14px">'+ROLES.map(function(r){return '<button class="chip" data-r="'+r.k+'" aria-pressed="'+(OB.roles.indexOf(r.k)>-1)+'">'+r.n+'</button>'}).join('')+'</div><label class="f" for="kw">מילת מפתח (לא חובה)</label><input class="t en" id="kw" placeholder="Product Designer" value="'+esc(OB.kw)+'">'}
+  if(s===2){h+='<div class="big">איפה<br><span class="torn">נוח לך?</span></div><p>אפשר לבחור כמה.</p><div class="chips" style="margin-top:14px">'+AREAS.map(function(a){return '<button class="chip" data-ar="'+a.k+'" aria-pressed="'+(OB.areas.indexOf(a.k)>-1)+'">'+a.n+'</button>'}).join('')+'</div>'}
+  if(s===3){h+='<div class="big">ממי<br><span class="torn">להסתיר?</span></div><p>שם החברה שאתה עובד בה. משרות שלה לא יופיעו לך, ונזכיר לך איך להסתיר את החיפוש בלינקדאין.</p><label class="f" for="hd">החברה הנוכחית</label><input class="t" id="hd" placeholder="למשל: שם החברה" value="'+esc(OB.hide)+'">'}
+  h+='<div class="steps" aria-hidden="true">'+[0,1,2,3].map(function(i){return '<i class="'+(i<=s?'on':'')+'"></i>'}).join('')+'</div><button class="go" data-a="next">'+(s<3?'המשך ←':'בוא נתחיל ←')+'</button>'+(s>0?'<button class="skip" data-a="back">חזרה</button>':'');
+  o.innerHTML=h;
+}
+function grabOb(){var n=$('#nm');if(n)OB.name=n.value.trim();var k=$('#kw');if(k)OB.kw=k.value.trim();var d=$('#hd');if(d)OB.hide=d.value.trim()}
+
+/* ---------- sheets ---------- */
+function sheet(html,onMount){var l=$('#layer');l.innerHTML='<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';var f=l.querySelector('input,button');if(f)f.focus();if(onMount)onMount(l)}
+function closeSheet(){$('#layer').innerHTML=''}
+
+/* ---------- actions ---------- */
+function findJob(id){return JOBS.find(function(j){return idOf(j)===id})}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-a],[data-r],[data-ar]');if(!t)return;
+  if(t.dataset.r){var i=OB.roles.indexOf(t.dataset.r);i>-1?OB.roles.splice(i,1):OB.roles.push(t.dataset.r);grabOb();renderOb();return}
+  if(t.dataset.ar){var a=OB.areas.indexOf(t.dataset.ar);a>-1?OB.areas.splice(a,1):OB.areas.push(t.dataset.ar);grabOb();renderOb();return}
+  var a=t.dataset.a,id=t.dataset.id;
+  if(a==='close'&&e.target===t){closeSheet();return}
+  if(a==='next'){grabOb();if(OB.step<3){OB.step++;renderOb();scrollTo(0,0)}else{S.prefs={name:OB.name,roles:OB.roles.slice(),areas:OB.areas.slice(),hide:OB.hide,kw:OB.kw};save();V='today';render()}return}
+  if(a==='back'){grabOb();OB.step=Math.max(0,OB.step-1);renderOb();return}
+  if(a==='editprefs'){var p=S.prefs||{};OB={step:1,name:p.name||'',roles:(p.roles||[]).slice(),areas:(p.areas||[]).slice(),hide:p.hide||'',kw:p.kw||''};S.prefs=null;render();return}
+  if(a==='skip'){S.skipped[id]=1;save();render();toast('דילגנו. לא תראה אותה שוב.');return}
+  if(a==='save'){var j=findJob(id);if(!j)return;S.items[id]={j:j,st:'saved',at:new Date().toISOString()};save();render();toast('נשמר בלוח');return}
+  if(a==='apply'){var j2=findJob(id);if(!j2)return;var u=safeUrl(j2.u);if(u)window.open(u,'_blank','noopener');
+    sheet('<h4>הגשת ל-'+esc(j2.c)+'?</h4><p class="muted" style="margin:0">פתחנו לך את דף המשרה. אחרי שתגיש, נסמן בלוח ונזכיר לך לשלוח מעקב בעוד שבוע.'+(S.privacy.nofollow?'<br><b>טיפ:</b> אם מגישים בלינקדאין, בטל את הסימון "Follow" לפני השליחה.':'')+'</p>'+(u?'':'<p><b>לא מצאנו קישור למשרה הזו.</b></p>')+'<div class="acts"><button class="b main" data-a="applied" data-id="'+esc(id)+'">כן, הגשתי</button><button class="b" data-a="later" data-id="'+esc(id)+'">עוד לא</button></div>');return}
+  if(a==='applied'){var j3=findJob(id);if(!j3)return;S.items[id]={j:j3,st:'applied',ap:today(),fu:addDays(today(),7),at:new Date().toISOString()};save();closeSheet();render();toast('הוגש. נזכיר לך ב-'+fmt(addDays(today(),7)));return}
+  if(a==='later'){var j4=findJob(id);if(j4&&!S.items[id]){S.items[id]={j:j4,st:'saved',at:new Date().toISOString()};save()}closeSheet();render();toast('שמרנו בלוח, תגיש כשנוח');return}
+  if(a==='bt'){BOARD=t.dataset.k;render();return}
+  if(a==='del'){delete S.items[id];save();render();return}
+  if(a==='fudone'){S.items[id].fu=null;S.items[id].fuDone=today();save();render();toast('מעולה. בהצלחה!');return}
+  if(a==='gofu'){BOARD='applied';nav('board');return}
+  if(a==='pv'){var k=t.dataset.k;S.privacy[k]=!S.privacy[k];save();render();return}
+  if(a==='install'){doInstall();return}
+  if(a==='add'){sheet('<h4>להוסיף משרה</h4><p class="muted" style="margin:0">משרה שמצאת בלינקדאין, בוואטסאפ או מחבר.</p><label class="f" for="at">תפקיד</label><input class="t" id="at" placeholder="Product Designer"><label class="f" for="ac">חברה</label><input class="t" id="ac"><label class="f" for="au">קישור (לא חובה)</label><input class="t en" id="au" type="url" placeholder="https://"><div class="acts"><button class="b main" data-a="addsave">להוסיף כ"הוגש"</button><button class="b" data-a="addsave2">כ"שמור"</button></div>');return}
+  if(a==='addsave'||a==='addsave2'){var tt=$('#at').value.trim(),cc=$('#ac').value.trim(),uu=$('#au').value.trim();if(!tt||!cc){toast('צריך תפקיד וחברה');return}
+    var j5={t:tt,c:cc,l:'',u:uu,d:today()},k5=idOf(j5)+'|'+Date.now();var applied=a==='addsave';
+    S.items[k5]={j:j5,st:applied?'applied':'saved',ap:applied?today():null,fu:applied?addDays(today(),7):null,at:new Date().toISOString()};save();closeSheet();BOARD='all';render();toast('נוסף ללוח');return}
+  if(a==='export'){var blob=JSON.stringify(S,null,1);if(navigator.clipboard){navigator.clipboard.writeText(blob).then(function(){toast('הגיבוי הועתק. הדבק אותו בפתק שמור.')}).catch(function(){toast('לא הצלחנו להעתיק')})}return}
+  if(a==='reset'){sheet('<h4>למחוק הכל?</h4><p class="muted" style="margin:0">הלוח, ההגדרות והמשרות שדילגת עליהן יימחקו מהטלפון. אי אפשר לבטל.</p><div class="acts"><button class="b main" data-a="resetok">למחוק</button><button class="b" data-a="cancel">ביטול</button></div>');return}
+  if(a==='resetok'){S={prefs:null,items:{},skipped:{},privacy:{hide:true,nofollow:true,updates:false,approve:true}};save();closeSheet();OB={step:0,name:'',roles:[],areas:[],hide:'',kw:''};render();return}
+  if(a==='cancel'){closeSheet();return}
+});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset.a==='st'){var it=S.items[t.dataset.id];if(!it)return;it.st=t.value;if(t.value==='applied'&&!it.ap){it.ap=today();it.fu=addDays(today(),7)}save();render()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#layer').innerHTML)closeSheet()});
+
+/* ---------- install ---------- */
+var deferred=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(V==='today')render()});
+function standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
+function installAvail(){return !standalone()&&(deferred||isIOS())}
+function doInstall(){if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;render()})}else sheet('<h4>להוסיף למסך הבית</h4><p style="margin:0">באייפון: לוחצים על כפתור השיתוף <b>(הריבוע עם החץ)</b> בתחתית ספארי, ובוחרים <b>"הוסף למסך הבית"</b>.</p><div class="acts"><button class="b main" data-a="cancel">הבנתי</button></div>')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+
+render();
+})();
+</script>
+</body>
+</html>
