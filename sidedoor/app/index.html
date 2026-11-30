@@ -120,7 +120,7 @@ input.t:focus{border-color:var(--y);box-shadow:0 0 0 4px rgba(255,111,79,.18)}
   <div id="shell" hidden style="display:flex;flex-direction:column;min-height:100vh">
     <header class="top"><div class="row">
       <a class="logo" href="../" aria-label="Sidedoor, לאתר"><img src="../brand/sidedoor_logo.svg" alt="sidedoor" width="70" height="28"></a>
-      <div class="counter" id="counter" title="משרות פתוחות בישראל היום"><i class="dot"></i><b id="cTotal">…</b><span>משרות פתוחות</span></div>
+      <div class="counter" id="counter" title="משרות פתוחות בחברות שאנחנו סורקים"><i class="dot"></i><b id="cTotal">…</b><span>משרות פתוחות</span></div>
     </div></header>
     <main id="view"></main>
     <nav class="nav" aria-label="ניווט">
@@ -225,7 +225,7 @@ function vToday(){
   if(wantLead)list.sort(function(a,b){return (LR.test(b.t)?1:0)-(LR.test(a.t)?1:0)});
   var d=due().length,h='';
   h+='<h1 class="h">'+(name?'בוקר טוב, '+name+'.':'בוקר טוב.')+'<br><span class="torn">'+list.length+' משרות</span> בשבילך.</h1>';
-  h+='<p class="muted">מתוך '+JOBS.length+' משרות פתוחות בישראל'+(META&&META.updated?', עודכן '+esc(new Date(META.updated).toLocaleDateString('he-IL')):'')+'. מסונן לפי מה שביקשת.</p>';
+  h+='<p class="muted">מתוך '+JOBS.length+' משרות פתוחות ב-'+new Set(JOBS.map(function(j){return j.c})).size+' חברות שאנחנו סורקים'+(META&&META.updated?', עודכן '+esc(new Date(META.updated).toLocaleDateString('he-IL')):'')+'. מסונן לפי מה שביקשת.</p>';
   if(installAvail())h+='<div class="install"><img src="icons/icon-192.png" alt=""><p><b>להוסיף למסך הבית</b><br>ככה Sidedoor נפתח כמו אפליקציה.</p><button data-a="install">להוסיף</button></div>';
   if(d)h+='<div class="banner"><b>'+d+'</b><span>מעקבים מחכים לך. עבר שבוע מההגשה.</span><button data-a="gofu">לראות</button></div>';
   h+='<div class="sec">מתאים לך היום</div>';
@@ -237,7 +237,7 @@ function vToday(){
 function vAll(){
   var q=Q.trim().toLowerCase();
   var list=JOBS.filter(function(j){return !q||(j.t+' '+j.c+' '+j.l).toLowerCase().indexOf(q)>-1});
-  var h='<h1 class="h">כל<br><span class="torn">המשרות.</span></h1><p class="muted">'+JOBS.length+' משרות פתוחות בישראל מ-'+(META?new Set(JOBS.map(function(j){return j.c})).size:'')+' חברות. בלי סינון.</p>';
+  var h='<h1 class="h">כל<br><span class="torn">המשרות.</span></h1><p class="muted">'+JOBS.length+' משרות פתוחות מ-'+(META?new Set(JOBS.map(function(j){return j.c})).size:'')+' חברות. בלי סינון.</p>';
   h+='<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><label class="f" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">חיפוש</label><input class="t" id="q" type="search" placeholder="תפקיד, חברה או עיר" value="'+esc(Q)+'"></div>';
   h+='<p class="muted" style="margin-top:-4px">'+list.length+' תוצאות</p>';
   h+=list.slice(0,60).map(function(j){return jobCard(j)}).join('');
