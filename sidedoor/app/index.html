@@ -33,8 +33,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:10;background:rgba(248,246,241,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;border-bottom:1px solid var(--line)}
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:inline-flex;align-items:center;gap:9px;direction:ltr;text-decoration:none}
-.logo img{width:32px;height:32px;border-radius:9px}
-.logo b{font:400 20px/1 var(--lat);letter-spacing:.03em}
+.logo img{display:block;height:32px;width:auto}
 .counter{display:flex;align-items:center;gap:7px;background:var(--card);border-radius:99px;padding:6px 12px;font-weight:500;font-size:12.5px;line-height:1.15;box-shadow:var(--sh);color:var(--g)}
 .counter b{font:800 17px/1 var(--b);color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--wa);flex:none;animation:p 2s infinite}
@@ -120,7 +119,7 @@ input.t:focus{border-color:var(--y);box-shadow:0 0 0 4px rgba(246,183,12,.18)}
   <!-- main shell -->
   <div id="shell" hidden style="display:flex;flex-direction:column;min-height:100vh">
     <header class="top"><div class="row">
-      <a class="logo" href="../" aria-label="Sidedoor, לאתר"><img src="icons/icon-192.png" alt=""><b>SIDEDOOR</b></a>
+      <a class="logo" href="../" aria-label="Sidedoor, לאתר"><img src="../brand/sidedoor_logo.svg" alt="sidedoor" width="70" height="28"></a>
       <div class="counter" id="counter" title="משרות פתוחות בישראל היום"><i class="dot"></i><b id="cTotal">…</b><span>משרות פתוחות</span></div>
     </div></header>
     <main id="view"></main>
@@ -270,7 +269,7 @@ function render(){
 /* ---------- onboarding ---------- */
 var OB={step:0,name:'',roles:[],areas:[],hide:'',kw:''};
 function renderOb(){
-  var o=$('#ob'),s=OB.step,h='<a class="logo" href="../" aria-label="Sidedoor"><img src="icons/icon-192.png" alt=""><b>SIDEDOOR</b></a>';
+  var o=$('#ob'),s=OB.step,h='<a class="logo" href="../" aria-label="Sidedoor"><img src="../brand/sidedoor_logo.svg" alt="sidedoor" width="70" height="28"></a>';
   if(s===0){h+='<div class="big">העבודה<br>הבאה.<br><span class="torn">בשקט.</span></div><p>משרות שמתאימות לך, לוח מעקב והגשה בלחיצה. בלי שהבוס ידע.</p><label class="f" for="nm">איך לקרוא לך?</label><input class="t" id="nm" autocomplete="given-name" placeholder="השם הפרטי שלך" value="'+esc(OB.name)+'">'}
   if(s===1){h+='<div class="big">מה אתה<br><span class="torn">מחפש?</span></div><p>אפשר לבחור כמה.</p><div class="chips" style="margin-top:14px">'+ROLES.map(function(r){return '<button class="chip" data-r="'+r.k+'" aria-pressed="'+(OB.roles.indexOf(r.k)>-1)+'">'+r.n+'</button>'}).join('')+'</div><label class="f" for="kw">מילת מפתח (לא חובה)</label><input class="t en" id="kw" placeholder="Product Designer" value="'+esc(OB.kw)+'">'}
   if(s===2){h+='<div class="big">איפה<br><span class="torn">נוח לך?</span></div><p>אפשר לבחור כמה.</p><div class="chips" style="margin-top:14px">'+AREAS.map(function(a){return '<button class="chip" data-ar="'+a.k+'" aria-pressed="'+(OB.areas.indexOf(a.k)>-1)+'">'+a.n+'</button>'}).join('')+'</div>'}
