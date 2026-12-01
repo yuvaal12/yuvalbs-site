@@ -78,9 +78,60 @@ def workday(spec):
         off += 20
     return out
 
+
+# --- Israeli company directory (ATS identifiers): Comeet, SmartRecruiters, plus extra GH/Lever/Ashby/Workday ---
+DIR = json.loads((pathlib.Path(__file__).resolve().parent / 'il_companies.json').read_text())
+def page_json(html, key):
+    i = html.find(key + ' = ')
+    if i < 0: return None
+    i = html.find('=', i) + 1
+    while html[i] in ' \t': i += 1
+    dec = json.JSONDecoder()
+    try: return dec.raw_decode(html[i:])[0]
+    except ValueError: return None
+def comeet_co(c):
+    url = f"https://www.comeet.com/jobs/{c['slug']}/{c['uid']}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=40) as r: html = r.read().decode('utf8','ignore')
+    except Exception: return []
+    out = []
+    for p in page_json(html, 'COMPANY_POSITIONS_DATA') or []:
+        loc = p.get('location') or {}
+        if loc.get('country') not in (None, '', 'IL') and not isr(json.dumps(loc, ensure_ascii=False)): continue
+        if not loc.get('country') and not isr(json.dumps(loc, ensure_ascii=False)): continue
+        out.append(dict(t=p.get('name',''), c=c['n'], l=loc.get('city') or loc.get('name') or 'Israel', u=p.get('urlActivePage') or p.get('urlComeetHostedPage') or url, d=(p.get('timeUpdated') or '')[:10], w=(p.get('workplace_type') or '')))
+    return out
+def smartr(c):
+    out = []; off = 0
+    while off < 1000:
+        d = get(f"https://api.smartrecruiters.com/v1/companies/{c['slug']}/postings?country=il&limit=100&offset={off}") or {}
+        cont = d.get('content') or []
+        for j in cont:
+            loc = j.get('location') or {}
+            out.append(dict(t=j.get('name',''), c=c['n'], l=loc.get('city') or 'Israel', u=f"https://jobs.smartrecruiters.com/{c['slug']}/{j.get('id','')}", d=(j.get('releasedDate') or '')[:10], w='remote' if loc.get('remote') else ''))
+        if len(cont) < 100: break
+        off += 100
+    return out
+def dir_row(c):
+    pf = c.get('platform')
+    try:
+        if pf == 'comeet': rs = comeet_co(c)
+        elif pf == 'smartrecruiters': rs = smartr(c)
+        elif pf == 'greenhouse': rs = gh(c.get('slug') or c.get('token'))
+        elif pf == 'lever': rs = lv(c.get('slug'))
+        elif pf == 'ashby': rs = ash(c.get('slug'))
+        else: return []
+    except Exception: return []
+    for r in rs: r['c'] = c['n']
+    return rs
+
 with cf.ThreadPoolExecutor(12) as ex:
     rows = [r for f, lst in ((gh, GH), (lv, LV), (ash, ASH)) for res in ex.map(f, lst) for r in res]
 for r in rows: r['c'] = NAMES.get(r['c'], r['c'])
+with cf.ThreadPoolExecutor(8) as ex:
+    rows += [r for res in ex.map(dir_row, [c for c in DIR if c.get('platform') != 'workday']) for r in res]
+known_wd = {w[1] for w in WD}
+WD += [(c['host'], c['tenant'], c['site'], c['n']) for c in DIR if c.get('platform') == 'workday' and c.get('tenant') not in known_wd]
 with cf.ThreadPoolExecutor(4) as ex:
     rows += [r for res in ex.map(getro, GETRO) for r in res]
 with cf.ThreadPoolExecutor(3) as ex:

@@ -1,0 +1,3577 @@
+[
+{
+"n": "1Password",
+"platform": "ashby",
+"slug": "1password"
+},
+{
+"n": "365scores",
+"platform": "comeet",
+"slug": "365scores",
+"uid": "B3.006"
+},
+{
+"n": "3Dsellers",
+"platform": "smartrecruiters",
+"slug": "3Dsellers"
+},
+{
+"n": "44 ventures",
+"platform": "comeet",
+"slug": "44ventures",
+"uid": "18.001"
+},
+{
+"n": "8fig",
+"platform": "comeet",
+"slug": "8fig",
+"uid": "08.004"
+},
+{
+"n": "A Security",
+"platform": "comeet",
+"slug": "a_security",
+"uid": "EA.007"
+},
+{
+"n": "A.S HR Services",
+"platform": "comeet",
+"slug": "as_hrservices",
+"uid": "79.004"
+},
+{
+"n": "Abbott",
+"platform": "workday",
+"host": "abbott.wd5.myworkdayjobs.com",
+"tenant": "abbott",
+"site": "abbottcareers"
+},
+{
+"n": "Above Security",
+"platform": "comeet",
+"slug": "abovesecurity",
+"uid": "FA.00D"
+},
+{
+"n": "abra",
+"platform": "comeet",
+"slug": "abra_rnd",
+"uid": "15.007"
+},
+{
+"n": "Abra Information Technologies Ltd",
+"platform": "comeet",
+"slug": "abra",
+"uid": "12.003"
+},
+{
+"n": "abra Web & Mobile",
+"platform": "comeet",
+"slug": "abra-web-mobile",
+"uid": "D3.004"
+},
+{
+"n": "Accenture",
+"platform": "workday",
+"host": "accenture.wd103.myworkdayjobs.com",
+"tenant": "accenture",
+"site": "AccentureCareers"
+},
+{
+"n": "accessiBe",
+"platform": "greenhouse",
+"slug": "accessibe"
+},
+{
+"n": "ACS Motion Control",
+"platform": "comeet",
+"slug": "acs",
+"uid": "14.000"
+},
+{
+"n": "Adaptive6",
+"platform": "comeet",
+"slug": "adaptive6",
+"uid": "AA.000"
+},
+{
+"n": "Aeronautics",
+"platform": "comeet",
+"slug": "aeronautics",
+"uid": "72.002"
+},
+{
+"n": "Agora",
+"platform": "comeet",
+"slug": "agora",
+"uid": "08.007"
+},
+{
+"n": "AI21",
+"platform": "comeet",
+"slug": "ai21",
+"uid": "E6.001"
+},
+{
+"n": "AIOS (YC W20/S21)",
+"platform": "ashby",
+"slug": "aios"
+},
+{
+"n": "Airis Labs",
+"platform": "comeet",
+"slug": "airis_labs",
+"uid": "69.00A"
+},
+{
+"n": "Airobotics",
+"platform": "comeet",
+"slug": "airobotics",
+"uid": "AA.005"
+},
+{
+"n": "airSlate",
+"platform": "lever",
+"slug": "airslate"
+},
+{
+"n": "Airwallex",
+"platform": "ashby",
+"slug": "airwallex"
+},
+{
+"n": "AITAN",
+"platform": "comeet",
+"slug": "aitan",
+"uid": "FA.006"
+},
+{
+"n": "Aitech",
+"platform": "comeet",
+"slug": "aitechsystems",
+"uid": "88.004"
+},
+{
+"n": "AKA Food",
+"platform": "comeet",
+"slug": "aka_food",
+"uid": "79.00D"
+},
+{
+"n": "Akeyless",
+"platform": "comeet",
+"slug": "akeyless",
+"uid": "27.006"
+},
+{
+"n": "Aleph",
+"platform": "lever",
+"slug": "aleph"
+},
+{
+"n": "AlgoSec",
+"platform": "comeet",
+"slug": "algosec",
+"uid": "71.006"
+},
+{
+"n": "Alice",
+"platform": "comeet",
+"slug": "activefence",
+"uid": "D5.005"
+},
+{
+"n": "Aligned",
+"platform": "greenhouse",
+"slug": "aligned"
+},
+{
+"n": "AllCloud",
+"platform": "comeet",
+"slug": "allcloud",
+"uid": "71.008"
+},
+{
+"n": "Allied Universal Electronic Monitoring",
+"platform": "comeet",
+"slug": "allied-universal-em",
+"uid": "C2.00D"
+},
+{
+"n": "Allot",
+"platform": "comeet",
+"slug": "allot",
+"uid": "C4.009"
+},
+{
+"n": "Alta",
+"platform": "greenhouse",
+"slug": "alta"
+},
+{
+"n": "Altair Semiconductor",
+"platform": "comeet",
+"slug": "altair-semi",
+"uid": "88.003"
+},
+{
+"n": "Anchor Fintech",
+"platform": "comeet",
+"slug": "anchorfintech",
+"uid": "87.00D"
+},
+{
+"n": "anecdotes",
+"platform": "comeet",
+"slug": "anecdotes",
+"uid": "F9.00B"
+},
+{
+"n": "Anyword",
+"platform": "comeet",
+"slug": "anyword",
+"uid": "30.00B"
+},
+{
+"n": "Apiiro",
+"platform": "greenhouse",
+"slug": "apiiro"
+},
+{
+"n": "Appdome",
+"platform": "comeet",
+"slug": "appdome",
+"uid": "E6.005"
+},
+{
+"n": "Applied Materials",
+"platform": "workday",
+"host": "amat.wd1.myworkdayjobs.com",
+"tenant": "amat",
+"site": "External"
+},
+{
+"n": "Applift",
+"platform": "comeet",
+"slug": "applift",
+"uid": "39.00A"
+},
+{
+"n": "AppsFlyer",
+"platform": "greenhouse",
+"slug": "appsflyer"
+},
+{
+"n": "Appsforce",
+"platform": "comeet",
+"slug": "appsforce",
+"uid": "09.00C"
+},
+{
+"n": "april",
+"platform": "ashby",
+"slug": "april"
+},
+{
+"n": "Aqua Security",
+"platform": "comeet",
+"slug": "aquasec",
+"uid": "91.001"
+},
+{
+"n": "Aquant",
+"platform": "ashby",
+"slug": "aquant"
+},
+{
+"n": "Arago",
+"platform": "ashby",
+"slug": "arago"
+},
+{
+"n": "Arito",
+"platform": "comeet",
+"slug": "arito",
+"uid": "F9.00A"
+},
+{
+"n": "Armis",
+"platform": "smartrecruiters",
+"slug": "Armis"
+},
+{
+"n": "Arpeely",
+"platform": "comeet",
+"slug": "arpeely",
+"uid": "57.001"
+},
+{
+"n": "Artemis",
+"platform": "ashby",
+"slug": "artemis"
+},
+{
+"n": "Artlist",
+"platform": "comeet",
+"slug": "artlist",
+"uid": "85.003"
+},
+{
+"n": "ASM",
+"platform": "greenhouse",
+"slug": "asm"
+},
+{
+"n": "Astera Labs",
+"platform": "greenhouse",
+"slug": "asteralabs"
+},
+{
+"n": "AstraZeneca",
+"platform": "workday",
+"host": "astrazeneca.wd3.myworkdayjobs.com",
+"tenant": "astrazeneca",
+"site": "Careers"
+},
+{
+"n": "AT&T Israel",
+"platform": "comeet",
+"slug": "joinattil",
+"uid": "38.00A"
+},
+{
+"n": "At-Bay",
+"platform": "greenhouse",
+"slug": "atbayjobs"
+},
+{
+"n": "AudioCodes",
+"platform": "comeet",
+"slug": "audiocodes",
+"uid": "85.004"
+},
+{
+"n": "Augury",
+"platform": "greenhouse",
+"slug": "augury"
+},
+{
+"n": "Autobrains Technologies",
+"platform": "comeet",
+"slug": "autobrains",
+"uid": "57.004"
+},
+{
+"n": "Autodesk",
+"platform": "workday",
+"host": "autodesk.wd1.myworkdayjobs.com",
+"tenant": "autodesk",
+"site": "Ext"
+},
+{
+"n": "AutoDS",
+"platform": "greenhouse",
+"slug": "autods"
+},
+{
+"n": "Automat-it",
+"platform": "comeet",
+"slug": "automatit",
+"uid": "26.003"
+},
+{
+"n": "Avery Dennison",
+"platform": "smartrecruiters",
+"slug": "AveryDennison"
+},
+{
+"n": "Axonius",
+"platform": "greenhouse",
+"slug": "axonius"
+},
+{
+"n": "Backslash Security",
+"platform": "comeet",
+"slug": "backslash",
+"uid": "98.004"
+},
+{
+"n": "Bagira",
+"platform": "comeet",
+"slug": "bagirasystems",
+"uid": "47.006"
+},
+{
+"n": "Be The Bank",
+"platform": "comeet",
+"slug": "btbisrael",
+"uid": "78.00B"
+},
+{
+"n": "Beach Bum",
+"platform": "ashby",
+"slug": "beach-bum"
+},
+{
+"n": "Bet Shemesh Engines",
+"platform": "comeet",
+"slug": "betshemeshengines",
+"uid": "1A.002"
+},
+{
+"n": "Better",
+"platform": "comeet",
+"slug": "allbetter",
+"uid": "F8.00E"
+},
+{
+"n": "BeyondTrust",
+"platform": "greenhouse",
+"slug": "beyondtrust"
+},
+{
+"n": "Bigabid",
+"platform": "comeet",
+"slug": "bigabid",
+"uid": "A4.003"
+},
+{
+"n": "BigID",
+"platform": "greenhouse",
+"slug": "bigid"
+},
+{
+"n": "BioCatch",
+"platform": "comeet",
+"slug": "biocatch",
+"uid": "03.00E"
+},
+{
+"n": "BIRD Aerosystems",
+"platform": "comeet",
+"slug": "birdaero",
+"uid": "97.006"
+},
+{
+"n": "BIScience",
+"platform": "comeet",
+"slug": "biscience",
+"uid": "0A.00B"
+},
+{
+"n": "Bizzabo",
+"platform": "comeet",
+"slug": "bizzabo",
+"uid": "A5.000"
+},
+{
+"n": "Black Duck Software, Inc.",
+"platform": "greenhouse",
+"slug": "blackduck"
+},
+{
+"n": "BlinkOps",
+"platform": "comeet",
+"slug": "blinkops",
+"uid": "C7.004"
+},
+{
+"n": "Blockaid",
+"platform": "comeet",
+"slug": "blockaid",
+"uid": "69.00B"
+},
+{
+"n": "BlueGreen Water Technologies",
+"platform": "comeet",
+"slug": "bgtechs",
+"uid": "E6.00D"
+},
+{
+"n": "Bluevine",
+"platform": "greenhouse",
+"slug": "bluevineisrael"
+},
+{
+"n": "Bluewhite",
+"platform": "comeet",
+"slug": "bluewhite",
+"uid": "D5.00D"
+},
+{
+"n": "BOA Ideas",
+"platform": "comeet",
+"slug": "boaideas",
+"uid": "EA.009"
+},
+{
+"n": "Bond Sports",
+"platform": "comeet",
+"slug": "bondsports",
+"uid": "F7.009"
+},
+{
+"n": "Bounce AI",
+"platform": "comeet",
+"slug": "bounce",
+"uid": "E9.00C"
+},
+{
+"n": "BrainPOP",
+"platform": "greenhouse",
+"slug": "brainpop"
+},
+{
+"n": "BrandShield",
+"platform": "comeet",
+"slug": "brandshield",
+"uid": "13.002"
+},
+{
+"n": "Bridgewise",
+"platform": "comeet",
+"slug": "bridgewise",
+"uid": "F9.009"
+},
+{
+"n": "Bright Data",
+"platform": "comeet",
+"slug": "brightdata",
+"uid": "88.007"
+},
+{
+"n": "Bringg",
+"platform": "greenhouse",
+"slug": "bringg"
+},
+{
+"n": "Broadcom",
+"platform": "workday",
+"host": "broadcom.wd1.myworkdayjobs.com",
+"tenant": "broadcom",
+"site": "External_Career"
+},
+{
+"n": "Buildots",
+"platform": "comeet",
+"slug": "buildots",
+"uid": "36.004"
+},
+{
+"n": "Bulls Media",
+"platform": "comeet",
+"slug": "bulls_media",
+"uid": "F9.007"
+},
+{
+"n": "Bulwarx",
+"platform": "smartrecruiters",
+"slug": "Bulwarx"
+},
+{
+"n": "BUYME",
+"platform": "comeet",
+"slug": "buyme",
+"uid": "B2.008"
+},
+{
+"n": "Cadence",
+"platform": "workday",
+"host": "cadence.wd1.myworkdayjobs.com",
+"tenant": "cadence",
+"site": "External_Careers"
+},
+{
+"n": "Caesarstone",
+"platform": "comeet",
+"slug": "caesarstone",
+"uid": "25.000"
+},
+{
+"n": "Camtek",
+"platform": "comeet",
+"slug": "camtek",
+"uid": "F4.00D"
+},
+{
+"n": "Camunda",
+"platform": "ashby",
+"slug": "camunda"
+},
+{
+"n": "Canditech",
+"platform": "smartrecruiters",
+"slug": "Canditech"
+},
+{
+"n": "Cardo Systems",
+"platform": "comeet",
+"slug": "cardosystems",
+"uid": "F2.003"
+},
+{
+"n": "Cato Networks",
+"platform": "greenhouse",
+"slug": "catonetworks"
+},
+{
+"n": "Cellebrite",
+"platform": "comeet",
+"slug": "cellebrite",
+"uid": "C3.00F"
+},
+{
+"n": "Ceragon Networks",
+"platform": "comeet",
+"slug": "Ceragon",
+"uid": "D3.003"
+},
+{
+"n": "Chainalysis",
+"platform": "ashby",
+"slug": "chainalysis-careers"
+},
+{
+"n": "Chalk",
+"platform": "ashby",
+"slug": "chalk"
+},
+{
+"n": "Chamelio",
+"platform": "ashby",
+"slug": "chamelio"
+},
+{
+"n": "Chargeflow",
+"platform": "comeet",
+"slug": "chargeflow",
+"uid": "29.001"
+},
+{
+"n": "Checkmarx",
+"platform": "comeet",
+"slug": "checkmarx",
+"uid": "C0.008"
+},
+{
+"n": "CHEQ",
+"platform": "comeet",
+"slug": "cheq",
+"uid": "65.005"
+},
+{
+"n": "Cisco",
+"platform": "workday",
+"host": "cisco.wd5.myworkdayjobs.com",
+"tenant": "cisco",
+"site": "Cisco_Careers"
+},
+{
+"n": "Clariness",
+"platform": "greenhouse",
+"slug": "clariness"
+},
+{
+"n": "Claroty",
+"platform": "comeet",
+"slug": "claroty",
+"uid": "F2.004"
+},
+{
+"n": "Classiq",
+"platform": "comeet",
+"slug": "classiq",
+"uid": "F7.008"
+},
+{
+"n": "Clinch",
+"platform": "comeet",
+"slug": "clinch",
+"uid": "42.007"
+},
+{
+"n": "Cloudinary",
+"platform": "lever",
+"slug": "cloudinary"
+},
+{
+"n": "Clover Security",
+"platform": "comeet",
+"slug": "clover_security",
+"uid": "7A.00A"
+},
+{
+"n": "CodeValue",
+"platform": "comeet",
+"slug": "codevalue",
+"uid": "81.009"
+},
+{
+"n": "Cognyte",
+"platform": "comeet",
+"slug": "cognyte",
+"uid": "F2.009"
+},
+{
+"n": "Coinbase Israel",
+"platform": "greenhouse",
+"slug": "Coinbase"
+},
+{
+"n": "Colmex",
+"platform": "comeet",
+"slug": "cglms",
+"uid": "69.003"
+},
+{
+"n": "Comet",
+"platform": "greenhouse",
+"slug": "comet"
+},
+{
+"n": "Commbox",
+"platform": "comeet",
+"slug": "commbox",
+"uid": "0A.001"
+},
+{
+"n": "CommIT",
+"platform": "comeet",
+"slug": "comm-it",
+"uid": "76.008"
+},
+{
+"n": "Como",
+"platform": "ashby",
+"slug": "como"
+},
+{
+"n": "Compugen",
+"platform": "comeet",
+"slug": "cgen",
+"uid": "D9.00E"
+},
+{
+"n": "Connecteam",
+"platform": "greenhouse",
+"slug": "connecteam"
+},
+{
+"n": "ControlUp",
+"platform": "lever",
+"slug": "controlup"
+},
+{
+"n": "Coralogix",
+"platform": "comeet",
+"slug": "coralogix",
+"uid": "06.004"
+},
+{
+"n": "CrazyLabs",
+"platform": "comeet",
+"slug": "crazylabs",
+"uid": "32.00E"
+},
+{
+"n": "Credible",
+"platform": "greenhouse",
+"slug": "credible"
+},
+{
+"n": "Cribl",
+"platform": "greenhouse",
+"slug": "cribl"
+},
+{
+"n": "Cross River",
+"platform": "comeet",
+"slug": "crossriver",
+"uid": "C7.00F"
+},
+{
+"n": "Crowdstrike Israel R D",
+"platform": "workday",
+"host": "crowdstrike.wd5.myworkdayjobs.com",
+"tenant": "crowdstrike",
+"site": "crowdstrikecareers"
+},
+{
+"n": "Crusoe",
+"platform": "ashby",
+"slug": "crusoe"
+},
+{
+"n": "CTERA",
+"platform": "comeet",
+"slug": "ctera",
+"uid": "A0.003"
+},
+{
+"n": "Cyberillium",
+"platform": "comeet",
+"slug": "cyberillium",
+"uid": "58.004"
+},
+{
+"n": "Cycode",
+"platform": "comeet",
+"slug": "cycode",
+"uid": "A8.00D"
+},
+{
+"n": "Cye",
+"platform": "lever",
+"slug": "CYE"
+},
+{
+"n": "Cyera",
+"platform": "comeet",
+"slug": "cyera",
+"uid": "17.008"
+},
+{
+"n": "Cymulate",
+"platform": "greenhouse",
+"slug": "cymulate"
+},
+{
+"n": "Cynet",
+"platform": "comeet",
+"slug": "cynet",
+"uid": "33.00D"
+},
+{
+"n": "Cyolo",
+"platform": "comeet",
+"slug": "cyolo",
+"uid": "F5.005"
+},
+{
+"n": "CytoReason",
+"platform": "comeet",
+"slug": "cytoreason",
+"uid": "16.002"
+},
+{
+"n": "D-Fend Solutions",
+"platform": "lever",
+"slug": "d-fendsolutions"
+},
+{
+"n": "Daisy",
+"platform": "comeet",
+"slug": "daisy",
+"uid": "67.002"
+},
+{
+"n": "Danaher",
+"platform": "workday",
+"host": "danaher.wd1.myworkdayjobs.com",
+"tenant": "danaher",
+"site": "DanaherJobs"
+},
+{
+"n": "Darrow",
+"platform": "comeet",
+"slug": "darrow-ai",
+"uid": "D8.000"
+},
+{
+"n": "Databricks",
+"platform": "greenhouse",
+"slug": "databricks"
+},
+{
+"n": "Datadog",
+"platform": "greenhouse",
+"slug": "datadog"
+},
+{
+"n": "Datarails",
+"platform": "greenhouse",
+"slug": "datarails"
+},
+{
+"n": "DavidShield",
+"platform": "smartrecruiters",
+"slug": "DavidShield"
+},
+{
+"n": "DealHub",
+"platform": "comeet",
+"slug": "dealhub",
+"uid": "86.005"
+},
+{
+"n": "Deloitte",
+"platform": "comeet",
+"slug": "deloitte",
+"uid": "F7.00B"
+},
+{
+"n": "Delta Galil Industries",
+"platform": "comeet",
+"slug": "deltagalil",
+"uid": "78.000"
+},
+{
+"n": "Demo Company",
+"platform": "comeet",
+"slug": "yourcompany",
+"uid": "80.003"
+},
+{
+"n": "Directeam",
+"platform": "comeet",
+"slug": "directeam",
+"uid": "29.008"
+},
+{
+"n": "Discount Bank",
+"platform": "comeet",
+"slug": "dbank",
+"uid": "F8.004"
+},
+{
+"n": "DoiT",
+"platform": "greenhouse",
+"slug": "doitintl"
+},
+{
+"n": "Dot Compliance",
+"platform": "comeet",
+"slug": "dotcompliance",
+"uid": "89.00D"
+},
+{
+"n": "DoubleVerify",
+"platform": "workday",
+"host": "doubleverify.wd5.myworkdayjobs.com",
+"tenant": "doubleverify",
+"site": "DV_Careers"
+},
+{
+"n": "Draftt",
+"platform": "comeet",
+"slug": "draftt",
+"uid": "3A.00F"
+},
+{
+"n": "Dream",
+"platform": "comeet",
+"slug": "dreamgroup",
+"uid": "99.002"
+},
+{
+"n": "Driivz",
+"platform": "comeet",
+"slug": "driivz",
+"uid": "C4.00B"
+},
+{
+"n": "DRIVENETS",
+"platform": "comeet",
+"slug": "drivenets",
+"uid": "72.006"
+},
+{
+"n": "DRS RADA TECHNOLOGIES",
+"platform": "comeet",
+"slug": "rada",
+"uid": "73.009"
+},
+{
+"n": "DRW",
+"platform": "greenhouse",
+"slug": "drweng"
+},
+{
+"n": "DuckDuckGo",
+"platform": "ashby",
+"slug": "duck-duck-go"
+},
+{
+"n": "Duda",
+"platform": "greenhouse",
+"slug": "duda"
+},
+{
+"n": "Dustphotonics",
+"platform": "comeet",
+"slug": "dustphotonics",
+"uid": "05.00B"
+},
+{
+"n": "DUVE",
+"platform": "comeet",
+"slug": "duve",
+"uid": "58.00D"
+},
+{
+"n": "Earnix",
+"platform": "comeet",
+"slug": "earnix",
+"uid": "93.00B"
+},
+{
+"n": "Easy",
+"platform": "comeet",
+"slug": "easy",
+"uid": "B5.001"
+},
+{
+"n": "EasySend",
+"platform": "comeet",
+"slug": "easysend",
+"uid": "D5.009"
+},
+{
+"n": "Econergy Tech",
+"platform": "comeet",
+"slug": "econergytech",
+"uid": "88.00D"
+},
+{
+"n": "Eitan Medical",
+"platform": "comeet",
+"slug": "eitanmedical",
+"uid": "C6.00F"
+},
+{
+"n": "Elastic",
+"platform": "greenhouse",
+"slug": "elastic"
+},
+{
+"n": "Electreon",
+"platform": "greenhouse",
+"slug": "electreon"
+},
+{
+"n": "Elementor",
+"platform": "comeet",
+"slug": "elementor",
+"uid": "A3.00F"
+},
+{
+"n": "Eleos Health",
+"platform": "greenhouse",
+"slug": "eleoshealth"
+},
+{
+"n": "Elsight",
+"platform": "comeet",
+"slug": "elsight",
+"uid": "B9.006"
+},
+{
+"n": "Empathy",
+"platform": "ashby",
+"slug": "empathy"
+},
+{
+"n": "Enercon Technologies Group",
+"platform": "comeet",
+"slug": "enercon",
+"uid": "A4.00D"
+},
+{
+"n": "Enlight",
+"platform": "comeet",
+"slug": "enlightenergy",
+"uid": "99.006"
+},
+{
+"n": "eScribers",
+"platform": "greenhouse",
+"slug": "escribers"
+},
+{
+"n": "esh",
+"platform": "comeet",
+"slug": "esh",
+"uid": "87.003"
+},
+{
+"n": "EX.CO",
+"platform": "comeet",
+"slug": "exco",
+"uid": "F0.005"
+},
+{
+"n": "Exodigo",
+"platform": "comeet",
+"slug": "exodigo",
+"uid": "89.005"
+},
+{
+"n": "F5 Networks",
+"platform": "workday",
+"host": "ffive.wd5.myworkdayjobs.com",
+"tenant": "ffive",
+"site": "f5jobs"
+},
+{
+"n": "Factify",
+"platform": "comeet",
+"slug": "factify",
+"uid": "A9.00F"
+},
+{
+"n": "Fairtility",
+"platform": "smartrecruiters",
+"slug": "Fairtility"
+},
+{
+"n": "Faropoint",
+"platform": "greenhouse",
+"slug": "faropoint"
+},
+{
+"n": "Faye",
+"platform": "comeet",
+"slug": "withfaye",
+"uid": "87.00A"
+},
+{
+"n": "Fetcherr",
+"platform": "comeet",
+"slug": "fetcherr",
+"uid": "68.006"
+},
+{
+"n": "FeverUp",
+"platform": "greenhouse",
+"slug": "feverup"
+},
+{
+"n": "Fig Security",
+"platform": "comeet",
+"slug": "figsecurity",
+"uid": "0B.003"
+},
+{
+"n": "Figma",
+"platform": "greenhouse",
+"slug": "figma"
+},
+{
+"n": "Final",
+"platform": "comeet",
+"slug": "final",
+"uid": "C0.009"
+},
+{
+"n": "Finout",
+"platform": "ashby",
+"slug": "finout"
+},
+{
+"n": "Finubit",
+"platform": "comeet",
+"slug": "finubit",
+"uid": "A9.002"
+},
+{
+"n": "Fireblocks",
+"platform": "greenhouse",
+"slug": "fireblocks"
+},
+{
+"n": "First Connect Insurance",
+"platform": "greenhouse",
+"slug": "firstconnectinsurance"
+},
+{
+"n": "FirstPoint Mobile Guard",
+"platform": "smartrecruiters",
+"slug": "FirstPointMobileGuard"
+},
+{
+"n": "Five Sigma",
+"platform": "comeet",
+"slug": "fivesigma",
+"uid": "07.008"
+},
+{
+"n": "Fiverr",
+"platform": "comeet",
+"slug": "fiverr",
+"uid": "60.002"
+},
+{
+"n": "Flex",
+"platform": "workday",
+"host": "flextronics.wd1.myworkdayjobs.com",
+"tenant": "flextronics",
+"site": "Careers"
+},
+{
+"n": "Flexor Technology",
+"platform": "comeet",
+"slug": "flexor",
+"uid": "F9.006"
+},
+{
+"n": "Flo-Optics",
+"platform": "comeet",
+"slug": "flo_optics",
+"uid": "EA.00E"
+},
+{
+"n": "Fluent Trade Technologies",
+"platform": "comeet",
+"slug": "fluenttech",
+"uid": "E5.00E"
+},
+{
+"n": "Foresight Automotive",
+"platform": "comeet",
+"slug": "foresightauto",
+"uid": "13.000"
+},
+{
+"n": "ForSight Robotics",
+"platform": "comeet",
+"slug": "forsightrobotics",
+"uid": "E9.008"
+},
+{
+"n": "Forter",
+"platform": "greenhouse",
+"slug": "forter"
+},
+{
+"n": "Frame Security",
+"platform": "comeet",
+"slug": "framesecurity",
+"uid": "FA.002"
+},
+{
+"n": "Freightos",
+"platform": "comeet",
+"slug": "freightos",
+"uid": "F0.000"
+},
+{
+"n": "Friends",
+"platform": "comeet",
+"slug": "friends",
+"uid": "81.00F"
+},
+{
+"n": "FrontStory",
+"platform": "comeet",
+"slug": "frontstory",
+"uid": "04.008"
+},
+{
+"n": "Fullpath",
+"platform": "comeet",
+"slug": "autoleadstar",
+"uid": "54.002"
+},
+{
+"n": "Fundamental",
+"platform": "ashby",
+"slug": "fundamental"
+},
+{
+"n": "Fundwell",
+"platform": "ashby",
+"slug": "fundwell"
+},
+{
+"n": "G2 Risk Solutions",
+"platform": "comeet",
+"slug": "everc",
+"uid": "C9.003"
+},
+{
+"n": "GE HealthCare",
+"platform": "workday",
+"host": "gehc.wd5.myworkdayjobs.com",
+"tenant": "gehc",
+"site": "GEHC_ExternalSite"
+},
+{
+"n": "Genesys",
+"platform": "workday",
+"host": "genesys.wd1.myworkdayjobs.com",
+"tenant": "genesys",
+"site": "Genesys"
+},
+{
+"n": "Genpact",
+"platform": "comeet",
+"slug": "genpact",
+"uid": "B9.008"
+},
+{
+"n": "GenScript/ProBio",
+"platform": "greenhouse",
+"slug": "genscript"
+},
+{
+"n": "GeoEdge",
+"platform": "comeet",
+"slug": "geoedge.com",
+"uid": "82.00A"
+},
+{
+"n": "Gett",
+"platform": "comeet",
+"slug": "gett",
+"uid": "A0.002"
+},
+{
+"n": "Gilat",
+"platform": "comeet",
+"slug": "gilat",
+"uid": "39.005"
+},
+{
+"n": "Gini Apps",
+"platform": "comeet",
+"slug": "gini-apps",
+"uid": "66.000"
+},
+{
+"n": "GitLab",
+"platform": "greenhouse",
+"slug": "gitlab"
+},
+{
+"n": "Gloat",
+"platform": "comeet",
+"slug": "gloat",
+"uid": "E5.000"
+},
+{
+"n": "Global-e",
+"platform": "comeet",
+"slug": "global-e",
+"uid": "62.002"
+},
+{
+"n": "Glow",
+"platform": "ashby",
+"slug": "glow"
+},
+{
+"n": "Gong",
+"platform": "greenhouse",
+"slug": "gongio"
+},
+{
+"n": "Grafana Labs",
+"platform": "greenhouse",
+"slug": "grafanalabs"
+},
+{
+"n": "Grain",
+"platform": "comeet",
+"slug": "grain",
+"uid": "4A.000"
+},
+{
+"n": "groundcover",
+"platform": "comeet",
+"slug": "groundcover",
+"uid": "88.008"
+},
+{
+"n": "Grove Ventures",
+"platform": "comeet",
+"slug": "groveventures",
+"uid": "5A.002"
+},
+{
+"n": "GrowthSpace",
+"platform": "comeet",
+"slug": "growthspace",
+"uid": "D7.00A"
+},
+{
+"n": "Guardio",
+"platform": "comeet",
+"slug": "guardio",
+"uid": "57.000"
+},
+{
+"n": "Guardz",
+"platform": "greenhouse",
+"slug": "guardz"
+},
+{
+"n": "Guesty",
+"platform": "comeet",
+"slug": "guesty",
+"uid": "10.000"
+},
+{
+"n": "Guidde",
+"platform": "greenhouse",
+"slug": "guidde"
+},
+{
+"n": "Guideline",
+"platform": "comeet",
+"slug": "guideline",
+"uid": "89.009"
+},
+{
+"n": "Helfy",
+"platform": "comeet",
+"slug": "helfy",
+"uid": "3A.008"
+},
+{
+"n": "Hello Heart",
+"platform": "greenhouse",
+"slug": "helloheart"
+},
+{
+"n": "HoneyBook",
+"platform": "ashby",
+"slug": "honeybook"
+},
+{
+"n": "Honeycomb Insurance",
+"platform": "greenhouse",
+"slug": "honeycombinsurance"
+},
+{
+"n": "Houzz",
+"platform": "lever",
+"slug": "houzz"
+},
+{
+"n": "HP",
+"platform": "workday",
+"host": "hp.wd5.myworkdayjobs.com",
+"tenant": "hp",
+"site": "ExternalCareerSite"
+},
+{
+"n": "HR Team",
+"platform": "comeet",
+"slug": "recruitingteam",
+"uid": "F3.00B"
+},
+{
+"n": "HUMAN",
+"platform": "ashby",
+"slug": "human"
+},
+{
+"n": "Hypercore Inc.",
+"platform": "ashby",
+"slug": "hypercore"
+},
+{
+"n": "HyperGuest",
+"platform": "comeet",
+"slug": "hyperguest",
+"uid": "09.00B"
+},
+{
+"n": "Hypernative",
+"platform": "comeet",
+"slug": "hypernative",
+"uid": "8A.00E"
+},
+{
+"n": "Hyro",
+"platform": "comeet",
+"slug": "hyro",
+"uid": "B9.00A"
+},
+{
+"n": "IDT",
+"platform": "lever",
+"slug": "idt"
+},
+{
+"n": "Ilyon",
+"platform": "comeet",
+"slug": "ilyon",
+"uid": "42.00A"
+},
+{
+"n": "Imagen",
+"platform": "comeet",
+"slug": "imagen-ai",
+"uid": "78.00F"
+},
+{
+"n": "Imagene AI",
+"platform": "comeet",
+"slug": "imagene-ai",
+"uid": "D7.000"
+},
+{
+"n": "Imagry",
+"platform": "comeet",
+"slug": "imagry",
+"uid": "B7.00F"
+},
+{
+"n": "Immunai",
+"platform": "comeet",
+"slug": "immunai",
+"uid": "37.009"
+},
+{
+"n": "imper.ai",
+"platform": "ashby",
+"slug": "imper"
+},
+{
+"n": "Incredibuild",
+"platform": "comeet",
+"slug": "incredibuild",
+"uid": "66.00F"
+},
+{
+"n": "INCRMNTAL",
+"platform": "ashby",
+"slug": "incrmntal"
+},
+{
+"n": "INFINIDAT",
+"platform": "comeet",
+"slug": "infinidat",
+"uid": "D6.003"
+},
+{
+"n": "Infinity",
+"platform": "comeet",
+"slug": "infinity",
+"uid": "56.006"
+},
+{
+"n": "inManage",
+"platform": "comeet",
+"slug": "inmanage",
+"uid": "B7.006"
+},
+{
+"n": "instacart",
+"platform": "greenhouse",
+"slug": "instacart"
+},
+{
+"n": "Integrity Labs",
+"platform": "comeet",
+"slug": "integritylabs",
+"uid": "43.009"
+},
+{
+"n": "Intel",
+"platform": "workday",
+"host": "intel.wd1.myworkdayjobs.com",
+"tenant": "intel",
+"site": "External"
+},
+{
+"n": "Investing",
+"platform": "comeet",
+"slug": "investing",
+"uid": "42.002"
+},
+{
+"n": "Invisible Agency",
+"platform": "greenhouse",
+"slug": "agency"
+},
+{
+"n": "IONIX",
+"platform": "comeet",
+"slug": "ionix",
+"uid": "08.003"
+},
+{
+"n": "IRONSCALES",
+"platform": "comeet",
+"slug": "ironscales",
+"uid": "1A.007"
+},
+{
+"n": "irregular",
+"platform": "ashby",
+"slug": "irregular"
+},
+{
+"n": "ISI",
+"platform": "comeet",
+"slug": "isi",
+"uid": "86.000"
+},
+{
+"n": "Island",
+"platform": "comeet",
+"slug": "island",
+"uid": "09.00A"
+},
+{
+"n": "Israel Tech Guard",
+"platform": "comeet",
+"slug": "israeltechguard",
+"uid": "29.009"
+},
+{
+"n": "Ivix",
+"platform": "comeet",
+"slug": "ivix",
+"uid": "09.002"
+},
+{
+"n": "jamf",
+"platform": "greenhouse",
+"slug": "jamf"
+},
+{
+"n": "Jazz",
+"platform": "comeet",
+"slug": "jazz",
+"uid": "6A.009"
+},
+{
+"n": "JDC",
+"platform": "comeet",
+"slug": "jdc",
+"uid": "F3.004"
+},
+{
+"n": "Jether Energy Research",
+"platform": "comeet",
+"slug": "jether-energy",
+"uid": "87.001"
+},
+{
+"n": "JFrog",
+"platform": "greenhouse",
+"slug": "jfrog"
+},
+{
+"n": "Jifiti",
+"platform": "comeet",
+"slug": "jifiti",
+"uid": "47.005"
+},
+{
+"n": "Jiga",
+"platform": "ashby",
+"slug": "jiga"
+},
+{
+"n": "Jobgether",
+"platform": "lever",
+"slug": "jobgether"
+},
+{
+"n": "Johnson & Johnson (Biosense Webster)",
+"platform": "workday",
+"host": "jj.wd5.myworkdayjobs.com",
+"tenant": "jj",
+"site": "JJ"
+},
+{
+"n": "Justt",
+"platform": "comeet",
+"slug": "acrocharge",
+"uid": "36.001"
+},
+{
+"n": "JVP",
+"platform": "comeet",
+"slug": "jvp",
+"uid": "35.00E"
+},
+{
+"n": "K Health",
+"platform": "greenhouse",
+"slug": "khealthcareers"
+},
+{
+"n": "K2view",
+"platform": "comeet",
+"slug": "k2view",
+"uid": "D5.000"
+},
+{
+"n": "Kaltura",
+"platform": "comeet",
+"slug": "kaltura",
+"uid": "E2.00D"
+},
+{
+"n": "Kayhut",
+"platform": "comeet",
+"slug": "kayhut",
+"uid": "F0.00B"
+},
+{
+"n": "Kela Technologies",
+"platform": "comeet",
+"slug": "kelasys",
+"uid": "2A.007"
+},
+{
+"n": "Kendago",
+"platform": "comeet",
+"slug": "kendago",
+"uid": "49.00E"
+},
+{
+"n": "Keshet media group",
+"platform": "comeet",
+"slug": "keshet",
+"uid": "26.009"
+},
+{
+"n": "KLA",
+"platform": "workday",
+"host": "kla.wd1.myworkdayjobs.com",
+"tenant": "kla",
+"site": "Search"
+},
+{
+"n": "KMS Lighthouse",
+"platform": "comeet",
+"slug": "kmslh",
+"uid": "97.008"
+},
+{
+"n": "Komodor",
+"platform": "comeet",
+"slug": "komodor",
+"uid": "96.005"
+},
+{
+"n": "KPMG",
+"platform": "comeet",
+"slug": "somekhchaikin",
+"uid": "F3.007"
+},
+{
+"n": "Kueez",
+"platform": "comeet",
+"slug": "kueez",
+"uid": "09.008"
+},
+{
+"n": "Lab42",
+"platform": "comeet",
+"slug": "lab42",
+"uid": "58.001"
+},
+{
+"n": "Landa Corporation",
+"platform": "comeet",
+"slug": "landacorp",
+"uid": "A4.000"
+},
+{
+"n": "Ledge",
+"platform": "ashby",
+"slug": "ledge"
+},
+{
+"n": "Legit Security",
+"platform": "comeet",
+"slug": "legitsecurity.com",
+"uid": "37.004"
+},
+{
+"n": "Lema AI",
+"platform": "comeet",
+"slug": "lemalabs",
+"uid": "EA.001"
+},
+{
+"n": "Lemonade",
+"platform": "ashby",
+"slug": "lemonade"
+},
+{
+"n": "Lendbuzz",
+"platform": "lever",
+"slug": "lendbuzz"
+},
+{
+"n": "Lever Implementation Training Environment",
+"platform": "lever",
+"slug": "leverdemo-8"
+},
+{
+"n": "Leverate",
+"platform": "comeet",
+"slug": "leverate",
+"uid": "02.004"
+},
+{
+"n": "Lightrun",
+"platform": "greenhouse",
+"slug": "lightrun"
+},
+{
+"n": "LILT (Production)",
+"platform": "ashby",
+"slug": "lilt-production"
+},
+{
+"n": "Lime Digital",
+"platform": "comeet",
+"slug": "limedigital",
+"uid": "0A.004"
+},
+{
+"n": "Linx Security",
+"platform": "comeet",
+"slug": "linxsecurity",
+"uid": "99.00C"
+},
+{
+"n": "LiveU",
+"platform": "comeet",
+"slug": "liveu",
+"uid": "90.00C"
+},
+{
+"n": "Logz.io",
+"platform": "lever",
+"slug": "logz"
+},
+{
+"n": "Loora",
+"platform": "ashby",
+"slug": "loora"
+},
+{
+"n": "LSports",
+"platform": "comeet",
+"slug": "lsports",
+"uid": "26.002"
+},
+{
+"n": "Lumen",
+"platform": "comeet",
+"slug": "lumen",
+"uid": "1A.00E"
+},
+{
+"n": "Lumenis",
+"platform": "comeet",
+"slug": "lumenis",
+"uid": "A1.00C"
+},
+{
+"n": "Lumus",
+"platform": "comeet",
+"slug": "lumus",
+"uid": "62.00F"
+},
+{
+"n": "Lusha",
+"platform": "comeet",
+"slug": "lusha",
+"uid": "73.00B"
+},
+{
+"n": "Madlan",
+"platform": "comeet",
+"slug": "localize",
+"uid": "33.00F"
+},
+{
+"n": "Magal Solutions",
+"platform": "comeet",
+"slug": "magalsolutions",
+"uid": "7A.005"
+},
+{
+"n": "Majestic Labs",
+"platform": "comeet",
+"slug": "majesticlabs",
+"uid": "AA.004"
+},
+{
+"n": "Mami",
+"platform": "comeet",
+"slug": "mami",
+"uid": "BA.008"
+},
+{
+"n": "Marvell",
+"platform": "workday",
+"host": "marvell.wd1.myworkdayjobs.com",
+"tenant": "marvell",
+"site": "MarvellCareers"
+},
+{
+"n": "Mastercard",
+"platform": "workday",
+"host": "mastercard.wd1.myworkdayjobs.com",
+"tenant": "mastercard",
+"site": "CorporateCareers"
+},
+{
+"n": "MAX Security Solutions",
+"platform": "comeet",
+"slug": "max_security",
+"uid": "2B.004"
+},
+{
+"n": "Maytronics",
+"platform": "comeet",
+"slug": "maytronics",
+"uid": "E3.008"
+},
+{
+"n": "MAËLYS",
+"platform": "comeet",
+"slug": "maelyscosmetics",
+"uid": "68.002"
+},
+{
+"n": "MDClone",
+"platform": "comeet",
+"slug": "mdclone",
+"uid": "66.004"
+},
+{
+"n": "Medison Pharma",
+"platform": "comeet",
+"slug": "medison",
+"uid": "67.00A"
+},
+{
+"n": "MedOne",
+"platform": "comeet",
+"slug": "medone",
+"uid": "58.006"
+},
+{
+"n": "Medtronic",
+"platform": "workday",
+"host": "medtronic.wd1.myworkdayjobs.com",
+"tenant": "medtronic",
+"site": "MedtronicCareers"
+},
+{
+"n": "Mego Afek",
+"platform": "comeet",
+"slug": "megoafek",
+"uid": "7A.003"
+},
+{
+"n": "Mend.io",
+"platform": "ashby",
+"slug": "mend-io"
+},
+{
+"n": "Menlo Security",
+"platform": "ashby",
+"slug": "menlosecurity"
+},
+{
+"n": "Mentee Robotics",
+"platform": "comeet",
+"slug": "mentee_robotics",
+"uid": "6A.002"
+},
+{
+"n": "Merck & Co. (MSD)",
+"platform": "workday",
+"host": "msd.wd5.myworkdayjobs.com",
+"tenant": "msd",
+"site": "SearchJobs"
+},
+{
+"n": "Metropolis",
+"platform": "greenhouse",
+"slug": "metropolis"
+},
+{
+"n": "Micron",
+"platform": "workday",
+"host": "micron.wd1.myworkdayjobs.com",
+"tenant": "micron",
+"site": "External"
+},
+{
+"n": "Mind Security Inc.",
+"platform": "comeet",
+"slug": "mindsecurity",
+"uid": "4A.00D"
+},
+{
+"n": "Mindspace",
+"platform": "comeet",
+"slug": "mindspace",
+"uid": "71.00B"
+},
+{
+"n": "Mine",
+"platform": "comeet",
+"slug": "saymine",
+"uid": "39.003"
+},
+{
+"n": "Minimus",
+"platform": "comeet",
+"slug": "minimus",
+"uid": "19.00B"
+},
+{
+"n": "Minute",
+"platform": "comeet",
+"slug": "minute",
+"uid": "45.00A"
+},
+{
+"n": "Mitiga",
+"platform": "comeet",
+"slug": "mitiga",
+"uid": "26.00B"
+},
+{
+"n": "Mixtiles",
+"platform": "greenhouse",
+"slug": "mixtiles"
+},
+{
+"n": "Mize",
+"platform": "comeet",
+"slug": "mize",
+"uid": "88.000"
+},
+{
+"n": "MKS Instruments",
+"platform": "workday",
+"host": "mksinst.wd1.myworkdayjobs.com",
+"tenant": "mksinst",
+"site": "MKSCareersEMEA"
+},
+{
+"n": "Mobbo",
+"platform": "smartrecruiters",
+"slug": "Mobbo"
+},
+{
+"n": "Modellama",
+"platform": "comeet",
+"slug": "modellama",
+"uid": "26.00E"
+},
+{
+"n": "monday.com",
+"platform": "ashby",
+"slug": "monday.com"
+},
+{
+"n": "mongodb",
+"platform": "greenhouse",
+"slug": "mongodb"
+},
+{
+"n": "Moon Active",
+"platform": "ashby",
+"slug": "moonactive"
+},
+{
+"n": "Moonshot",
+"platform": "comeet",
+"slug": "moonshot",
+"uid": "87.005"
+},
+{
+"n": "morning",
+"platform": "comeet",
+"slug": "morning",
+"uid": "67.000"
+},
+{
+"n": "Morphisec",
+"platform": "comeet",
+"slug": "morphisec",
+"uid": "65.00C"
+},
+{
+"n": "Motorola Solutions",
+"platform": "workday",
+"host": "motorolasolutions.wd5.myworkdayjobs.com",
+"tenant": "motorolasolutions",
+"site": "Careers"
+},
+{
+"n": "mPrest",
+"platform": "comeet",
+"slug": "mprest",
+"uid": "38.005"
+},
+{
+"n": "MSD Animal Health Technology Labs",
+"platform": "comeet",
+"slug": "msd-ah-technologylabs",
+"uid": "A3.003"
+},
+{
+"n": "myheritage",
+"platform": "greenhouse",
+"slug": "myheritage"
+},
+{
+"n": "Mythic",
+"platform": "lever",
+"slug": "mythic-ai.com"
+},
+{
+"n": "Nagomi Security",
+"platform": "comeet",
+"slug": "venasecurity",
+"uid": "89.00B"
+},
+{
+"n": "Nanit",
+"platform": "greenhouse",
+"slug": "nanit"
+},
+{
+"n": "Nanox",
+"platform": "comeet",
+"slug": "nanox",
+"uid": "43.00F"
+},
+{
+"n": "Native",
+"platform": "comeet",
+"slug": "native",
+"uid": "5A.00A"
+},
+{
+"n": "Natural Intelligence",
+"platform": "comeet",
+"slug": "naturalint",
+"uid": "71.001"
+},
+{
+"n": "Navan",
+"platform": "greenhouse",
+"slug": "tripactions"
+},
+{
+"n": "Navina",
+"platform": "comeet",
+"slug": "navina",
+"uid": "E6.00C"
+},
+{
+"n": "Nayax",
+"platform": "comeet",
+"slug": "nayax",
+"uid": "13.009"
+},
+{
+"n": "Nebius",
+"platform": "greenhouse",
+"slug": "nebius"
+},
+{
+"n": "Ness Technologies",
+"platform": "smartrecruiters",
+"slug": "NessTechnologies"
+},
+{
+"n": "Netafim",
+"platform": "comeet",
+"slug": "netafim",
+"uid": "B7.002"
+},
+{
+"n": "Newcore",
+"platform": "comeet",
+"slug": "newcore",
+"uid": "4B.00D"
+},
+{
+"n": "Next Insurance",
+"platform": "greenhouse",
+"slug": "nextinsurance66"
+},
+{
+"n": "NextSilicon",
+"platform": "comeet",
+"slug": "nextsilicon",
+"uid": "18.007"
+},
+{
+"n": "NextTA",
+"platform": "comeet",
+"slug": "nextta",
+"uid": "5A.006"
+},
+{
+"n": "Nexxen",
+"platform": "ashby",
+"slug": "nexxen"
+},
+{
+"n": "NICE",
+"platform": "greenhouse",
+"slug": "nice"
+},
+{
+"n": "Nielsen",
+"platform": "smartrecruiters",
+"slug": "nielseniq"
+},
+{
+"n": "Nift",
+"platform": "greenhouse",
+"slug": "nift"
+},
+{
+"n": "NimbleWay",
+"platform": "comeet",
+"slug": "nimbleway",
+"uid": "09.00F"
+},
+{
+"n": "Noma Security",
+"platform": "comeet",
+"slug": "noma_security",
+"uid": "3A.005"
+},
+{
+"n": "Nominal",
+"platform": "comeet",
+"slug": "nominal",
+"uid": "E8.003"
+},
+{
+"n": "Notch",
+"platform": "comeet",
+"slug": "notch",
+"uid": "CA.003"
+},
+{
+"n": "NoTraffic",
+"platform": "comeet",
+"slug": "notraffic",
+"uid": "1A.00F"
+},
+{
+"n": "Nova Ltd.",
+"platform": "comeet",
+"slug": "nova",
+"uid": "A5.007"
+},
+{
+"n": "Novartis",
+"platform": "workday",
+"host": "novartis.wd3.myworkdayjobs.com",
+"tenant": "novartis",
+"site": "Novartis_Careers"
+},
+{
+"n": "nSure.ai",
+"platform": "comeet",
+"slug": "nsure",
+"uid": "A7.007"
+},
+{
+"n": "Nuvoton",
+"platform": "comeet",
+"slug": "nuvoton",
+"uid": "51.00F"
+},
+{
+"n": "NVIDIA",
+"platform": "workday",
+"host": "nvidia.wd5.myworkdayjobs.com",
+"tenant": "nvidia",
+"site": "NVIDIAExternalCareerSite"
+},
+{
+"n": "Nym Health",
+"platform": "comeet",
+"slug": "nymhealth",
+"uid": "46.005"
+},
+{
+"n": "Oak",
+"platform": "ashby",
+"slug": "oak"
+},
+{
+"n": "obligo",
+"platform": "greenhouse",
+"slug": "obligo"
+},
+{
+"n": "Ofer Jobs",
+"platform": "comeet",
+"slug": "groo",
+"uid": "56.00E"
+},
+{
+"n": "Okoora",
+"platform": "comeet",
+"slug": "ofakim",
+"uid": "85.00C"
+},
+{
+"n": "okta",
+"platform": "greenhouse",
+"slug": "okta"
+},
+{
+"n": "Oktopost",
+"platform": "lever",
+"slug": "oktopost"
+},
+{
+"n": "Oligo Security",
+"platform": "comeet",
+"slug": "oligosecurity",
+"uid": "5A.00B"
+},
+{
+"n": "Omnea",
+"platform": "ashby",
+"slug": "omnea"
+},
+{
+"n": "onebeat",
+"platform": "comeet",
+"slug": "onebeat",
+"uid": "0A.000"
+},
+{
+"n": "OneStep",
+"platform": "comeet",
+"slug": "onestep",
+"uid": "79.007"
+},
+{
+"n": "Onyx Security",
+"platform": "comeet",
+"slug": "onyxsecurity",
+"uid": "BA.005"
+},
+{
+"n": "Optibus",
+"platform": "comeet",
+"slug": "optibus",
+"uid": "D1.00C"
+},
+{
+"n": "Optimove",
+"platform": "greenhouse",
+"slug": "optimove"
+},
+{
+"n": "Orbit Communication Systems",
+"platform": "comeet",
+"slug": "orbit_communication_systems",
+"uid": "2B.008"
+},
+{
+"n": "Orca AI",
+"platform": "comeet",
+"slug": "Orca-AI",
+"uid": "86.003"
+},
+{
+"n": "Orca Security",
+"platform": "greenhouse",
+"slug": "orcasecurity"
+},
+{
+"n": "Orchid Security",
+"platform": "comeet",
+"slug": "orchid_security",
+"uid": "4A.001"
+},
+{
+"n": "Oriient",
+"platform": "comeet",
+"slug": "oriient",
+"uid": "EA.005"
+},
+{
+"n": "Orpak",
+"platform": "comeet",
+"slug": "invenco",
+"uid": "65.001"
+},
+{
+"n": "Orpak Systems",
+"platform": "comeet",
+"slug": "Orpak",
+"uid": "65.001"
+},
+{
+"n": "OurCrowd",
+"platform": "comeet",
+"slug": "ourcrowd",
+"uid": "D3.00A"
+},
+{
+"n": "OurRitual",
+"platform": "ashby",
+"slug": "ourritual"
+},
+{
+"n": "Overwolf",
+"platform": "comeet",
+"slug": "overwolf",
+"uid": "B1.001"
+},
+{
+"n": "OX Security",
+"platform": "comeet",
+"slug": "ox_security",
+"uid": "F8.006"
+},
+{
+"n": "pagayais",
+"platform": "greenhouse",
+"slug": "pagayais"
+},
+{
+"n": "Palo Alto Networks",
+"platform": "workday",
+"host": "paloaltonetworks.wd5.myworkdayjobs.com",
+"tenant": "paloaltonetworks",
+"site": "panwexternalcareers"
+},
+{
+"n": "Pango",
+"platform": "comeet",
+"slug": "pango",
+"uid": "59.002"
+},
+{
+"n": "Panorays",
+"platform": "comeet",
+"slug": "panorays",
+"uid": "97.00D"
+},
+{
+"n": "PAPAYA",
+"platform": "comeet",
+"slug": "papayagaming",
+"uid": "46.00B"
+},
+{
+"n": "Papaya Global",
+"platform": "comeet",
+"slug": "papayaglobal",
+"uid": "16.005"
+},
+{
+"n": "Paradox",
+"platform": "workday",
+"host": "workday.wd5.myworkdayjobs.com",
+"tenant": "workday",
+"site": "Workday"
+},
+{
+"n": "Paragon",
+"platform": "comeet",
+"slug": "paragon",
+"uid": "76.006"
+},
+{
+"n": "Parallel Wireless",
+"platform": "lever",
+"slug": "parallelwireless"
+},
+{
+"n": "Passportcard",
+"platform": "comeet",
+"slug": "passportcard",
+"uid": "92.00A"
+},
+{
+"n": "Paxos",
+"platform": "ashby",
+"slug": "paxos"
+},
+{
+"n": "Payoneer",
+"platform": "greenhouse",
+"slug": "payoneer"
+},
+{
+"n": "PayPal",
+"platform": "workday",
+"host": "paypal.wd1.myworkdayjobs.com",
+"tenant": "paypal",
+"site": "jobs"
+},
+{
+"n": "Pazu",
+"platform": "comeet",
+"slug": "pazu",
+"uid": "67.001"
+},
+{
+"n": "Pendo",
+"platform": "greenhouse",
+"slug": "pendo"
+},
+{
+"n": "penlink",
+"platform": "comeet",
+"slug": "cobwebs",
+"uid": "E5.002"
+},
+{
+"n": "Pentera",
+"platform": "comeet",
+"slug": "pentera",
+"uid": "C5.00D"
+},
+{
+"n": "Personetics",
+"platform": "comeet",
+"slug": "personetics",
+"uid": "83.00A"
+},
+{
+"n": "Philips",
+"platform": "workday",
+"host": "philips.wd3.myworkdayjobs.com",
+"tenant": "philips",
+"site": "jobs-and-careers"
+},
+{
+"n": "PI-Cardia",
+"platform": "comeet",
+"slug": "pi-cardia",
+"uid": "A5.00B"
+},
+{
+"n": "Ping Identity",
+"platform": "greenhouse",
+"slug": "pingidentity"
+},
+{
+"n": "Placer.ai",
+"platform": "greenhouse",
+"slug": "placerlabs"
+},
+{
+"n": "PlainID",
+"platform": "comeet",
+"slug": "plainid",
+"uid": "C4.00C"
+},
+{
+"n": "PointFive",
+"platform": "ashby",
+"slug": "pointfive"
+},
+{
+"n": "Pontera",
+"platform": "greenhouse",
+"slug": "pontera"
+},
+{
+"n": "Port",
+"platform": "comeet",
+"slug": "port",
+"uid": "59.004"
+},
+{
+"n": "Prisma Photonics",
+"platform": "comeet",
+"slug": "prismaphotonics",
+"uid": "18.00C"
+},
+{
+"n": "Protai",
+"platform": "comeet",
+"slug": "protai",
+"uid": "98.003"
+},
+{
+"n": "proteanTecs",
+"platform": "comeet",
+"slug": "proteantecs",
+"uid": "D5.00E"
+},
+{
+"n": "Qedma",
+"platform": "comeet",
+"slug": "qedma",
+"uid": "7A.006"
+},
+{
+"n": "Qmarkets",
+"platform": "smartrecruiters",
+"slug": "Qmarkets"
+},
+{
+"n": "Qodo",
+"platform": "comeet",
+"slug": "qodo",
+"uid": "B8.00B"
+},
+{
+"n": "Quality Score",
+"platform": "comeet",
+"slug": "qualityscore",
+"uid": "94.002"
+},
+{
+"n": "QuantHealth",
+"platform": "greenhouse",
+"slug": "quanthealth"
+},
+{
+"n": "Quantum Machines",
+"platform": "comeet",
+"slug": "quantummachines",
+"uid": "D6.000"
+},
+{
+"n": "Quicklizard",
+"platform": "comeet",
+"slug": "quicklizard",
+"uid": "C9.004"
+},
+{
+"n": "RADCOM",
+"platform": "comeet",
+"slug": "radcom",
+"uid": "1A.003"
+},
+{
+"n": "Rapyd",
+"platform": "comeet",
+"slug": "rapyd",
+"uid": "73.00E"
+},
+{
+"n": "Rapydo",
+"platform": "smartrecruiters",
+"slug": "Rapydo"
+},
+{
+"n": "Razor Labs",
+"platform": "comeet",
+"slug": "razorlabs",
+"uid": "A5.002"
+},
+{
+"n": "Realplay",
+"platform": "comeet",
+"slug": "realplay",
+"uid": "9A.003"
+},
+{
+"n": "Reco",
+"platform": "comeet",
+"slug": "reco",
+"uid": "3A.00D"
+},
+{
+"n": "Red Hat",
+"platform": "workday",
+"host": "redhat.wd5.myworkdayjobs.com",
+"tenant": "redhat",
+"site": "jobs"
+},
+{
+"n": "Redis",
+"platform": "ashby",
+"slug": "redis"
+},
+{
+"n": "Reflectiz",
+"platform": "comeet",
+"slug": "reflectiz",
+"uid": "CA.008"
+},
+{
+"n": "Regulus",
+"platform": "comeet",
+"slug": "regulus",
+"uid": "9A.00D"
+},
+{
+"n": "Remedio",
+"platform": "comeet",
+"slug": "remedio",
+"uid": "CA.000"
+},
+{
+"n": "Resident Home",
+"platform": "greenhouse",
+"slug": "ashleydigital"
+},
+{
+"n": "Rise",
+"platform": "comeet",
+"slug": "risecodes",
+"uid": "A9.000"
+},
+{
+"n": "Riskified",
+"platform": "greenhouse",
+"slug": "riskified"
+},
+{
+"n": "riverside.fm",
+"platform": "comeet",
+"slug": "riverside-fm",
+"uid": "66.009"
+},
+{
+"n": "Roche",
+"platform": "workday",
+"host": "roche.wd3.myworkdayjobs.com",
+"tenant": "roche",
+"site": "roche-ext"
+},
+{
+"n": "Rocoto",
+"platform": "comeet",
+"slug": "amimon",
+"uid": "50.00C"
+},
+{
+"n": "Roundforest",
+"platform": "smartrecruiters",
+"slug": "Roundforest"
+},
+{
+"n": "Rounds",
+"platform": "comeet",
+"slug": "rounds",
+"uid": "59.005"
+},
+{
+"n": "Rubrik Job Board",
+"platform": "greenhouse",
+"slug": "rubrik"
+},
+{
+"n": "RWS TrainAI",
+"platform": "lever",
+"slug": "rws"
+},
+{
+"n": "Rylo",
+"platform": "comeet",
+"slug": "nagish",
+"uid": "D8.007"
+},
+{
+"n": "safebreach",
+"platform": "greenhouse",
+"slug": "safebreach"
+},
+{
+"n": "SailPoint",
+"platform": "workday",
+"host": "sailpoint.wd1.myworkdayjobs.com",
+"tenant": "sailpoint",
+"site": "SailPoint"
+},
+{
+"n": "Salesforce",
+"platform": "workday",
+"host": "salesforce.wd12.myworkdayjobs.com",
+"tenant": "salesforce",
+"site": "External_Career_Site"
+},
+{
+"n": "Salt Security",
+"platform": "greenhouse",
+"slug": "saltsecurity"
+},
+{
+"n": "Samsung Research and Development Center Israel",
+"platform": "comeet",
+"slug": "samsung",
+"uid": "D4.005"
+},
+{
+"n": "Sayari",
+"platform": "greenhouse",
+"slug": "sayari"
+},
+{
+"n": "ScaleOps",
+"platform": "comeet",
+"slug": "scaleops",
+"uid": "99.003"
+},
+{
+"n": "SciPlay",
+"platform": "workday",
+"host": "lnw.wd5.myworkdayjobs.com",
+"tenant": "lnw",
+"site": "SciPlayExternalCareersSite"
+},
+{
+"n": "Scopely",
+"platform": "greenhouse",
+"slug": "scopely"
+},
+{
+"n": "ScyllaDB",
+"platform": "comeet",
+"slug": "scylladb",
+"uid": "E4.006"
+},
+{
+"n": "SeatPick",
+"platform": "ashby",
+"slug": "seatpick"
+},
+{
+"n": "Sedric.ai",
+"platform": "comeet",
+"slug": "sedric",
+"uid": "0A.00F"
+},
+{
+"n": "Seeking Alpha",
+"platform": "comeet",
+"slug": "seekingalpha",
+"uid": "46.006"
+},
+{
+"n": "Seemplicity Security",
+"platform": "comeet",
+"slug": "seemplicity",
+"uid": "67.00D"
+},
+{
+"n": "Semperis",
+"platform": "ashby",
+"slug": "semperis"
+},
+{
+"n": "SENAI",
+"platform": "comeet",
+"slug": "senai",
+"uid": "CA.004"
+},
+{
+"n": "Sensi.AI",
+"platform": "comeet",
+"slug": "sensi",
+"uid": "E7.00F"
+},
+{
+"n": "SentinelOne",
+"platform": "greenhouse",
+"slug": "sentinellabs"
+},
+{
+"n": "Sentra",
+"platform": "comeet",
+"slug": "sentra",
+"uid": "87.00B"
+},
+{
+"n": "Sett",
+"platform": "comeet",
+"slug": "sett",
+"uid": "4A.00B"
+},
+{
+"n": "Shapes",
+"platform": "ashby",
+"slug": "shapes"
+},
+{
+"n": "Shield",
+"platform": "comeet",
+"slug": "shieldfc",
+"uid": "A5.00E"
+},
+{
+"n": "Shortical",
+"platform": "comeet",
+"slug": "shortical",
+"uid": "3B.00A"
+},
+{
+"n": "Shva",
+"platform": "comeet",
+"slug": "shva",
+"uid": "1B.007"
+},
+{
+"n": "Silverfort",
+"platform": "comeet",
+"slug": "silverfort",
+"uid": "54.007"
+},
+{
+"n": "Similarweb",
+"platform": "greenhouse",
+"slug": "similarweb"
+},
+{
+"n": "Simply",
+"platform": "ashby",
+"slug": "simply"
+},
+{
+"n": "Singular",
+"platform": "ashby",
+"slug": "singular"
+},
+{
+"n": "Sisense",
+"platform": "ashby",
+"slug": "sisense"
+},
+{
+"n": "Skai",
+"platform": "comeet",
+"slug": "skai",
+"uid": "22.00A"
+},
+{
+"n": "Skapion",
+"platform": "comeet",
+"slug": "skapion",
+"uid": "2B.00F"
+},
+{
+"n": "Slauth.io",
+"platform": "smartrecruiters",
+"slug": "Slauthio"
+},
+{
+"n": "Smart-shooter",
+"platform": "comeet",
+"slug": "smart-shooter",
+"uid": "0B.00A"
+},
+{
+"n": "Snappy",
+"platform": "ashby",
+"slug": "snappy"
+},
+{
+"n": "Snowflake",
+"platform": "ashby",
+"slug": "snowflake"
+},
+{
+"n": "SodaStream",
+"platform": "comeet",
+"slug": "sodastream",
+"uid": "40.008"
+},
+{
+"n": "Soho House & Co.",
+"platform": "greenhouse",
+"slug": "sohohouseco"
+},
+{
+"n": "SolarEdge",
+"platform": "comeet",
+"slug": "solaredge",
+"uid": "71.00A"
+},
+{
+"n": "Solidus Labs",
+"platform": "comeet",
+"slug": "soliduslabs",
+"uid": "E6.007"
+},
+{
+"n": "Spacial AI",
+"platform": "ashby",
+"slug": "spacial"
+},
+{
+"n": "Spines",
+"platform": "comeet",
+"slug": "spines",
+"uid": "2B.001"
+},
+{
+"n": "Spotlock",
+"platform": "smartrecruiters",
+"slug": "Spotlock"
+},
+{
+"n": "Stampli",
+"platform": "comeet",
+"slug": "stampli",
+"uid": "F6.007"
+},
+{
+"n": "Start.io",
+"platform": "comeet",
+"slug": "start.io",
+"uid": "B2.004"
+},
+{
+"n": "Stigg",
+"platform": "ashby",
+"slug": "stigg"
+},
+{
+"n": "Stream Security",
+"platform": "comeet",
+"slug": "streamsecurity",
+"uid": "39.008"
+},
+{
+"n": "Sunbit",
+"platform": "comeet",
+"slug": "sunbit",
+"uid": "37.001"
+},
+{
+"n": "Sunflower",
+"platform": "comeet",
+"slug": "sunflower",
+"uid": "AA.009"
+},
+{
+"n": "Supercom",
+"platform": "comeet",
+"slug": "supercom",
+"uid": "46.00A"
+},
+{
+"n": "SuperPlay",
+"platform": "comeet",
+"slug": "superplay",
+"uid": "28.003"
+},
+{
+"n": "Surecomp",
+"platform": "comeet",
+"slug": "surecomp",
+"uid": "24.00E"
+},
+{
+"n": "Sweep",
+"platform": "ashby",
+"slug": "sweep"
+},
+{
+"n": "Sweet Security",
+"platform": "greenhouse",
+"slug": "sweetsecurity"
+},
+{
+"n": "Sygnia",
+"platform": "comeet",
+"slug": "sygnia",
+"uid": "78.00A"
+},
+{
+"n": "SysAid Technologies",
+"platform": "comeet",
+"slug": "sysaid",
+"uid": "43.00A"
+},
+{
+"n": "TA9",
+"platform": "smartrecruiters",
+"slug": "TA9"
+},
+{
+"n": "Taboola",
+"platform": "greenhouse",
+"slug": "taboola"
+},
+{
+"n": "TailorMed",
+"platform": "comeet",
+"slug": "tailormed",
+"uid": "E5.009"
+},
+{
+"n": "Talent.co",
+"platform": "comeet",
+"slug": "talentco",
+"uid": "36.005"
+},
+{
+"n": "Team8",
+"platform": "comeet",
+"slug": "team8",
+"uid": "61.003"
+},
+{
+"n": "Tenable",
+"platform": "greenhouse",
+"slug": "tenableinc"
+},
+{
+"n": "Tenengroup Ltd.",
+"platform": "comeet",
+"slug": "tenengroup",
+"uid": "93.00C"
+},
+{
+"n": "Terra Security",
+"platform": "comeet",
+"slug": "terrasecurity",
+"uid": "1B.006"
+},
+{
+"n": "Terrific",
+"platform": "lever",
+"slug": "terrific-innovation"
+},
+{
+"n": "The Jewish Agency for Israel",
+"platform": "comeet",
+"slug": "jafi",
+"uid": "C8.008"
+},
+{
+"n": "Thermo Fisher Scientific",
+"platform": "workday",
+"host": "thermofisher.wd5.myworkdayjobs.com",
+"tenant": "thermofisher",
+"site": "ThermoFisherCareers"
+},
+{
+"n": "Thetaray",
+"platform": "comeet",
+"slug": "thetaray",
+"uid": "72.00F"
+},
+{
+"n": "Tikal",
+"platform": "comeet",
+"slug": "tikalk",
+"uid": "68.00C"
+},
+{
+"n": "Toka",
+"platform": "comeet",
+"slug": "toka",
+"uid": "46.00D"
+},
+{
+"n": "Token Security",
+"platform": "greenhouse",
+"slug": "tokensecurity"
+},
+{
+"n": "Tomorrow.io",
+"platform": "greenhouse",
+"slug": "tomorrow"
+},
+{
+"n": "Tonkean",
+"platform": "lever",
+"slug": "tonkean"
+},
+{
+"n": "TopGum",
+"platform": "comeet",
+"slug": "topgummiceuticals",
+"uid": "E9.00A"
+},
+{
+"n": "Torq",
+"platform": "greenhouse",
+"slug": "torq"
+},
+{
+"n": "TowardJobs",
+"platform": "lever",
+"slug": "usasurveyjob"
+},
+{
+"n": "Transmit Security",
+"platform": "greenhouse",
+"slug": "transmitsecurity"
+},
+{
+"n": "Travel Booster",
+"platform": "comeet",
+"slug": "travelbooster",
+"uid": "37.00B"
+},
+{
+"n": "Travelier",
+"platform": "comeet",
+"slug": "bookaway",
+"uid": "64.006"
+},
+{
+"n": "TriEdge Investments",
+"platform": "ashby",
+"slug": "triedge-investments"
+},
+{
+"n": "TriEye",
+"platform": "comeet",
+"slug": "trieye",
+"uid": "A6.00E"
+},
+{
+"n": "Trigo",
+"platform": "comeet",
+"slug": "trigo",
+"uid": "A6.005"
+},
+{
+"n": "Trivago",
+"platform": "comeet",
+"slug": "holisto",
+"uid": "76.001"
+},
+{
+"n": "Trullion",
+"platform": "comeet",
+"slug": "trullion",
+"uid": "07.000"
+},
+{
+"n": "Truvid",
+"platform": "comeet",
+"slug": "truvid",
+"uid": "4A.00E"
+},
+{
+"n": "TSMG",
+"platform": "lever",
+"slug": "tsmg"
+},
+{
+"n": "Tufin",
+"platform": "comeet",
+"slug": "tufin",
+"uid": "A1.00B"
+},
+{
+"n": "U.P.PRO",
+"platform": "comeet",
+"slug": "uppro",
+"uid": "18.003"
+},
+{
+"n": "Ultra",
+"platform": "comeet",
+"slug": "ultra",
+"uid": "E3.004"
+},
+{
+"n": "Unit",
+"platform": "ashby",
+"slug": "unit"
+},
+{
+"n": "Upstream Security",
+"platform": "comeet",
+"slug": "upstream",
+"uid": "E4.003"
+},
+{
+"n": "Upwind Security",
+"platform": "comeet",
+"slug": "upwind",
+"uid": "49.004"
+},
+{
+"n": "Utila",
+"platform": "comeet",
+"slug": "utila",
+"uid": "D9.00F"
+},
+{
+"n": "UVeye",
+"platform": "comeet",
+"slug": "uveye",
+"uid": "92.00F"
+},
+{
+"n": "Variant",
+"platform": "comeet",
+"slug": "variant",
+"uid": "3B.00B"
+},
+{
+"n": "VAST Data",
+"platform": "comeet",
+"slug": "vastdata",
+"uid": "43.001"
+},
+{
+"n": "Vectorious Medical Technologies Ltd",
+"platform": "comeet",
+"slug": "vectoriousmedtech",
+"uid": "68.003"
+},
+{
+"n": "Vega",
+"platform": "comeet",
+"slug": "vega",
+"uid": "C9.009"
+},
+{
+"n": "Venice",
+"platform": "comeet",
+"slug": "venice",
+"uid": "CA.009"
+},
+{
+"n": "Verifone",
+"platform": "greenhouse",
+"slug": "verifone"
+},
+{
+"n": "Vetric",
+"platform": "comeet",
+"slug": "vetric",
+"uid": "A9.009"
+},
+{
+"n": "Vi",
+"platform": "comeet",
+"slug": "vi",
+"uid": "B1.002"
+},
+{
+"n": "Via",
+"platform": "greenhouse",
+"slug": "via"
+},
+{
+"n": "Viber",
+"platform": "comeet",
+"slug": "viber",
+"uid": "04.002"
+},
+{
+"n": "Vishay Precision Group",
+"platform": "comeet",
+"slug": "vpgsensors",
+"uid": "C8.009"
+},
+{
+"n": "Viz.ai",
+"platform": "ashby",
+"slug": "viz.ai"
+},
+{
+"n": "Voodoo",
+"platform": "ashby",
+"slug": "voodoo"
+},
+{
+"n": "Voyantis",
+"platform": "comeet",
+"slug": "voyantis",
+"uid": "86.00B"
+},
+{
+"n": "WalkMe",
+"platform": "lever",
+"slug": "walkme"
+},
+{
+"n": "Wand AI",
+"platform": "ashby",
+"slug": "wand-ai"
+},
+{
+"n": "Waterfall Security Solutions",
+"platform": "comeet",
+"slug": "waterfall-security",
+"uid": "C7.009"
+},
+{
+"n": "Way Security",
+"platform": "comeet",
+"slug": "waysecurity",
+"uid": "2B.007"
+},
+{
+"n": "We Ankor",
+"platform": "comeet",
+"slug": "weankor",
+"uid": "C6.008"
+},
+{
+"n": "Webbing",
+"platform": "comeet",
+"slug": "webbing",
+"uid": "46.00E"
+},
+{
+"n": "Webselenese",
+"platform": "comeet",
+"slug": "webselenese",
+"uid": "84.005"
+},
+{
+"n": "Webz.io",
+"platform": "comeet",
+"slug": "webz",
+"uid": "D9.00C"
+},
+{
+"n": "Welo Global",
+"platform": "lever",
+"slug": "weloglobal"
+},
+{
+"n": "WeSki",
+"platform": "comeet",
+"slug": "weski",
+"uid": "F8.00C"
+},
+{
+"n": "Wiliot",
+"platform": "comeet",
+"slug": "wiliot",
+"uid": "F6.003"
+},
+{
+"n": "Wing Assistant",
+"platform": "lever",
+"slug": "getwingapp"
+},
+{
+"n": "Wix",
+"platform": "smartrecruiters",
+"slug": "Wix2"
+},
+{
+"n": "Wiz",
+"platform": "greenhouse",
+"slug": "wizinc"
+},
+{
+"n": "Wolt",
+"platform": "greenhouse",
+"slug": "woltisrael"
+},
+{
+"n": "Workiz",
+"platform": "comeet",
+"slug": "workiz",
+"uid": "F6.006"
+},
+{
+"n": "WorldQuant",
+"platform": "greenhouse",
+"slug": "worldquant"
+},
+{
+"n": "WSC Sports",
+"platform": "comeet",
+"slug": "wsc-sports",
+"uid": "93.007"
+},
+{
+"n": "Xsight Labs",
+"platform": "comeet",
+"slug": "xsightlabs",
+"uid": "46.00C"
+},
+{
+"n": "XTEND",
+"platform": "comeet",
+"slug": "xtend",
+"uid": "85.00A"
+},
+{
+"n": "Yotpo",
+"platform": "greenhouse",
+"slug": "yotpo"
+},
+{
+"n": "Youappi",
+"platform": "comeet",
+"slug": "youappi",
+"uid": "C9.00B"
+},
+{
+"n": "Z1 Tech",
+"platform": "lever",
+"slug": "z1tech"
+},
+{
+"n": "Zafran Security",
+"platform": "ashby",
+"slug": "zafran-security"
+},
+{
+"n": "Zencity",
+"platform": "comeet",
+"slug": "zencity",
+"uid": "56.00B"
+},
+{
+"n": "Zenity",
+"platform": "comeet",
+"slug": "zenity",
+"uid": "19.000"
+},
+{
+"n": "Zero Networks",
+"platform": "comeet",
+"slug": "zeronetworks",
+"uid": "39.00F"
+},
+{
+"n": "ZeroPort",
+"platform": "comeet",
+"slug": "zeroport",
+"uid": "7A.00E"
+},
+{
+"n": "Zesty",
+"platform": "comeet",
+"slug": "zesty",
+"uid": "06.000"
+},
+{
+"n": "ZIM",
+"platform": "comeet",
+"slug": "zim",
+"uid": "72.008"
+},
+{
+"n": "Zip",
+"platform": "ashby",
+"slug": "zip"
+},
+{
+"n": "ZOLL Medical",
+"platform": "workday",
+"host": "zoll.wd5.myworkdayjobs.com",
+"tenant": "zoll",
+"site": "ZOLLMedicalCorp"
+},
+{
+"n": "Zscaler",
+"platform": "greenhouse",
+"slug": "zscaler"
+},
+{
+"n": "ZyG",
+"platform": "comeet",
+"slug": "zyg",
+"uid": "DA.006"
+}
+]
