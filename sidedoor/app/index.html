@@ -152,6 +152,14 @@ var IMPORTED=0;
   save();}catch(e){}
  history.replaceState(null,'',location.pathname+location.search);})();
 addEventListener("hashchange",function(){if(/^#import=/.test(location.hash))location.reload()});
+/* compressed variant: #importz=<base64url deflate-raw JSON>, expanded into #import= */
+(function(){var m=location.hash.match(/^#importz=([A-Za-z0-9_-]+)/);if(!m||!window.DecompressionStream)return;
+ try{var b64=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(buf){
+   var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+   location.hash='import='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}).catch(function(){});
+ }catch(e){}})();
 
 
 /* ---------- helpers ---------- */
