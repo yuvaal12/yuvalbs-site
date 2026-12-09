@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TORO UI kit · Yuval Ben Shaul</title>
+<meta name="description" content="Design tokens and live React components from TORO.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/work/w.css">
+</head><body>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="/work/">Yuval Ben Shaul</a>
+<nav><a href="/work/#work">Work</a><a href="/work/system/">System</a><a href="/work/ai/">AI</a><a href="/work/lab/">Lab</a><a href="/work/#about">About</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+<article class="wrap case">
+<a class="back mono" href="/work/">← Home</a>
+<p class="mono kindline">Design system · TORO</p>
+<h1 class="r">TORO UI kit</h1>
+<p class="lede r">The tokens and core components behind TORO’s booking product, rebuilt here as live React components. Hebrew, right to left, mobile first. Click around: they work.</p>
+<div class="tags"><span>Design tokens</span><span>Components</span><span>React</span><span>RTL</span><span>Accessibility</span></div>
+
+<section class="cs r"><div class="cs-l"><span class="mono">01 · Tokens</span></div><div class="cs-r">
+<h2>Small set, strict use</h2>
+<p>One brand turquoise, one deep shade for pressed states, a near-black for text and a cool grey surface. Status colours appear only inside status components.</p>
+<div class="tok">
+<div><i style="background:#13B5CA"></i><b>brand</b><span class="mono">#13B5CA</span></div>
+<div><i style="background:#0D9CAE"></i><b>brand-deep</b><span class="mono">#0D9CAE</span></div>
+<div><i style="background:#ACE0E1"></i><b>brand-soft</b><span class="mono">#ACE0E1</span></div>
+<div><i style="background:#0B0E14"></i><b>ink</b><span class="mono">#0B0E14</span></div>
+<div><i style="background:#F2F4F5;border:1px solid #ddd"></i><b>surface</b><span class="mono">#F2F4F5</span></div>
+<div><i style="background:#E5484D"></i><b>danger</b><span class="mono">#E5484D</span></div>
+</div>
+<div class="scale"><span class="mono">Type · Heebo</span><p style="font-size:32px;font-weight:800">32 / Display</p><p style="font-size:22px;font-weight:700">22 / Title</p><p style="font-size:16px">16 / Body</p><p style="font-size:13px">13 / Caption</p></div>
+<div class="scale"><span class="mono">Space · 4-pt grid</span><div class="sp"><i style="width:4px;height:4px"></i><span class="mono">4</span><i style="width:8px;height:8px"></i><span class="mono">8</span><i style="width:12px;height:12px"></i><span class="mono">12</span><i style="width:16px;height:16px"></i><span class="mono">16</span><i style="width:24px;height:24px"></i><span class="mono">24</span><i style="width:32px;height:32px"></i><span class="mono">32</span></div></div>
+<div class="scale"><span class="mono">Radius</span><div class="rd"><i style="border-radius:8px"></i><span class="mono">8 · inputs</span><i style="border-radius:14px"></i><span class="mono">14 · cards</span><i style="border-radius:999px"></i><span class="mono">pill · buttons</span></div></div>
+</div></section>
+
+<section class="cs r"><div class="cs-l"><span class="mono">02 · Components</span></div><div class="cs-r">
+<h2>Live, not screenshots</h2>
+<p>Buttons with every state, a phone input that validates Israeli mobile numbers, a slot picker that blocks taken times, a reminder toggle and the booking summary. Built in React with keyboard and screen-reader support.</p>
+</div></section>
+<div id="kit" class="kit r" dir="rtl" lang="he"><p class="mono" style="padding:24px">Loading components…</p></div>
+
+<section class="cs r"><div class="cs-l"><span class="mono">03 · Code</span></div><div class="cs-r">
+<h2>One component, every state</h2>
+<p>The button is the smallest piece and carries the most rules: variants, disabled, loading and an accessible busy state.</p>
+<pre class="code"><code>function Button({ variant = 'primary', loading, disabled, children, ...rest }) {
+  return (
+    &lt;button
+      className={`btn btn--${variant}`}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    &gt;
+      {loading ? &lt;Spinner label="שומר…" /&gt; : children}
+    &lt;/button&gt;
+  );
+}</code></pre>
+</div></section>
+<a class="next r" href="/work/toro/"><span class="mono">See it in the product</span><b>TORO case study →</b></a>
+</article>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="/work/kit.js"></script>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<h2 class="foot-h">Let’s talk.</h2>
+<div class="foot-row">
+<a href="mailto:yuvaal9@gmail.com">yuvaal9@gmail.com</a>
+<a href="tel:+972509113863">+972 50-911-3863</a>
+<a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+</div>
+<p class="foot-s">Haifa, Israel · Designed and built by me, in code.</p>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches, rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=v=>{if(!v.src&&v.dataset.src)v.src=v.dataset.src};
+document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v||rm)return;
+ if(fine){c.addEventListener('mouseenter',()=>{load(v);v.play().catch(()=>{});c.classList.add('playing')});c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('playing')});}
+ else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6){load(v);v.play().catch(()=>{});c.classList.add('playing')}else{v.pause();c.classList.remove('playing')}}),{threshold:[0,.6]});o.observe(c);}});
+document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
+const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
+if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero_en.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});})();
+</script>
+</body></html>
