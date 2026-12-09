@@ -9,7 +9,7 @@
 </head><body>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="/work/">Yuval Ben Shaul</a>
-<nav><a href="/work/#work">Work</a><a href="/work/#about">About</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav>
+<nav><a href="/work/#work">Work</a><a href="/work/#about">About</a><a href="/work/lab/">Lab</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav>
 </div></header>
 <main>
 <article class="wrap case">
@@ -21,7 +21,7 @@
 <div class="meta r"><div><span class="mono">Type</span><b>Self-initiated brand concept</b></div><div><span class="mono">Role</span><b>Naming, identity, packaging, site</b></div><div><span class="mono">System</span><b>Six stations, six flavors, one line</b></div><div><span class="mono">Live</span><b>Interactive site</b></div></div>
 <div class="case-cta"><a class="btn ghost" href="/chaeki/" target="_blank" rel="noopener">See the live site ↗</a></div>
 <div class="cover r"><img src="/ch/kv_hero.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div>
-<section class="cs r"><div class="cs-l"><span class="mono">01 · The idea</span></div><div class="cs-r"><h2>A tea line you ride</h2><p>CHA·EKI means “tea station”. The brand is a railway line through six Japanese tea regions, and every flavor is a station on the line. Each flavor, not the place, is the hero of its illustration.</p></div></section><div class="g-wide r"><img src="/ch/pouch_row.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div><section class="cs r"><div class="cs-l"><span class="mono">02 · The system</span></div><div class="cs-r"><h2>One line, many touchpoints</h2><p>A numbered station system (01–06) drives everything: the color of each flavor, the posters, the pouches, tins and sachets, and the gift box. Packs are designed like train tickets, so the series reads as one journey on the shelf.</p></div></section><div class="g-two r"><div><img src="/ch/ph_box.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div><div><img src="/ch/ph_tin.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div></div><section class="cs r"><div class="cs-l"><span class="mono">03 · The site</span></div><div class="cs-r"><h2>From flat to immersive</h2><p>The brand site is a living 3D journey along the line, built in code, rather than a static catalogue.</p></div></section><div class="g-wide r"><img src="/ch/tin_row.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div><div class="g-wide r"><img src="/n/chaeki_scroll.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div>
+<section class="cs r"><div class="cs-l"><span class="mono">01 · The idea</span></div><div class="cs-r"><h2>A tea line you ride</h2><p>CHA·EKI means “tea station”. The brand is a railway line through six Japanese tea regions, and every flavor is a station on the line. Each flavor, not the place, is the hero of its illustration.</p></div></section><div class="g-wide r"><img src="/ch/pouch_row.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div><section class="cs r"><div class="cs-l"><span class="mono">02 · The system</span></div><div class="cs-r"><h2>One line, many touchpoints</h2><p>A numbered station system (01–06) drives everything: the color of each flavor, the posters, the pouches, tins and sachets, and the gift box. Packs are designed like train tickets, so the series reads as one journey on the shelf.</p></div></section><div class="g-two r"><div><img src="/ch/ph_box.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div><div><img src="/ch/ph_tin.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div></div><section class="cs r"><div class="cs-l"><span class="mono">03 · The site</span></div><div class="cs-r"><h2>From flat to immersive</h2><p>The brand site is a living 3D journey along the line, built in code, rather than a static catalogue.</p></div></section><div class="g-wide r"><img src="/ch/tin_row.webp" alt="CHA·EKI" loading="lazy" decoding="async"></div><div class="g-wide g-vid r"><video src="/v/chaeki_scroll.mp4" muted loop playsinline autoplay preload="metadata" aria-label="CHA·EKI video"></video></div>
 <a class="next r" href="/work/lega6/"><span class="mono">Next project</span><b>LEGA6 →</b></a>
 </article></main>
 <footer class="foot" id="contact"><div class="wrap">
@@ -35,6 +35,15 @@
 </div></footer>
 <script>
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.r').forEach(el=>io.observe(el));})();
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches, rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=v=>{if(!v.src&&v.dataset.src)v.src=v.dataset.src};
+document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v||rm)return;
+ if(fine){c.addEventListener('mouseenter',()=>{load(v);v.play().catch(()=>{});c.classList.add('playing')});c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('playing')});}
+ else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6){load(v);v.play().catch(()=>{});c.classList.add('playing')}else{v.pause();c.classList.remove('playing')}}),{threshold:[0,.6]});o.observe(c);}});
+document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
+const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
+if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero_en.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});})();
 </script>
 </body></html>

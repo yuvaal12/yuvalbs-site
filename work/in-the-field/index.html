@@ -9,7 +9,7 @@
 </head><body>
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="/work/">Yuval Ben Shaul</a>
-<nav><a href="/work/#work">Work</a><a href="/work/#about">About</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav>
+<nav><a href="/work/#work">Work</a><a href="/work/#about">About</a><a href="/work/lab/">Lab</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav>
 </div></header>
 <main>
 <article class="wrap case">
@@ -21,7 +21,7 @@
 <div class="meta r"><div><span class="mono">Clients</span><b>El Al, Yochananof</b></div><div><span class="mono">Scope</span><b>Screen UI, wayfinding, brand application</b></div><div><span class="mono">Context</span><b>Public spaces, high traffic</b></div><div><span class="mono">Constraint</span><b>Readable in one glance, from a distance</b></div></div>
 
 <div class="cover r"><img src="/n/x_elal_sign.webp" alt="Systems in the field" loading="lazy" decoding="async"></div>
-<section class="cs r"><div class="cs-l"><span class="mono">01 · El Al · Ben Gurion Airport</span></div><div class="cs-r"><h2>A queue system in El Al’s new brand</h2><p>I took El Al’s new branding and applied it to the counter queue system: screens, signage and floor graphics that tell each passenger exactly which counter to go to. Each screen carries one number and one arrow, with nothing else competing for attention.</p></div></section><div class="g-two r"><div><img src="/n/x_elal_mob.webp" alt="Systems in the field" loading="lazy" decoding="async"></div><div><img src="/n/elal_term.webp" alt="Systems in the field" loading="lazy" decoding="async"></div></div><section class="cs r"><div class="cs-l"><span class="mono">02 · Yochananof · Supermarket kiosk</span></div><div class="cs-r"><h2>No more queueing for the queue</h2><p>A kiosk that issues queue numbers at the cheese, deli and ready-food counters, in Yochananof’s red and yellow. Large targets, three choices and a number you can read from across the aisle.</p></div></section><div class="g-wide r"><img src="/n/yo_store.webp" alt="Systems in the field" loading="lazy" decoding="async"></div><div class="g-two r"><div><img src="/n/x_yo_ui.webp" alt="Systems in the field" loading="lazy" decoding="async"></div><div><img src="/n/x_yo_tix.webp" alt="Systems in the field" loading="lazy" decoding="async"></div></div>
+<section class="cs r"><div class="cs-l"><span class="mono">01 · El Al · Ben Gurion Airport</span></div><div class="cs-r"><h2>A queue system in El Al’s new brand</h2><p>I took El Al’s new branding and applied it to the counter queue system: screens, signage and floor graphics that tell each passenger exactly which counter to go to. Each screen carries one number and one arrow, with nothing else competing for attention.</p></div></section><figure class="g-proc r"><div><img src="/a/pr_elal.webp" alt="Process: the passenger flow and screen sketches, from service choice to counter" loading="lazy" decoding="async"></div><figcaption class="mono">Process: the passenger flow and screen sketches, from service choice to counter</figcaption></figure><section class="cs r"><div class="cs-l"><span class="mono">02 · Yochananof · Supermarket kiosk</span></div><div class="cs-r"><h2>No more queueing for the queue</h2><p>A kiosk that issues queue numbers at the cheese, deli and ready-food counters, in Yochananof’s red and yellow. Large targets, three choices and a number you can read from across the aisle.</p></div></section><div class="g-two r"><div><img src="/a/elal_a.webp" alt="Systems in the field" loading="lazy" decoding="async"></div><div><img src="/a/elal_b.webp" alt="Systems in the field" loading="lazy" decoding="async"></div></div><figure class="g-proc r"><div><img src="/a/pr_yo.webp" alt="Process: brand colors, wireframes and the first screens of the kiosk" loading="lazy" decoding="async"></div><figcaption class="mono">Process: brand colors, wireframes and the first screens of the kiosk</figcaption></figure><div class="g-two r"><div><img src="/a/yo_real.webp" alt="Systems in the field" loading="lazy" decoding="async"></div><div><img src="/n/x_yo_ui.webp" alt="Systems in the field" loading="lazy" decoding="async"></div></div>
 <a class="next r" href="/work/chaeki/"><span class="mono">Next project</span><b>CHA·EKI →</b></a>
 </article></main>
 <footer class="foot" id="contact"><div class="wrap">
@@ -35,6 +35,15 @@
 </div></footer>
 <script>
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.r').forEach(el=>io.observe(el));})();
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches, rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=v=>{if(!v.src&&v.dataset.src)v.src=v.dataset.src};
+document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v||rm)return;
+ if(fine){c.addEventListener('mouseenter',()=>{load(v);v.play().catch(()=>{});c.classList.add('playing')});c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('playing')});}
+ else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6){load(v);v.play().catch(()=>{});c.classList.add('playing')}else{v.pause();c.classList.remove('playing')}}),{threshold:[0,.6]});o.observe(c);}});
+document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
+const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
+if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero_en.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});})();
 </script>
 </body></html>

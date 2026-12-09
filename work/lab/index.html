@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab · Yuval Ben Shaul</title>
+<meta name="description" content="Experiments: films, characters, packaging and style studies.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/work/w.css">
+</head><body>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="/work/">Yuval Ben Shaul</a>
+<nav><a href="/work/#work">Work</a><a href="/work/#about">About</a><a href="/work/lab/">Lab</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+<article class="wrap case">
+<a class="back mono" href="/work/">← Home</a>
+<h1 class="r">Lab</h1>
+<p class="lede r">Experiments outside client briefs: films, characters, packaging and style studies. This is where I try new AI tools before they reach real work.</p>
+<div class="lab-g"><div class="lab-i r"><div class="lab-m"><video src="/a/hero_en.mp4" poster="/work/film_poster.jpg" muted loop playsinline preload="none" controls></video></div><h3>Intro film</h3><p>A 50-second self-introduction: script, AI image and video, edit, music and voice. Each scene switches art style, from 3D clay to Art Deco to synthwave.</p></div><div class="lab-i r"><div class="lab-m"><video src="/v/toro_sheet.mp4" poster="/n/x_toro_sheet.webp" muted loop playsinline preload="none" controls></video></div><h3>TORO character</h3><p>A 3D mascot built as a pose sheet, then animated for the product, the site and ads.</p></div><div class="lab-i r"><div class="lab-m"><video src="/v/jak_pack.mp4" poster="/n/x_jak_grid.webp" muted loop playsinline preload="none" controls></video></div><h3>Jakamiro packaging</h3><p>Packaging exploration, from flat design to animated product shots.</p></div><div class="lab-i r"><div class="lab-m"><img src="/a/mk_swiss.webp" alt="One layout, many languages" loading="lazy" decoding="async"></div><h3>One layout, many languages</h3><p>The same content pushed through different visual styles: Swiss, pop, pixel, deco and synthwave.</p></div></div>
+<div class="g-six r"><div><img src="/a/mk_swiss.webp" alt="swiss" loading="lazy" decoding="async"></div><div><img src="/a/mk_pop.webp" alt="pop" loading="lazy" decoding="async"></div><div><img src="/a/mk_pixel.webp" alt="pixel" loading="lazy" decoding="async"></div><div><img src="/a/mk_deco.webp" alt="deco" loading="lazy" decoding="async"></div><div><img src="/a/mk_synth.webp" alt="synth" loading="lazy" decoding="async"></div><div><img src="/a/mk_sketch.webp" alt="sketch" loading="lazy" decoding="async"></div></div>
+<a class="next r" href="/" ><span class="mono">The full playground (Hebrew)</span><b>Visit the original site →</b></a>
+</article></main>
+<footer class="foot" id="contact"><div class="wrap">
+<h2 class="foot-h">Let’s talk.</h2>
+<div class="foot-row">
+<a href="mailto:yuvaal9@gmail.com">yuvaal9@gmail.com</a>
+<a href="tel:+972509113863">+972 50-911-3863</a>
+<a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+</div>
+<p class="foot-s">Haifa, Israel · Designed and built by me, in code.</p>
+</div></footer>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches, rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=v=>{if(!v.src&&v.dataset.src)v.src=v.dataset.src};
+document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v||rm)return;
+ if(fine){c.addEventListener('mouseenter',()=>{load(v);v.play().catch(()=>{});c.classList.add('playing')});c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('playing')});}
+ else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6){load(v);v.play().catch(()=>{});c.classList.add('playing')}else{v.pause();c.classList.remove('playing')}}),{threshold:[0,.6]});o.observe(c);}});
+document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
+const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
+if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero_en.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});})();
+</script>
+</body></html>
