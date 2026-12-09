@@ -359,3 +359,33 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
   .c-butler{right:-1%;bottom:3%;height:44%}
   .c-toro{right:17%;bottom:2%;height:34%}
 }
+
+/* ===== v4: solid headline + stacked project panels ===== */
+.hero h1 .mute{color:var(--mute);-webkit-text-stroke:0}
+.hero h1 .hl{color:var(--accent)}
+.spec .hero h1 .mute{-webkit-text-stroke:0}
+.work{padding-bottom:28px}
+.panels{position:relative}
+.panel{position:sticky;top:0;min-height:100svh;background:var(--pbg);color:var(--pfg);border-radius:28px 28px 0 0;display:flex;align-items:center;overflow:hidden;box-shadow:0 -18px 40px -24px rgba(0,0,0,.35)}
+.panel-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(70px,9vw,110px)}
+.p-n{color:color-mix(in srgb,var(--pfg) 70%,transparent)}
+.p-t h3{font-family:var(--display);font-size:clamp(56px,9vw,148px);font-weight:700;letter-spacing:-.05em;line-height:.88;margin:14px 0 18px}
+.p-t p{font-size:clamp(17px,1.5vw,20px);max-width:36ch;margin:0 0 28px;color:color-mix(in srgb,var(--pfg) 86%,transparent)}
+.p-cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;border:1.5px solid currentColor;border-radius:99px;padding:12px 20px;transition:background .2s,color .2s}
+.p-cta span{transition:transform .25s}
+.p-cta:hover{background:var(--pfg);color:var(--pbg)}
+.p-cta:hover span{transform:translateX(4px)}
+.p-m{display:block;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);transform:rotate(-1.2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.p-m:hover{transform:rotate(0) scale(1.01)}
+.p-m .card-img{aspect-ratio:16/10;border-radius:0;background:color-mix(in srgb,var(--pfg) 12%,var(--pbg))}
+.pchar{position:absolute;right:max(10px,2vw);bottom:-2%;height:min(46vh,420px);aspect-ratio:230/290;z-index:3;pointer-events:none}
+.pchar .char-in{height:100%}
+.panel .card-t{display:none}
+.motion{padding-top:clamp(60px,9vw,110px)}
+@media (max-width:860px){
+  .panel{position:relative;min-height:auto;border-radius:22px 22px 0 0}
+  .panel-in{grid-template-columns:1fr;padding-block:56px 64px}
+  .pchar{height:150px;right:12px;bottom:auto;top:28px}
+  .p-m{transform:none}
+}
+.spec .panel{outline:1px dashed var(--accent);outline-offset:-6px}
