@@ -13,7 +13,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"ברקן קידוחי קרקע בע״מ","url":"https://www.barkan-drilling.co.il/","logo":"https://www.barkan-drilling.co.il/assets/images/logo.png","telephone":"+972-3-5588881","address":{"@type":"PostalAddress","streetAddress":"אלכסנדר ינאי 14","addressLocality":"פתח תקווה","addressCountry":"IL"},"areaServed":"ישראל","knowsAbout":["קידוח כלונסאות","קידוח CFA","קידוח בנטונייט","קידוחי דיפון","מיקרופייל","עוגני קרקע","בורות ספיגה","קידוחי מי תהום"],"slogan":"50 שנה של עומק"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3"><link rel="preload" as="image" href="i/rig/00.webp">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -28,23 +28,37 @@
 
 <!-- depth gauge -->
 <aside class="gauge" aria-hidden="true">
-  <div class="g-track"><i class="g-fill"></i></div>
   <div class="g-read"><b id="depth">0.0</b><span>מ׳</span></div>
+  <div class="log"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i><b class="g-fill"></b></div>
   <div class="g-layer" id="layer">פני הקרקע</div>
 </aside>
 
 
 <main id="main">
-<div class="shaft" aria-hidden="true"><i></i><b></b></div>
-<section class="hero" id="top" data-layer="פני הקרקע">
-  <div class="hero-bg" aria-hidden="true"><img src="i/hero.webp" srcset="i/hero_m.webp 1100w, i/hero.webp 2400w" sizes="100vw" alt="" fetchpriority="high"><video class="hv" muted loop playsinline preload="none" data-src="i/hero.mp4"></video><div class="dust"></div></div>
-  <div class="hero-in">
-    <p class="kick mono">קבלן רשום · מס׳ 34604</p>
-    <h1><span class="h1k">ברקן קידוחי קרקע</span><span class="sw">50 שנה<br>של עומק.</span></h1>
-    <p class="lead">ברקן קידוחי קרקע. עסק משפחתי בדור השלישי, שמניח את היסודות לפרויקטים הגדולים בישראל: כלונסאות, CFA, בנטונייט, דיפון ומיקרופייל.</p>
-    <div class="cta"><a class="btn" href="#contact">לתיאום פגישה</a><a class="btn ghost" href="#methods">שיטות הקידוח שלנו</a></div>
+
+<section class="stage" id="top" data-layer="פני הקרקע">
+  <div class="st-pin">
+    <div class="st-sky" aria-hidden="true"><img src="i/site_plate.webp" srcset="i/site_plate_m.webp 1100w, i/site_plate.webp 2400w" sizes="100vw" alt="" fetchpriority="high"></div>
+    <div class="st-haze" aria-hidden="true"></div>
+    <div class="st-title" aria-hidden="true"><span>50 שנה</span><span>של עומק</span></div>
+    <div class="st-rig" aria-hidden="true"><img src="i/rig/00.webp" alt="" width="437" height="900"><canvas width="437" height="900"></canvas></div>
+    <div class="st-ground"><p class="st-under">כל מה שנבנה מעל הקרקע<br><em>מתחיל אצלנו מתחתיה</em></p></div>
+    <div class="st-copy">
+      <h1><span class="h1k">ברקן קידוחי קרקע</span><span class="vh">50 שנה של עומק</span></h1>
+      <p class="lead">קידוחי כלונסאות, CFA, בנטונייט, דיפון ומיקרופייל לפרויקטים הגדולים בישראל. עסק משפחתי בדור השלישי.</p>
+      <div class="cta"><a class="btn" href="#contact">לתיאום פגישה</a><a class="btn ghost" href="#methods">שיטות הקידוח</a></div>
+    </div>
+    <div class="st-meta" aria-hidden="true"><span>פתח תקווה · פרויקטים בכל הארץ</span><span>קבלן רשום 34604</span></div>
   </div>
-  <div class="scroll-hint mono" aria-hidden="true">גללו כדי לקדוח ↓</div>
+</section>
+
+<section class="numbers" aria-label="ברקן במספרים">
+  <ul class="inner">
+    <li><b data-count="50">50</b><span>שנות ניסיון בקידוח</span></li>
+    <li><b data-count="3">3</b><span>דורות במשפחה אחת</span></li>
+    <li><b data-count="14">14</b><span>פרויקטי דגל באתר</span></li>
+    <li><b data-count="19">19</b><span>קבלנים מובילים שעובדים איתנו</span></li>
+  </ul>
 </section>
 
 <section class="sec about" id="about" data-layer="אדמה עליונה">
@@ -88,7 +102,7 @@
 </section>
 
 <section class="sec water" id="water" data-layer="מי תהום">
-  <div class="plate" aria-hidden="true"><img src="i/l3_water.webp" srcset="i/l3_water_m.webp 1100w, i/l3_water.webp 2400w" sizes="100vw" alt="" loading="lazy"><video class="pv" muted loop playsinline preload="none" data-src="i/water.mp4"></video></div>
+  <div class="plate" aria-hidden="true"><img src="i/l3_water.webp" srcset="i/l3_water_m.webp 1100w, i/l3_water.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="inner split">
     <div>
       <p class="mono label">03 · מים</p>
@@ -152,6 +166,6 @@
 </main>
 
 <div class="pt" aria-hidden="true"></div>
-<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="app.js?v=3"></script>
 </body>
 </html>

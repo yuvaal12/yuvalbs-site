@@ -36,7 +36,7 @@
     const H = document.documentElement.scrollHeight - innerHeight, p = H > 0 ? Math.min(1, sy / H) : 0;
     top.classList.toggle('solid', sy > 40);
     gauge.classList.toggle('on', sy > innerHeight * .5);
-    fill.style.height = (p * 100).toFixed(1) + '%';
+    fill.style.top = (p * 100).toFixed(1) + '%';
     dep.textContent = (p * MAXD).toFixed(1);
     let cur = secs[0];
     for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .5) cur = s;
@@ -80,4 +80,37 @@
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(depth); } }, { passive: true });
   depth();
+
+  /* v3 depth stage (GSAP) */
+  const G = window.gsap, ST = window.ScrollTrigger;
+  if (G && ST && !RM && $('.stage')) {
+    G.registerPlugin(ST);
+    const mob = matchMedia('(max-width:760px)').matches;
+    G.set('.st-rig', { xPercent: mob ? -62 : -58 });
+    const intro = G.timeline({ defaults: { ease: 'power3.out' } });
+    intro.from('.st-sky', { scale: 1.18, duration: 2.2, ease: 'power2.out' }, 0)
+         .from('.st-title span', { yPercent: 40, opacity: 0, duration: 1.4, stagger: .12 }, .2)
+         .from('.st-rig', { yPercent: 14, opacity: 0, duration: 1.6 }, .35)
+         .from('.st-ground', { y: 120, duration: 1.6 }, .3)
+         .from('.st-copy > *, .st-meta', { y: 24, opacity: 0, duration: 1, stagger: .08 }, .9);
+    /* rig turntable: 45 keyed frames scrubbed by scroll */
+    const rig = $('.st-rig'), cv = rig.querySelector('canvas'), cx = cv.getContext('2d'), N = 45, fr = [];
+    let cur = -1, want = 0;
+    const draw = i => { const im = fr[i]; if (!im || !im.complete || !im.naturalWidth) return false; cx.clearRect(0, 0, 437, 900); cx.drawImage(im, 0, 0, 437, 900); cur = i; return true; };
+    const load = () => { for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `i/rig/${String(i).padStart(2, '0')}.webp`; im.onload = () => { if (i === want && draw(i)) rig.classList.add('seq'); }; fr[i] = im; } };
+    if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));
+    const seek = p => { want = Math.min(N - 1, Math.round(p * 1.6 * (N - 1))); if (want !== cur && draw(want)) rig.classList.add('seq'); };
+    const tl = G.timeline({ scrollTrigger: { trigger: '.stage', start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: s => seek(s.progress) } });
+    tl.to('.st-sky', { scale: 1.12, yPercent: -4, ease: 'none' }, 0)
+      .to('.st-title', { yPercent: -28, scale: .92, opacity: .25, ease: 'none' }, 0)
+      .to('.st-rig', { scale: mob ? 1.25 : 1.4, yPercent: 10, ease: 'none' }, 0)
+      .to('.st-ground', { y: () => -innerHeight * (mob ? .72 : .92), ease: 'none' }, 0)
+      .to('.st-copy, .st-meta', { opacity: 0, y: -30, ease: 'none', duration: .18 }, 0)
+      .from('.st-under', { opacity: 0, y: 80, ease: 'none', duration: .35 }, .3);
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const n = +el.dataset.count, o = { v: 0 };
+      G.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        onUpdate: () => { el.textContent = Math.round(o.v); } });
+    });
+  }
 })();
