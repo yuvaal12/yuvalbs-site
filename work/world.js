@@ -2,7 +2,7 @@
 (function () {
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}';
-  const FS = 'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(v.x*.5,v.y)).rgb;float a=texture2D(t,vec2(v.x*.5+.5,v.y)).r;gl_FragColor=vec4(c*a,a);}';
+  const FS = 'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){float x=clamp(v.x,.004,.996)*.5;vec3 c=texture2D(t,vec2(x,v.y)).rgb;float a=texture2D(t,vec2(x+.5,v.y)).r;a=smoothstep(.06,.94,a);gl_FragColor=vec4(c*a,a);}';
 
   function alphaVideo(el) {
     const src = el.dataset.alpha, cv = el.querySelector('canvas'), img = el.querySelector('img');
