@@ -151,7 +151,7 @@ a{color:inherit}
 .g-flow li:last-child{border-color:var(--accent)}
 .g-wire{margin:clamp(28px,4vw,44px) 0}
 .g-wire>div{background:var(--soft);border-radius:var(--r);padding:clamp(20px,4vw,48px);overflow-x:auto}
-.g-wire svg{width:100%;min-width:520px;height:auto;display:block}
+.g-wire svg{width:100%;height:auto;display:block}
 /* lab */
 .lab-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;margin-top:56px}
 .lab-m{border-radius:var(--r);overflow:hidden;background:var(--soft);aspect-ratio:16/10}
@@ -166,3 +166,8 @@ a{color:inherit}
 .reels div{display:flex;flex-direction:column;gap:6px}
 .reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#ddd;display:block}
 @media (max-width:860px){.reels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* mobile overflow guards */
+.reels>div,.g-two>div,.g-phones>div,.lab-i,.cs-l,.cs-r,.hero-t,.film{min-width:0}
+video{max-width:100%}
+.g-vid video{height:auto;aspect-ratio:auto}
+html,body{overflow-x:hidden}
