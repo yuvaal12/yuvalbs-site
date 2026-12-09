@@ -33,11 +33,11 @@
   <div class="g-layer" id="layer">פני הקרקע</div>
 </aside>
 
-<canvas id="auger" aria-hidden="true"></canvas>
 
 <main id="main">
+<div class="shaft" aria-hidden="true"><i></i><b></b></div>
 <section class="hero" id="top" data-layer="פני הקרקע">
-  <div class="hero-bg" aria-hidden="true"><img src="i/hero.webp" alt=""><div class="dust"></div></div>
+  <div class="hero-bg" aria-hidden="true"><img src="i/hero.webp" srcset="i/hero_m.webp 1100w, i/hero.webp 2400w" sizes="100vw" alt="" fetchpriority="high"><video class="hv" muted loop playsinline preload="none" data-src="i/hero.mp4"></video><div class="dust"></div></div>
   <div class="hero-in">
     <p class="kick mono">קבלן רשום · מס׳ 34604</p>
     <h1><span class="h1k">ברקן קידוחי קרקע</span><span class="sw">50 שנה<br>של עומק.</span></h1>
@@ -48,6 +48,7 @@
 </section>
 
 <section class="sec about" id="about" data-layer="אדמה עליונה">
+  <div class="plate" aria-hidden="true"><img src="i/l1_topsoil.webp" srcset="i/l1_topsoil_m.webp 1100w, i/l1_topsoil.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="inner">
     <p class="mono label">01 · מי אנחנו</p>
     <h2 class="sw">שלושה דורות של קידוח.</h2>
@@ -69,6 +70,7 @@
 </section>
 
 <section class="sec methods" id="methods" data-layer="חרסית">
+  <div class="plate" aria-hidden="true"><img src="i/l2_clay.webp" srcset="i/l2_clay_m.webp 1100w, i/l2_clay.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="inner">
     <p class="mono label">02 · שיטות קידוח</p>
     <h2 class="sw">כל קרקע<br>והשיטה שלה.</h2>
@@ -86,6 +88,7 @@
 </section>
 
 <section class="sec water" id="water" data-layer="מי תהום">
+  <div class="plate" aria-hidden="true"><img src="i/l3_water.webp" srcset="i/l3_water_m.webp 1100w, i/l3_water.webp 2400w" sizes="100vw" alt="" loading="lazy"><video class="pv" muted loop playsinline preload="none" data-src="i/water.mp4"></video></div>
   <div class="inner split">
     <div>
       <p class="mono label">03 · מים</p>
@@ -97,6 +100,7 @@
 </section>
 
 <section class="sec projects" id="projects" data-layer="סלע">
+  <div class="plate" aria-hidden="true"><img src="i/l4_limestone.webp" srcset="i/l4_limestone_m.webp 1100w, i/l4_limestone.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="inner">
     <p class="mono label">04 · פרויקטים</p>
     <h2 class="sw">מה שעומד<br>על העבודה שלנו.</h2>
@@ -121,6 +125,7 @@
 </section>
 
 <section class="sec contact" id="contact" data-layer="סלע אם">
+  <div class="plate" aria-hidden="true"><img src="i/l5_bedrock.webp" srcset="i/l5_bedrock_m.webp 1100w, i/l5_bedrock.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="inner split">
     <div>
       <p class="mono label">06 · צרו קשר</p>
@@ -147,7 +152,6 @@
 </main>
 
 <div class="pt" aria-hidden="true"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
