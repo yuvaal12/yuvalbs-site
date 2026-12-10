@@ -662,3 +662,22 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
 .menu-open .fabs{opacity:0;pointer-events:none}
 @media (max-width:760px){.fab{width:52px;height:52px}.fab-top{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.fab{transition:opacity .2s}}
+/* v16 hero: lighter rendering, unified light, no pin */
+.r-toro,.r-fig,.r-me{filter:none!important}
+.r-toro .char-in img,.r-toro .char-in canvas,.r-me .char-in img,.r-me .char-in canvas,.r-fig .char-in img,.r-fig .char-in canvas{filter:none!important}
+.room-grade{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+   radial-gradient(60% 55% at 34% 30%,rgba(255,214,150,.22),transparent 70%),
+   linear-gradient(180deg,rgba(120,40,0,0) 55%,rgba(60,20,0,.18) 100%),
+   radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(40,12,0,.38) 100%);
+  mix-blend-mode:multiply}
+.room-grade::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 30% 25%,rgba(255,236,200,.35),transparent 70%);mix-blend-mode:soft-light}
+.r-shadow{background:radial-gradient(closest-side,rgba(50,18,0,.55),rgba(50,18,0,0))!important;filter:none!important}
+.r-me .r-shadow{height:4%!important}
+.room-shade{position:absolute;inset:0;z-index:6;background:#141414;opacity:0;pointer-events:none}
+.zoomfill{display:none}
+.room,.room-pin{height:100svh}
+.scene{will-change:transform}
+.spec-sw{right:auto;left:max(16px,env(safe-area-inset-left,0px))}
+.spec-sw{transition:opacity .3s,transform .3s}
+.in-hero .spec-sw{opacity:0;transform:translateY(10px);pointer-events:none}
