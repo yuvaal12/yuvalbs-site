@@ -16,7 +16,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x0b0a09, 26, 70);
+scene.fog = new THREE.Fog(0x0b0a09, 48, 120);
 const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
 
 /* ---------- strata (metres, y down is negative) ---------- */
@@ -31,79 +31,104 @@ const S = [
 BK.strata = S;
 const layerAt = y => { for (let i = 0; i < S.length; i++) if (y > S[i].bot) return i; return S.length - 1; };
 
-/* ---------- point-cloud cutaway (quadrant x>0,z>0 removed) ---------- */
-const H = 50, R = 14, N = MOB ? 70000 : 150000;
-const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), aux = new Float32Array(N * 2);
-const rnd = Math.random;
-// cheap value noise for banding
-const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-const vnoise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-  const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
-  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
-for (let i = 0; i < N; i++) {
-  let x, y, z;
-  const f = rnd();
-  if (f < 0.4) { x = -rnd() * 0.5; z = rnd() * R; y = -rnd() * H; }          // face x=0 (z>0)
-  else if (f < 0.8) { z = -rnd() * 0.5; x = rnd() * R; y = -rnd() * H; }     // face z=0 (x>0)
-  else { // top surface, minus the removed quadrant
-    do { x = (rnd() * 2 - 1) * R; z = (rnd() * 2 - 1) * R; } while (x > 0 && z > 0);
-    y = -rnd() * 0.35;
-  }
-  // wavy boundaries: perturb y used for colouring along the face
-  const u = x + z;
-  const yy = y + (vnoise(u * 0.18, 3.1) - 0.5) * 1.6 + (vnoise(u * 0.6, 7.7) - 0.5) * 0.35;
-  const L = layerAt(yy), s = S[L];
-  const g = 0.78 + rnd() * 0.42 + (vnoise(u * 1.4, y * 1.4) - 0.5) * 0.35; // grain
-  // pebbles / lenses
-  const peb = rnd() < 0.035 ? 1.35 : 1;
-  col[i * 3] = s.c[0] * g * peb; col[i * 3 + 1] = s.c[1] * g * peb; col[i * 3 + 2] = s.c[2] * g * peb;
-  pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-  aux[i * 2] = s.water ? 1 : 0; aux[i * 2 + 1] = rnd();
-}
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-geo.setAttribute('aux', new THREE.BufferAttribute(aux, 2));
-
+/* ---------- shaded cutaway: two section faces + top, procedural strata ---------- */
+const H = 50, R = 14;
 const U = {
-  uTime: { value: 0 }, uTip: { value: 0.5 }, uScale: { value: 1 }, uSize: { value: MOB ? 0.2 : 0.15 },
-  uFogC: { value: new THREE.Color(0x0b0a09) }, uFogN: { value: 26 }, uFogF: { value: 70 },
+  uTime: { value: 0 }, uTip: { value: 0.5 },
+  uFogC: { value: new THREE.Color(0x0b0a09) }, uFogN: { value: 48 }, uFogF: { value: 120 },
+  uKey: { value: new THREE.Vector3(0.55, 0.55, 0.62).normalize() },
 };
-const pmat = new THREE.ShaderMaterial({
-  uniforms: U, vertexColors: true, transparent: false,
-  vertexShader: `
-    attribute vec2 aux; uniform float uTime,uTip,uScale,uSize; varying vec3 vC; varying float vD,vK;
-    void main(){
-      vec3 p = position; vec3 c = color;
-      float r = length(p.xz);
-      // drilled hole: material removed above the tip
-      if (p.y > uTip && r < 0.95) { gl_Position = vec4(2.,2.,2.,1.); gl_PointSize = 0.; return; }
-      // spoil kicked out around the bit
-      float near = smoothstep(2.6, 0.9, r) * smoothstep(2.2, 0.0, abs(p.y - uTip));
-      p.xz += normalize(p.xz + 1e-4) * near * (0.18 + 0.12 * sin(uTime * 22. + aux.y * 40.));
-      p.y += near * 0.08 * sin(uTime * 17. + aux.y * 31.);
-      c *= 1. + near * 0.6;
-      // groundwater shimmer
-      if (aux.x > .5) { float w = .5 + .5 * sin(uTime * 1.6 + p.z * .9 - p.x * .7 + aux.y * 6.28); c = mix(c, c * vec3(1.15,1.45,1.8), w * w * .55); }
-      vec4 mv = modelViewMatrix * vec4(p, 1.);
-      gl_Position = projectionMatrix * mv;
-      gl_PointSize = uSize * uScale / -mv.z * (.85 + aux.y * .45);
-      vC = c; vD = -mv.z; vK = near;
-    }`,
-  fragmentShader: `
-    uniform vec3 uFogC; uniform float uFogN,uFogF; varying vec3 vC; varying float vD,vK;
-    void main(){
-      vec2 q = gl_PointCoord - .5; float d = dot(q,q); if (d > .25) discard;
-      vec3 c = vC * (1. - d * 1.2);
-      c += vec3(.95,.45,.15) * vK * .25;
-      float f = smoothstep(uFogN, uFogF, vD);
-      gl_FragColor = vec4(mix(c, uFogC, f), 1.);
-      #include <colorspace_fragment>
-    }`,
-});
-const cloud = new THREE.Points(geo, pmat);
-scene.add(cloud);
+const NOISE = `
+  float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+  float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+    return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p*=2.03;a*=.5;}return s;}
+  float cell(vec3 p){vec3 i=floor(p),f=fract(p);float d=1.;
+    for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(x,y,z);vec3 o=vec3(h3(i+g),h3(i+g+13.1),h3(i+g+27.7));d=min(d,length(g+o-f));}
+    return d;}
+`;
+const LAY = S.map((s, i) => `if(yy>${s.bot.toFixed(1)}){c=vec3(${s.c.map(v => v.toFixed(3)).join(',')});L=${i}.;}`).join('else ');
+const vert = `
+  varying vec3 vW; varying vec3 vN; varying float vD;
+  void main(){ vec4 w = modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal);
+    vec4 mv = viewMatrix*w; vD=-mv.z; gl_Position=projectionMatrix*mv; }`;
+const frag = `
+  uniform float uTime,uTip,uFogN,uFogF; uniform vec3 uFogC,uKey; varying vec3 vW; varying vec3 vN; varying float vD;
+  ${NOISE}
+  vec3 strata(vec3 p, out float L){
+    float u = p.x + p.z;
+    float yy = p.y + (fbm(vec3(u*.12,3.1,0.))-.5)*2.2 + (n3(vec3(u*.7,7.7,1.))-.5)*.35;
+    vec3 c = vec3(.27,.26,.25); L = ${S.length - 1}.;
+    ${LAY}
+    return c;
+  }
+  void main(){
+    vec3 p = vW;
+    float r = length(p.xz);
+    // drilled hole through the section faces
+    if (p.y > uTip && r < .95 && abs(vN.y) < .5) discard;
+    float L; vec3 c = strata(p, L);
+    vec3 q = p * vec3(1.,1.,1.);
+    float g1 = fbm(q*3.2), g2 = fbm(q*14.), g3 = n3(q*48.);
+    c *= .72 + g1*.42 + (g2-.5)*.32 + (g3-.5)*.14;
+    // laminations in clay / limestone bedding
+    if (L==1.) c *= .9 + .1*sin(p.y*22. + g1*6.);
+    if (L==4. || L==5.) { c *= .88 + .12*smoothstep(.0,.08,abs(fract(p.y*.55+g1*.4)-.5)); }
+    // pebbles & stones
+    float cl = cell(q*vec3(2.4,3.4,2.4));
+    float peb = smoothstep(.22,.12,cl) * step(.55, h3(floor(q*vec3(2.4,3.4,2.4))));
+    if (L==0. || L==2.) c = mix(c, c*1.45+.04, peb*.8);
+    if (L==4.) c = mix(c, c*.7, peb*.5);
+    // groundwater: wet, darker, moving sheen
+    if (L==3.) { float w = fbm(vec3(p.x*.6 - uTime*.25, p.y*1.4, p.z*.6 + uTime*.18));
+      c = mix(c*.75, vec3(.36,.56,.72), smoothstep(.45,.85,w)*.55); c += vec3(.15,.25,.35)*pow(max(0.,sin(p.y*3.+uTime*1.3+g1*8.)),24.)*.4; }
+    // top surface: compacted fill, slightly lighter, with tyre-worn tone
+    if (vN.y > .5) { c = vec3(.21,.18,.15) * (.7 + g1*.6 + (g2-.5)*.3); float gx = abs(fract(p.x*.25)-.5), gz = abs(fract(p.z*.25)-.5); c *= .93 + .07*smoothstep(.0,.02,min(gx,gz)); }
+    // lighting
+    float dif = max(dot(normalize(vN), uKey), 0.);
+    vec3 col = c * (.38 + .9*dif);
+    // ambient occlusion near the cut corner & bit glow
+    float tipd = length(vec3(p.x, p.y-uTip, p.z));
+    col += vec3(1.,.48,.16) * .35 * exp(-tipd*1.1);
+    col *= .82 + .18*smoothstep(0., 2.5, r);
+    float f = smoothstep(uFogN, uFogF, vD);
+    gl_FragColor = vec4(mix(col, uFogC, f), 1.);
+    #include <colorspace_fragment>
+  }`;
+const emat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide });
+// face A: plane x=0, spanning z 0..R ; face B: plane z=0, spanning x 0..R
+const fa = new THREE.Mesh(new THREE.PlaneGeometry(R, H, 1, 1), emat); fa.rotation.y = -Math.PI / 2; fa.position.set(0, -H / 2, R / 2); scene.add(fa);
+const fb = new THREE.Mesh(new THREE.PlaneGeometry(R, H, 1, 1), emat); fb.position.set(R / 2, -H / 2, 0); scene.add(fb);
+// top: L-shaped surface (three quadrants)
+[[-R / 2, -R / 2], [R / 2, -R / 2], [-R / 2, R / 2]].forEach(([x, z]) => { const t = new THREE.Mesh(new THREE.PlaneGeometry(R, R), emat); t.rotation.x = -Math.PI / 2; t.position.set(x, 0, z); scene.add(t); });
+// bore wall: quarter cylinder exposing the drilled hole
+const boreGeo = new THREE.CylinderGeometry(.95, .95, 1, 32, 1, true, 0, Math.PI / 2);
+const bore = new THREE.Mesh(boreGeo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: vert, fragmentShader: frag.replace('if (p.y > uTip && r < .95 && abs(vN.y) < .5) discard;', ''), side: THREE.BackSide }));
+scene.add(bore);
+
+
+/* completed pile heads on the site surface: a grid of concrete caps */
+{
+  const capG = new THREE.CylinderGeometry(.42, .42, .22, 20);
+  const capM = new THREE.MeshStandardMaterial({ color: 0x8f8a82, roughness: .85, metalness: 0 });
+  const pos = [];
+  for (let x = -12; x <= 12; x += 4) for (let z = -12; z <= 12; z += 4) { if (x > -1 && z > -1) continue; if (Math.abs(x) < 2 && Math.abs(z) < 2) continue; pos.push([x, z]); }
+  const inst = new THREE.InstancedMesh(capG, capM, pos.length); const m = new THREE.Matrix4();
+  pos.forEach(([x, z], i) => { m.makeTranslation(x, .11, z); inst.setMatrixAt(i, m); }); scene.add(inst);
+  // rebar stubs
+  const rb = new THREE.InstancedMesh(new THREE.CylinderGeometry(.025, .025, .7, 5), new THREE.MeshStandardMaterial({ color: 0x5a3a26, roughness: .6, metalness: .5 }), pos.length * 6);
+  let k = 0; pos.forEach(([x, z]) => { for (let j = 0; j < 6; j++) { const a = j / 6 * Math.PI * 2; m.makeTranslation(x + Math.cos(a) * .3, .55, z + Math.sin(a) * .3); rb.setMatrixAt(k++, m); } }); scene.add(rb);
+}
+
+/* spoil particles thrown off the bit */
+const SN = MOB ? 500 : 1200, sp = new Float32Array(SN * 3), sa = new Float32Array(SN);
+for (let i = 0; i < SN; i++) { const a = Math.random() * Math.PI / 2, rr = .9 + Math.random() * 1.4; sp[i * 3] = Math.cos(a) * rr; sp[i * 3 + 1] = Math.random() * 2.2; sp[i * 3 + 2] = Math.sin(a) * rr; sa[i] = Math.random(); }
+const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sgeo.setAttribute('seed', new THREE.BufferAttribute(sa, 1));
+const spoil = new THREE.Points(sgeo, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false,
+  vertexShader: `attribute float seed; uniform float uTime,uTip; varying float vA; void main(){ vec3 p=position; float t=fract(uTime*.35+seed); p.y=uTip+p.y*t; p.xz*=1.+t*.3; vA=(1.-t)*.8; vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv; gl_PointSize=(2.+seed*3.)*(30./-mv.z); }`,
+  fragmentShader: `varying float vA; void main(){ vec2 q=gl_PointCoord-.5; if(dot(q,q)>.25) discard; gl_FragColor=vec4(.78,.6,.42,vA); }` }));
+scene.add(spoil);
 
 /* ---------- strata boundary lines + depth ticks on the cut faces ---------- */
 const lp = [];
@@ -134,6 +159,7 @@ scene.add(new THREE.HemisphereLight(0xcfd6e0, 0x2a1d14, 0.55));
 const key = new THREE.DirectionalLight(0xffe2c4, 2.4); key.position.set(18, 14, 22); scene.add(key);
 const rim = new THREE.PointLight(0xf26a1b, 40, 14, 1.6); scene.add(rim);
 
+const rnd = Math.random;
 /* ---------- dust above ground ---------- */
 const DN = MOB ? 500 : 1400, dp = new Float32Array(DN * 3);
 for (let i = 0; i < DN; i++) { dp[i * 3] = (rnd() * 2 - 1) * 30; dp[i * 3 + 1] = rnd() * 22; dp[i * 3 + 2] = (rnd() * 2 - 1) * 30; }
@@ -154,7 +180,6 @@ function size() {
   // push the subject to the left on desktop so the RTL text column stays clear
   if (!MOB) cam.setViewOffset(W, Hh, W * 0.16, 0, W, Hh); else cam.clearViewOffset();
   cam.updateProjectionMatrix();
-  U.uScale.value = Hh / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))) * renderer.getPixelRatio();
 }
 addEventListener('resize', size); size();
 
@@ -172,14 +197,15 @@ function loop(now) {
   // tip leads the camera a little
   const tip = -Math.max(0.2, d + 1.2);
   U.uTime.value = t; U.uTip.value = tip;
+  bore.scale.y = Math.max(.01, -tip); bore.position.y = tip / 2;
   auger.position.y = tip; auger.rotation.y = RM ? 0 : -t * 2.4;
   rim.position.set(1.6, tip + 0.4, 1.6);
   // orbit: wide establishing shot at the surface, closing in as we descend
   const ang = THREE.MathUtils.lerp(0.95, 0.42, Math.min(1, k * 1.6)) + Math.sin(t * 0.15) * 0.03;
-  const rad = THREE.MathUtils.lerp(MOB ? 40 : 34, MOB ? 24 : 19, Math.min(1, k * 2.2)) + (1 - ei) * 10;
-  const lift = THREE.MathUtils.lerp(13, 3.2, Math.min(1, k * 2.6));
+  const rad = THREE.MathUtils.lerp(MOB ? 62 : 46, MOB ? 26 : 22, Math.min(1, k * 2.2)) + (1 - ei) * 12;
+  const lift = THREE.MathUtils.lerp(MOB ? 24 : 18, 3.4, Math.min(1, k * 2.6));
   cam.position.set(Math.sin(ang) * rad, -d + lift + (1 - ei) * 6, Math.cos(ang) * rad);
-  look.set(0, -d - 1.5, 0); cam.lookAt(look);
+  look.set(MOB ? 0 : 3, -d - (d < 1 ? 5 : 1.5), MOB ? 0 : 3); cam.lookAt(look);
   dust.position.y = -t * 0.08 % 1; dust.material.opacity = 0.45 * Math.max(0, 1 - d / 6);
   renderer.render(scene, cam);
   // labels

@@ -162,7 +162,7 @@ h2{margin:0 0 28px;font-weight:500;font-size:clamp(38px,4.6vw,72px);line-height:
 @media (max-width:860px){.top nav{display:none}.split2{grid-template-columns:1fr}}
 @media (max-width:760px){
   body{font-size:16px}
-  .vign{background:linear-gradient(0deg,rgba(11,10,9,.94) 0%,rgba(11,10,9,.7) 45%,rgba(11,10,9,.1) 75%),linear-gradient(180deg,rgba(11,10,9,.6) 0,rgba(11,10,9,0) 16%)}
+  .vign{background:linear-gradient(0deg,rgba(11,10,9,.92) 0%,rgba(11,10,9,.55) 38%,rgba(11,10,9,0) 62%),linear-gradient(180deg,rgba(11,10,9,.6) 0,rgba(11,10,9,0) 16%)}
   .hud{top:auto;bottom:auto;top:84px;transform:none;flex-direction:row;align-items:center;gap:10px}
   .hud-r{display:none}.hud-d b{font-size:18px}
   .ch{padding-block:120px 90px;display:flex;flex-direction:column;justify-content:flex-end}

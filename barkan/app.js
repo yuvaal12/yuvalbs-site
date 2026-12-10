@@ -30,7 +30,8 @@
     bar.style.transform = `scaleY(${Math.min(1, dd / MAX).toFixed(4)})`;
     const nm = stratum(dd); if (hudL.textContent !== nm) hudL.textContent = nm;
     top.classList.toggle('solid', scrollY > 40);
-    hud.classList.toggle('on', scrollY > innerHeight * 0.3);
+    const inSolid = $$('.solid').some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; });
+    hud.classList.toggle('on', scrollY > innerHeight * 0.3 && !inSolid);
   }
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
