@@ -573,3 +573,8 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
   .scene{position:relative;left:50%;top:auto;transform:translateX(-50%);width:calc(64svh * 2784 / 1504);height:64svh;aspect-ratio:auto}
   .r-me .tag{display:none}
 }
+/* v10.1 placement on the new plate */
+.r-toro{left:31.35%;bottom:27.9%;height:22%}
+.r-me{aspect-ratio:504/1000;left:45.2%;bottom:6.2%;height:80%}
+.r-me .r-shadow{left:18%;right:8%;bottom:.4%;height:3%}
+.r-me{left:41%;bottom:6.2%;height:72%}
