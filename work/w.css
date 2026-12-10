@@ -599,3 +599,24 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
 @media (prefers-reduced-motion:reduce){.nav nav,.nav nav a,.burger i{transition:none!important}}
 @media (max-width:760px){.nav.open{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media (max-width:760px){.nav nav a:not(.cta):nth-child(2){display:block}.nav nav a:not(.cta){color:#F7EFE6}}
+/* v12 desk figures */
+.r-fig{position:absolute;z-index:2;filter:drop-shadow(0 1cqw .8cqw rgba(0,0,0,.28));will-change:transform}
+.r-fig .char-in{position:absolute;inset:0;height:100%;animation:none}
+.r-fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+.r-fig .char-in img,.r-fig .char-in canvas{filter:sepia(.14) saturate(1.06) brightness(.97)}
+.r-fig .r-shadow{left:12%;right:12%;bottom:0;height:4%}
+.r-fig .tag{position:absolute;left:50%;top:-30px;transform:translate(-50%,6px);white-space:nowrap;background:#F7EFE6;color:#1a1a1a;border-radius:99px;padding:6px 10px;font-size:11px;opacity:0;transition:.25s;pointer-events:none}
+.r-fig:hover .tag,.r-fig:focus-visible .tag{opacity:1;transform:translate(-50%,0)}
+.r-bernie{aspect-ratio:280/340;left:77.6%;bottom:35.2%;height:12.5%}
+.r-butler{aspect-ratio:184/340;left:83.8%;bottom:35.2%;height:16.5%}
+@media (max-width:760px){.r-fig{transform:none!important}.r-fig .tag{display:none}.r-bernie{left:79%;height:12.5%}.r-butler{left:86%}}
+.r-bernie{bottom:34.3%}
+.r-fig .char-in,.r-toro .char-in{transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+.r-fig:hover .char-in,.r-toro:hover .char-in{transform:translateY(-7%) rotate(-3deg)}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#1F3FD1;display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .3s;mix-blend-mode:normal}
+.cur span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}.cur.big span{opacity:1}
+.cur.hide{opacity:0}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cur{display:none}}
+.cur.big{width:68px;height:68px;margin:14px 0 0 14px}

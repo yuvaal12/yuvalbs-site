@@ -22,6 +22,8 @@
 <div class="room-img" data-mp="6"><video id="roomv" muted loop playsinline autoplay preload="auto" poster="/work/room2.webp" aria-hidden="true"><source src="/work/room_bg.mp4" type="video/mp4"></video></div>
 <h1 class="rh"><span class="rh-l" data-mp="22">Design<b></b></span><span class="rh-r" data-mp="18"><i>&amp;code</i></span></h1>
 <a class="r-toro" href="/work/toro/" aria-label="TORO case study" data-mp="12"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/toro.mp4"><img src="/work/chars/toro.webp" alt="" width="460" height="580"><canvas></canvas></div><span class="tag mono">TORO · booking SaaS ↗</span></a>
+<a class="r-fig r-bernie" href="/work/bernie/" aria-label="Bernie case study" data-mp="16"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/bernie.mp4"><img src="/work/chars/bernie.webp" alt="" width="280" height="340"><canvas></canvas></div><span class="tag mono">Bernie · AI coach ↗</span></a>
+<a class="r-fig r-butler" href="/work/richard/" aria-label="Richard case study" data-mp="14"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/butler.mp4"><img src="/work/chars/butler.webp" alt="" width="184" height="340"><canvas></canvas></div><span class="tag mono">Richard · fintech ↗</span></a>
 <a class="r-me" href="#about" aria-label="About Yuval" data-mp="9"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/yuval.mp4"><img src="/work/chars/yuval.webp" alt="" width="504" height="1000"><canvas></canvas></div><span class="tag mono">That’s me · about ↗</span></a>
 <div class="r-lines rl-s mono"><p><span>&gt;</span> design lead. brands, products, ui.</p><p><span>&gt;</span> builds what he designs, in react.</p><p><span>&gt;</span> ai in every step, sketch to ship.</p></div>
 </div>
@@ -63,7 +65,7 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
     onUpdate:s=>nav.classList.toggle('on-room',s.progress<.82)}});
   tl.to('.rh-l',{xPercent:-60,opacity:0,ease:'power2.in',duration:.35},0)
     .to('.rh-r',{xPercent:60,opacity:0,ease:'power2.in',duration:.35},0)
-    .to('.rl-s,.room-ui,.r-toro',{opacity:0,duration:.2},0)
+    .to('.rl-s,.room-ui,.r-toro,.r-fig',{opacity:0,duration:.2},0)
     .to(sc,{scale:9,ease:'power2.in',duration:1},0)
     .to('.zoomfill',{opacity:1,duration:.18},.82);
   gsap.set(sc,{transformOrigin:'51.8% 30.5%'});
@@ -120,6 +122,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelector
 <ul class="exp r"><li><span class="mono">2025 – now</span><b>Design Team Lead, Graphic Design Department</b><span>Leos Media and Interactive Group</span></li><li><span class="mono">2022 – now</span><b>Founder &amp; Owner</b><span>LEGA6 Ltd · digital product &amp; software studio</span></li><li><span class="mono">2020 – now</span><b>Graphic Designer &amp; Front-end Developer</b><span>Freelance</span></li><li><span class="mono">2021 – 2022</span><b>Graphic Designer</b><span>SMIU – Social Media It’s Us</span></li><li><span class="mono">2019</span><b>Marketing Manager</b><span>Orkol Smart Systems</span></li><li><span class="mono">2017 – 2019</span><b>Computerization Officer, team of 10</b><span>IDF</span></li><li><span class="mono">2014 – 2015</span><b>Software Tester</b><span>Check Point</span></li></ul>
 </div>
 </section>
+<div class="cur" aria-hidden="true"><span>View</span></div>
+<script>(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var c=document.querySelector('.cur'),l=c.firstChild,x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;c.classList.remove('hide')},{passive:true});document.addEventListener('mouseleave',function(){c.classList.add('hide')});(function f(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(f)})();document.addEventListener('mouseover',function(e){var a=e.target.closest('.r-toro,.r-fig,.r-me,.ix-r a,.ix-r,.card,[data-cur]');if(a){l.textContent=a.getAttribute('data-cur')||(a.classList.contains('r-me')?'Hi':'View');c.classList.add('big')}else c.classList.remove('big')})})()</script>
 </main>
 <footer class="foot" id="contact"><div class="wrap">
 <h2 class="foot-h">Let’s talk.</h2>
