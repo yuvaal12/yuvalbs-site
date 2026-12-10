@@ -443,3 +443,19 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
 .panel .pchar{position:absolute;right:-3%;left:auto;top:auto;bottom:-6%;height:92%;aspect-ratio:230/290;z-index:3;pointer-events:none;transform:none!important}
 .panel{overflow:clip}
 @media (max-width:860px){.panel .pchar{height:62%;right:-2%;bottom:-8%;top:auto}}
+
+/* ===== v7 hero: characters stand on a shared floor beside the intro, nothing overlaps the headline ===== */
+.hero{min-height:auto;justify-content:flex-start;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(48px,6vw,88px)}
+.hero h1{max-width:none;font-size:clamp(48px,8.6vw,148px);margin-bottom:clamp(40px,5vw,72px)}
+.hero-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:clamp(32px,5vw,80px)}
+.stage{position:relative;inset:auto;display:flex;align-items:flex-end;justify-content:flex-end;gap:clamp(4px,1.5vw,24px);height:clamp(220px,19vw,300px);pointer-events:auto;border-bottom:1px solid #d9d6cf;min-width:0}
+.stage .char{position:relative;inset:auto;top:auto;right:auto;left:auto;bottom:auto;transform:none!important;flex:0 0 auto}
+.stage .c-toro{height:76%;aspect-ratio:230/290}
+.stage .c-bernie{height:64%;aspect-ratio:280/340;margin-bottom:12%}
+.stage .c-butler{height:100%;aspect-ratio:184/340}
+.stage .char::after{bottom:-1%}
+@media (max-width:860px){
+  .hero-g{grid-template-columns:1fr}
+  .stage{height:clamp(170px,48vw,240px);justify-content:center;gap:2px;margin-bottom:0;order:-1}
+  .stage .c-toro,.stage .c-bernie,.stage .c-butler{left:auto;right:auto;bottom:auto}
+}
