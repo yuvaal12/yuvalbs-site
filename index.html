@@ -57,7 +57,7 @@ const de=document.documentElement;de.classList.add('is-home');
 const room=document.getElementById('room'),sc=document.getElementById('scene'),nav=document.querySelector('.nav');
 setTimeout(()=>room.classList.add('go'),de.classList.contains('ld-quick')?300:1700);
 let lenis=null;
-if(!rm&&window.Lenis){lenis=new Lenis({lerp:.12,wheelMultiplier:1,smoothWheel:true,syncTouch:false});}
+if(!rm&&window.Lenis){lenis=window.lenis=new Lenis({lerp:.12,wheelMultiplier:1,smoothWheel:true,syncTouch:false});}
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
  if(desk&&!rm){
@@ -167,4 +167,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
  e.preventDefault();document.documentElement.classList.add('ld-quick');ld.classList.remove('gone','out');void ld.offsetWidth;ld.classList.add('in');setTimeout(()=>location.href=u.href,620)});
 addEventListener('pageshow',ev=>{if(ev.persisted){ld.classList.remove('in');out()}});})();
 </script>
+<div class="fabs"><button class="fab fab-top" type="button" aria-label="Back to top" data-cur="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><a class="fab fab-wa" href="https://wa.me/972509113863?text=Hi%20Yuval%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="WhatsApp Yuval" data-cur="Chat"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5Zm0 22.7c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A10.3 10.3 0 1 1 16 26.2Zm5.7-7.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.2 3.1 2.2 3.3 5.3 4.6c2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.4Z"/></svg></a></div>
+<script>(function(){var t=document.querySelector('.fab-top');if(!t)return;var f=function(){t.classList.toggle('on',scrollY>innerHeight*.8)};addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(window.lenis&&!rm)window.lenis.scrollTo(0,{duration:1.2});else scrollTo({top:0,behavior:rm?'auto':'smooth'})})})()</script>
 </body></html>
