@@ -92,7 +92,7 @@ Promise.all(LS.map(src=>fetch(src+'.json').then(r=>r.json()).then(L=>new Promise
 const N=mob()?70:160,pg=new T.BufferGeometry(),pp=new Float32Array(N*3),pr=new Float32Array(N);const rr=rnd(7);
 for(let i=0;i<N;i++){pp[i*3]=(rr()-.5)*40;pp[i*3+1]=(rr()-.5)*24;pp[i*3+2]=-(3+rr()*40);pr[i]=rr()}
 pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('rn',new T.BufferAttribute(pr,1));
-const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:U.t,px:{value:1},c1:{value:new T.Color(S.mote||'#2F5BFF')}},
+const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:U.t,px:{value:1},c1:{value:new T.Color(S.mote||'#0B7F8A')}},
  vertexShader:'uniform float t,px;attribute float rn;varying float f;void main(){vec3 p=position;p.y+=mod(t*(.15+rn*.25)+rn*30.,24.)-12.;p.x+=sin(t*.4+rn*20.)*.6;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=px*(2.+rn*5.)*(18./-mv.z);f=.35+.65*sin(t*1.5+rn*40.)*.5+.5;}',
  fragmentShader:'uniform vec3 c1;varying float f;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c1,smoothstep(.5,0.,d)*.55*f);}'});
 scene.add(new T.Points(pg,pm));
