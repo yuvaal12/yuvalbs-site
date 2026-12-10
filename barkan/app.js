@@ -1,116 +1,62 @@
-/* Barkan · motion layer: word reveals, depth gauge, strata, 3D auger (three.js) */
-(function () {
+(() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BK = (window.BK = window.BK || { depth: 0 });
+  const G = window.gsap, ST = window.ScrollTrigger;
 
-  /* split headings into words for the reveal */
-  $$('.sw').forEach(el => {
-    let i = 0;
-    const walk = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t => {
-          if (!t) return;
-          if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
-          const w = document.createElement('span'); w.className = 'w';
-          const c = document.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i++); c.textContent = t;
-          w.appendChild(c); f.appendChild(w);
-        });
-        n.replaceWith(f);
-      }
-    });
-    walk(el);
+  /* split headings into words (no letter splitting: Hebrew ligatures stay intact) */
+  $$('.split').forEach(h => {
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
   });
-  $$('.card,.values>div,.pj figure,.photo,.facts li,.form').forEach(e => e.classList.add('rv'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  $$('.sw,.rv').forEach(e => io.observe(e));
-  requestAnimationFrame(() => $('.hero .sw') && $('.hero .sw').classList.add('in'));
 
-  /* header, gauge, hero parallax */
-  const top = $('.top'), gauge = $('.gauge'), fill = $('.g-fill'), dep = $('#depth'), lay = $('#layer'), heroImg = $('.hero-bg img');
-  const secs = $$('[data-layer]');
-  const MAXD = 30; // gauge metres over the whole page (visual metaphor)
-  let sy = scrollY;
+  /* scroll → depth (piecewise linear between section tops) */
+  const secs = $$('.ch[data-depth]');
+  const hudD = $('#hudD'), hudL = $('#hudL'), bar = $('#hudBar'), top = $('.top'), hud = $('.hud');
+  const MAX = 44;
+  const stratum = dd => { const S = BK.strata; if (!S) return ''; if (dd < 0.3) return 'פני הקרקע'; for (const s of S) if (-dd > s.bot) return s.name; return S[S.length - 1].name; };
   function onScroll() {
-    sy = scrollY;
-    const H = document.documentElement.scrollHeight - innerHeight, p = H > 0 ? Math.min(1, sy / H) : 0;
-    top.classList.toggle('solid', sy > 40);
-    gauge.classList.toggle('on', sy > innerHeight * .5);
-    fill.style.top = (p * 100).toFixed(1) + '%';
-    dep.textContent = (p * MAXD).toFixed(1);
-    let cur = secs[0];
-    for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .5) cur = s;
-    if (lay.textContent !== cur.dataset.layer) lay.textContent = cur.dataset.layer;
-    gauge.classList.toggle('dark', cur.matches('.projects,.clients'));
-    if (heroImg && !RM && sy < innerHeight * 1.2) heroImg.style.transform = `scale(1.08) translate3d(0,${(sy * .18).toFixed(1)}px,0)`;
+    const line = scrollY + innerHeight * 0.55;
+    let dd = 0;
+    for (let i = 0; i < secs.length; i++) {
+      const a = secs[i], b = secs[i + 1];
+      const ta = a.offsetTop, da = +a.dataset.depth;
+      if (!b) { dd = da; break; }
+      const tb = b.offsetTop, db = +b.dataset.depth;
+      if (line < tb) { dd = da + (db - da) * Math.max(0, Math.min(1, (line - ta) / (tb - ta))); break; }
+    }
+    if (scrollY < innerHeight * 0.35) dd = Math.max(0, (scrollY / (innerHeight * 0.35)) * 0.6);
+    BK.depth = dd;
+    hudD.textContent = dd.toFixed(1);
+    bar.style.transform = `scaleY(${Math.min(1, dd / MAX).toFixed(4)})`;
+    const nm = stratum(dd); if (hudL.textContent !== nm) hudL.textContent = nm;
+    top.classList.toggle('solid', scrollY > 40);
+    const inSolid = $$('.solid').some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; });
+    hud.classList.toggle('on', scrollY > innerHeight * 0.3 && !inSolid);
   }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  /* motion */
+  if (G && ST && !RM) {
+    G.registerPlugin(ST);
+    const tl = G.timeline({ defaults: { ease: 'expo.out' }, delay: 0.25 });
+    tl.from('.h1b .ln > span', { yPercent: 105, duration: 1.6, stagger: 0.12 })
+      .from('.h1s, .hero-f > *, .cue', { opacity: 0, y: 18, duration: 1.2, stagger: 0.08 }, 0.5)
+      .from('.top', { opacity: 0, y: -12, duration: 1 }, 0.6);
+    G.to('.hero .wrap', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: true } });
+    $$('.split').forEach(h => G.from(h.querySelectorAll('.w > span'), { yPercent: 110, duration: 1.2, stagger: 0.05, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
+    $$('.idx, .body, .stats li, .vals li, .mlist li, .links, .pj li, .logos li, .ct li, .form, .all').forEach(el =>
+      G.from(el, { opacity: 0, y: 26, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+    $$('.pj figure img').forEach(im => G.fromTo(im, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: im.closest('figure'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('[data-count]').forEach(el => { const n = +el.dataset.count, o = { v: 0 };
+      G.to(o, { v: n, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: () => (el.textContent = Math.round(o.v)) }); });
+  }
 
   /* form: front-end only in this prototype */
   const form = $('#form'), msg = $('#fmsg');
   form && form.addEventListener('submit', e => {
     e.preventDefault();
     const ok = form.name.value.trim() && /^0\d{8,9}$/.test(form.phone.value.replace(/\D/g, ''));
-    msg.textContent = ok ? 'תודה, נחזור אליכם בהקדם.' : 'נא למלא שם ומספר טלפון תקין.';
+    msg.textContent = ok ? 'תודה, נחזור אליכם בהקדם' : 'נא למלא שם וטלפון תקין';
+    msg.classList.toggle('err', !ok);
   });
-
-  /* lazy videos (hero dust/haze, groundwater) fade in over their still */
-  const vio = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); } v.play().catch(() => {}); }
-    else v.pause();
-  }), { rootMargin: '200px' });
-  if (!RM) $$('video[data-src]').forEach(v => vio.observe(v));
-
-  /* depth: plates drift slower than the page, the drill string turns with the scroll */
-  const plates = $$('.plate'), shaft = $('.shaft i');
-  let ticking = false;
-  function depth() {
-    ticking = false;
-    if (RM) return;
-    const vh = innerHeight;
-    for (const p of plates) {
-      const r = p.parentElement.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) continue;
-      const k = (r.top + r.height / 2 - vh / 2) / vh;
-      p.firstElementChild.style.transform = `translate3d(0,${(k * -9).toFixed(2)}%,0) scale(1.06)`;
-      const v = p.querySelector('video'); if (v) v.style.transform = p.firstElementChild.style.transform;
-    }
-    if (shaft) shaft.style.setProperty('--spin', (scrollY * .9).toFixed(1) + 'px');
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(depth); } }, { passive: true });
-  depth();
-
-  /* v3 depth stage (GSAP) */
-  const G = window.gsap, ST = window.ScrollTrigger;
-  if (G && ST && !RM && $('.stage')) {
-    G.registerPlugin(ST);
-    const mob = matchMedia('(max-width:760px)').matches;
-    G.set('.st-rig', { xPercent: mob ? -62 : -58 });
-    const intro = G.timeline({ defaults: { ease: 'power3.out' } });
-    intro.from('.st-sky', { scale: 1.18, duration: 2.2, ease: 'power2.out' }, 0)
-         .from('.st-title span', { yPercent: 40, opacity: 0, duration: 1.4, stagger: .12 }, .2)
-         .from('.st-rig', { yPercent: 14, opacity: 0, duration: 1.6 }, .35)
-         .from('.st-ground', { y: 120, duration: 1.6 }, .3)
-         .from('.st-copy > *, .st-meta', { y: 24, opacity: 0, duration: 1, stagger: .08 }, .9);
-    /* rig turntable: 45 keyed frames scrubbed by scroll */
-    const rig = $('.st-rig'), cv = rig.querySelector('canvas'), cx = cv.getContext('2d'), N = 45, fr = [];
-    let cur = -1, want = 0;
-    const draw = i => { const im = fr[i]; if (!im || !im.complete || !im.naturalWidth) return false; cx.clearRect(0, 0, 437, 900); cx.drawImage(im, 0, 0, 437, 900); cur = i; return true; };
-    const load = () => { for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `i/rig/${String(i).padStart(2, '0')}.webp`; im.onload = () => { if (i === want && draw(i)) rig.classList.add('seq'); }; fr[i] = im; } };
-    if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));
-    const seek = p => { want = Math.min(N - 1, Math.round(p * 1.6 * (N - 1))); if (want !== cur && draw(want)) rig.classList.add('seq'); };
-    const tl = G.timeline({ scrollTrigger: { trigger: '.stage', start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: s => seek(s.progress) } });
-    tl.to('.st-sky', { scale: 1.12, yPercent: -4, ease: 'none' }, 0)
-      .to('.st-title', { yPercent: -28, scale: .92, opacity: .25, ease: 'none' }, 0)
-      .to('.st-rig', { scale: mob ? 1.25 : 1.4, yPercent: 10, ease: 'none' }, 0)
-      .to('.st-ground', { y: () => -innerHeight * (mob ? .72 : .92), ease: 'none' }, 0)
-      .to('.st-copy, .st-meta', { opacity: 0, y: -30, ease: 'none', duration: .18 }, 0)
-      .from('.st-under', { opacity: 0, y: 80, ease: 'none', duration: .35 }, .3);
-    document.querySelectorAll('[data-count]').forEach(el => {
-      const n = +el.dataset.count, o = { v: 0 };
-      G.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-        onUpdate: () => { el.textContent = Math.round(o.v); } });
-    });
-  }
 })();
