@@ -4,168 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>קידוח כלונסאות, CFA ובנטונייט | ברקן קידוחי קרקע · 50 שנות ניסיון</title>
-<meta name="description" content="ברקן קידוחי קרקע בע״מ. עסק משפחתי בדור השלישי, כ-50 שנות ניסיון בקידוחי כלונסאות, CFA, בנטונייט, דיפון, מיקרופייל ובורות ספיגה.">
+<meta name="description" content="ברקן קידוחי קרקע בע״מ. עסק משפחתי בדור השלישי, כ-50 שנות ניסיון בקידוחי כלונסאות, CFA, בנטונייט, דיפון, מיקרופייל ובורות ספיגה לפרויקטים הגדולים בישראל.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.barkan-drilling.co.il/">
 <meta property="og:title" content="ברקן קידוחי קרקע · 50 שנה של עומק">
 <meta property="og:description" content="קידוחי כלונסאות, CFA, בנטונייט, דיפון, מיקרופייל ובורות ספיגה. עסק משפחתי בדור השלישי.">
-<meta property="og:image" content="i/hero.webp"><meta property="og:locale" content="he_IL">
+<meta property="og:image" content="i/pj/pj01.webp"><meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#0B0A09">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"ברקן קידוחי קרקע בע״מ","url":"https://www.barkan-drilling.co.il/","logo":"https://www.barkan-drilling.co.il/assets/images/logo.png","telephone":"+972-3-5588881","address":{"@type":"PostalAddress","streetAddress":"אלכסנדר ינאי 14","addressLocality":"פתח תקווה","addressCountry":"IL"},"areaServed":"ישראל","knowsAbout":["קידוח כלונסאות","קידוח CFA","קידוח בנטונייט","קידוחי דיפון","מיקרופייל","עוגני קרקע","בורות ספיגה","קידוחי מי תהום"],"slogan":"50 שנה של עומק"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3"><link rel="preload" as="image" href="i/rig/00.webp">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
+<canvas id="earth" aria-hidden="true"></canvas>
+<div class="vign" aria-hidden="true"></div>
+<div class="labels" id="labels" aria-hidden="true"></div>
+
 <header class="top">
   <a class="logo" href="#top" aria-label="ברקן קידוחי קרקע, לראש הדף"><img src="i/logo.png" alt="ברקן קידוחי קרקע בע״מ" width="199" height="111"></a>
   <nav aria-label="ניווט ראשי">
-    <a href="#about">מי אנחנו</a><a href="#methods">שיטות קידוח</a><a href="#projects">פרויקטים</a><a href="#clients">לקוחות</a>
+    <a href="#about">מי אנחנו</a><a href="#methods">שיטות קידוח</a><a href="#projects">פרויקטים</a><a href="#clients">לקוחות</a><a href="#contact">צרו קשר</a>
   </nav>
-  <a class="call" href="tel:035588881"><span>03-5588881</span></a>
+  <a class="call" href="tel:035588881"><span class="num" dir="ltr">03-5588881</span></a>
 </header>
 
-<!-- depth gauge -->
-<aside class="gauge" aria-hidden="true">
-  <div class="g-read"><b id="depth">0.0</b><span>מ׳</span></div>
-  <div class="log"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i><b class="g-fill"></b></div>
-  <div class="g-layer" id="layer">פני הקרקע</div>
+<aside class="hud" aria-hidden="true">
+  <div class="hud-d"><b id="hudD">0.0</b><span>מ׳</span></div>
+  <div class="hud-r"><i id="hudBar"></i></div>
+  <div class="hud-l" id="hudL">פני הקרקע</div>
 </aside>
-
 
 <main id="main">
 
-<section class="stage" id="top" data-layer="פני הקרקע">
-  <div class="st-pin">
-    <div class="st-sky" aria-hidden="true"><img src="i/site_plate.webp" srcset="i/site_plate_m.webp 1100w, i/site_plate.webp 2400w" sizes="100vw" alt="" fetchpriority="high"></div>
-    <div class="st-haze" aria-hidden="true"></div>
-    <div class="st-title" aria-hidden="true"><span>50 שנה</span><span>של עומק</span></div>
-    <div class="st-rig" aria-hidden="true"><img src="i/rig/00.webp" alt="" width="437" height="900"><canvas width="437" height="900"></canvas></div>
-    <div class="st-ground"><p class="st-under">כל מה שנבנה מעל הקרקע<br><em>מתחיל אצלנו מתחתיה</em></p></div>
-    <div class="st-copy">
-      <h1><span class="h1k">ברקן קידוחי קרקע</span><span class="vh">50 שנה של עומק</span></h1>
+<section class="ch hero" id="top" data-depth="0">
+  <div class="wrap">
+    <h1><span class="h1s">ברקן קידוחי קרקע</span><span class="h1b"><span class="ln"><span>50 שנה</span></span><span class="ln"><span>של עומק</span></span></span></h1>
+    <div class="hero-f">
       <p class="lead">קידוחי כלונסאות, CFA, בנטונייט, דיפון ומיקרופייל לפרויקטים הגדולים בישראל. עסק משפחתי בדור השלישי.</p>
       <div class="cta"><a class="btn" href="#contact">לתיאום פגישה</a><a class="btn ghost" href="#methods">שיטות הקידוח</a></div>
     </div>
-    <div class="st-meta" aria-hidden="true"><span>פתח תקווה · פרויקטים בכל הארץ</span><span>קבלן רשום 34604</span></div>
+  </div>
+  <p class="cue mono" aria-hidden="true"><span>גללו כדי לקדוח</span><i></i></p>
+</section>
+
+<section class="ch about" id="about" data-depth="4">
+  <div class="wrap side">
+    <p class="idx mono">01 · מי אנחנו</p>
+    <h2 class="split">שלושה דורות מתחת לכל פרויקט גדול</h2>
+    <p class="body">ברקן קידוחי קרקע הוקמה כעסק משפחתי ופועלת כבר כ-50 שנה. היום הדור השלישי מוביל את החברה, עם אותו עיקרון: לעשות את העבודה שמתחת לקרקע נכון, כי כל מה שנבנה מעליה תלוי בה.</p>
+    <ul class="stats">
+      <li><b data-count="50">50</b><span>שנות ניסיון</span></li>
+      <li><b data-count="3">3</b><span>דורות במשפחה</span></li>
+      <li><b>34604</b><span>קבלן רשום</span></li>
+    </ul>
+    <ul class="vals">
+      <li><b>מצוינות</b><span>עבודה מדויקת לפי התכנון, בלי קיצורי דרך</span></li>
+      <li><b>איכות</b><span>ציוד מתוחזק וצוותים מנוסים בכל אתר</span></li>
+      <li><b>בטיחות</b><span>עבודה בטוחה גם ליד תשתיות ומבנים קיימים</span></li>
+      <li><b>חדשנות</b><span>שיטות קידוח מתקדמות לכל סוג קרקע</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="numbers" aria-label="ברקן במספרים">
-  <ul class="inner">
-    <li><b data-count="50">50</b><span>שנות ניסיון בקידוח</span></li>
-    <li><b data-count="3">3</b><span>דורות במשפחה אחת</span></li>
-    <li><b data-count="14">14</b><span>פרויקטי דגל באתר</span></li>
-    <li><b data-count="19">19</b><span>קבלנים מובילים שעובדים איתנו</span></li>
-  </ul>
-</section>
-
-<section class="sec about" id="about" data-layer="אדמה עליונה">
-  <div class="plate" aria-hidden="true"><img src="i/l1_topsoil.webp" srcset="i/l1_topsoil_m.webp 1100w, i/l1_topsoil.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
-  <div class="inner">
-    <p class="mono label">01 · מי אנחנו</p>
-    <h2 class="sw">שלושה דורות של קידוח.</h2>
-    <div class="cols">
-      <p>ברקן קידוחי קרקע הוקמה כעסק משפחתי ופועלת כבר כ-50 שנה. היום הדור השלישי מוביל את החברה, עם אותו עיקרון: לעשות את העבודה שמתחת לקרקע נכון, כי כל מה שנבנה מעליה תלוי בה.</p>
-      <ul class="facts">
-        <li><b>~50</b><span>שנות ניסיון</span></li>
-        <li><b>3</b><span>דורות במשפחה</span></li>
-        <li><b>34604</b><span>מספר קבלן רשום</span></li>
-      </ul>
-    </div>
-    <div class="values">
-      <div><span class="mono">01</span><h3>מצוינות</h3><p>עבודה מדויקת לפי התכנון, בלי קיצורי דרך.</p></div>
-      <div><span class="mono">02</span><h3>איכות</h3><p>ציוד מתוחזק וצוותים מנוסים בכל אתר.</p></div>
-      <div><span class="mono">03</span><h3>בטיחות</h3><p>עבודה בטוחה גם ליד תשתיות מתח גבוה.</p></div>
-      <div><span class="mono">04</span><h3>חדשנות</h3><p>שיטות קידוח מתקדמות לכל סוג קרקע.</p></div>
-    </div>
+<section class="ch methods" id="methods" data-depth="11">
+  <div class="wrap side wide">
+    <p class="idx mono">02 · שיטות קידוח</p>
+    <h2 class="split">כל קרקע והשיטה שלה</h2>
+    <ol class="mlist">
+      <li><a href="https://www.barkan-drilling.co.il/piles-drillng"><span class="n mono">01</span><b>קידוחי כלונסאות</b><span class="d">יסודות עמוקים לבניינים, גשרים ותשתיות, לפי תכנון הקונסטרוקטור</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/cfa-drillings"><span class="n mono">02</span><b>קידוח CFA</b><span class="d">מקדח רציף ויציקה תוך כדי שליפה, מהיר ושקט יחסית</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/bentonite-drilling"><span class="n mono">03</span><b>קידוח בנטונייט</b><span class="d">קידוח רטוב בתמיכת בנטונייט, לקרקע לא יציבה ומי תהום</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/piled-retaining-walls"><span class="n mono">04</span><b>דיפון וקירות כלונסאות</b><span class="d">קירות תמך לחפירות עמוקות בסביבה בנויה</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/micropiles-drilling"><span class="n mono">05</span><b>מיקרופייל</b><span class="d">כלונסאות בקוטר קטן לחיזוק יסודות ולשטח מוגבל</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/עוגני-קרקע"><span class="n mono">06</span><b>עוגני קרקע</b><span class="d">עיגון קירות דיפון וקרקע בחפירות ובמדרונות</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/cesspits-drillings"><span class="n mono">07</span><b>בורות ספיגה</b><span class="d">ניקוז מי נגר ושפכים</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="https://www.barkan-drilling.co.il/dry-borings"><span class="n mono">08</span><b>קידוח יבש וידני</b><span class="d">לאתרים צפופים ולעבודה ליד מבנים קיימים</span><i aria-hidden="true">←</i></a></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec methods" id="methods" data-layer="חרסית">
-  <div class="plate" aria-hidden="true"><img src="i/l2_clay.webp" srcset="i/l2_clay_m.webp 1100w, i/l2_clay.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
-  <div class="inner">
-    <p class="mono label">02 · שיטות קידוח</p>
-    <h2 class="sw">כל קרקע<br>והשיטה שלה.</h2>
-    <div class="grid">
-      <a class="card" href="https://www.barkan-drilling.co.il/piles-drillng"><span class="mono">01</span><h3>קידוחי כלונסאות</h3><p>יסודות עמוקים לבניינים, גשרים ותשתיות, לפי תכנון הקונסטרוקטור.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/cfa-drillings"><span class="mono">02</span><h3>קידוח CFA</h3><p>קידוח במקדח רציף ויציקה תוך כדי שליפה, מהיר ושקט יחסית.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/bentonite-drilling"><span class="mono">03</span><h3>קידוח בנטונייט</h3><p>קידוח רטוב בתמיכת תמיסת בנטונייט, לקרקעות לא יציבות ומי תהום.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/piled-retaining-walls"><span class="mono">04</span><h3>דיפון וקירות כלונסאות</h3><p>קירות תמך מכלונסאות צמודים לחפירות עמוקות בסביבה בנויה.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/micropiles-drilling"><span class="mono">05</span><h3>מיקרופייל</h3><p>כלונסאות בקוטר קטן לחיזוק יסודות ולעבודה בשטח מוגבל, כולל באבן.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/עוגני-קרקע"><span class="mono">06</span><h3>עוגני קרקע</h3><p>עיגון קירות דיפון וקרקע בחפירות ובמדרונות.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/cesspits-drillings"><span class="mono">07</span><h3>בורות ספיגה</h3><p>קידוח בורות ספיגה לניקוז מי נגר ושפכים.</p><span class="more">למידע נוסף ←</span></a>
-      <a class="card" href="https://www.barkan-drilling.co.il/dry-borings"><span class="mono">08</span><h3>קידוח יבש וידני</h3><p>לאתרים צפופים ולעבודה עדינה ליד מבנים קיימים.</p><span class="more">למידע נוסף ←</span></a>
-    </div>
+<section class="ch water" id="water" data-depth="15">
+  <div class="wrap side">
+    <p class="idx mono">03 · מי תהום</p>
+    <h2 class="split">גם כשהקרקע רטובה</h2>
+    <p class="body">כשהקידוח פוגש מי תהום או קרקע מתמוטטת, עובדים בתמיכת בנטונייט או נוזל פולימרי, כדי שהבור יישאר יציב עד היציקה. קידוחי מים ומי תהום לחקלאות, לתעשייה ולבנייה.</p>
+    <p class="links"><a href="https://www.barkan-drilling.co.il/groundwater-drilling">קידוח מי תהום</a><a href="https://www.barkan-drilling.co.il/polymer-drilling-fluid">קידוח בנוזל פולימרי</a></p>
   </div>
 </section>
 
-<section class="sec water" id="water" data-layer="מי תהום">
-  <div class="plate" aria-hidden="true"><img src="i/l3_water.webp" srcset="i/l3_water_m.webp 1100w, i/l3_water.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
-  <div class="inner split">
+<section class="ch projects solid" id="projects" data-depth="24">
+  <div class="wrap">
+    <div class="head"><p class="idx mono">04 · פרויקטים</p><h2 class="split">מה שעומד על העבודה שלנו</h2><a class="all" href="https://www.barkan-drilling.co.il/projects">לכל הפרויקטים ←</a></div>
+    <ul class="pj">
+      <li class="big"><figure><img src="i/pj/pj01.webp" alt="קידוחים בהקמת מחלף גלילות" loading="lazy"><figcaption><b>הקמת מחלף גלילות</b><span>אשטרום</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj02.webp" alt="עבודות ביסוס לקניון חדרה" loading="lazy"><figcaption><b>ביסוס קניון חדרה</b><span>גרין מבנים</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj03.webp" alt="קידוחי תשתיות לגשרים" loading="lazy"><figcaption><b>תשתיות לגשרים</b><span>דניה סיבוס</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj05.webp" alt="תשתית לגשר וינגייט" loading="lazy"><figcaption><b>וינגייט, תשתית לגשר</b><span>דניה סיבוס</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj04.webp" alt="פרויקט קידוחים בראשון לציון" loading="lazy"><figcaption><b>ראשון לציון</b><span>קידוחי יסודות</span></figcaption></figure></li>
+      <li class="big"><figure><img src="i/pj/pj11.webp" alt="קידוחים לבית משפט השלום בבת ים" loading="lazy"><figcaption><b>בית משפט השלום בת ים</b><span>קידוחי יסודות</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj07.webp" alt="תחנת משטרת רמת גן" loading="lazy"><figcaption><b>תחנת משטרת רמת גן</b><span>דניה סיבוס</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj08.webp" alt="שכונת מגורים בן שמן" loading="lazy"><figcaption><b>שכונת מגורים בן שמן</b><span>דניה סיבוס</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj12.webp" alt="מתחם הגדנ״ע" loading="lazy"><figcaption><b>מתחם הגדנ״ע</b><span>אשטרום</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj10.webp" alt="פרויקט גינדי באור יהודה" loading="lazy"><figcaption><b>גינדי, אור יהודה</b><span>גינדי החזקות</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj09.webp" alt="פינוי בינוי רחוב חנקין חולון" loading="lazy"><figcaption><b>פינוי בינוי חנקין, חולון</b><span>התחדשות עירונית</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj14.webp" alt="בית ספר עירוני ד׳ בתל אביב" loading="lazy"><figcaption><b>בית ספר עירוני ד׳</b><span>תל אביב</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj06.webp" alt="מחיר למשתכן בגליל ים" loading="lazy"><figcaption><b>מחיר למשתכן, גליל ים</b><span>מגורים</span></figcaption></figure></li>
+      <li><figure><img src="i/pj/pj13.webp" alt="מחיר למשתכן בשכונת אגמים נתניה" loading="lazy"><figcaption><b>אגמים, נתניה</b><span>מחיר למשתכן</span></figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch clients solid" id="clients" data-depth="34">
+  <div class="wrap">
+    <div class="head"><p class="idx mono">05 · לקוחות</p><h2 class="split">הקבלנים הגדולים בונים עלינו</h2></div>
+    <ul class="logos">
+      <li><img src="i/cl/cl01.png" alt="אשטרום" loading="lazy"></li><li><img src="i/cl/cl02.png" alt="דניה סיבוס" loading="lazy"></li><li><img src="i/cl/cl03.png" alt="אלקטרה בנייה" loading="lazy"></li><li><img src="i/cl/cl04.png" alt="גינדי החזקות" loading="lazy"></li><li><img src="i/cl/cl05.png" alt="אורון" loading="lazy"></li><li><img src="i/cl/cl06.png" alt="רמי שבירו" loading="lazy"></li><li><img src="i/cl/cl07.png" alt="שוהם הנדסה" loading="lazy"></li><li><img src="i/cl/cl08.png" alt="גיא ודורון לוי" loading="lazy"></li><li><img src="i/cl/cl09.png" alt="דוראל" loading="lazy"></li><li><img src="i/cl/cl10.png" alt="להב אנרגיה" loading="lazy"></li><li><img src="i/cl/cl11.png" alt="אולניק" loading="lazy"></li><li><img src="i/cl/cl12.png" alt="אסף לופו" loading="lazy"></li><li><img src="i/cl/cl13.png" alt="שמשון זליג" loading="lazy"></li><li><img src="i/cl/cl14.png" alt="אלמוג" loading="lazy"></li><li><img src="i/cl/cl15.png" alt="מ.ל.ט מבנים" loading="lazy"></li><li><img src="i/cl/cl16.png" alt="אאורה" loading="lazy"></li><li><img src="i/cl/cl17.png" alt="בוני בניין" loading="lazy"></li><li><img src="i/cl/cl18.png" alt="דוניץ אחים" loading="lazy"></li><li><img src="i/cl/cl19.png" alt="אלקטרה דנקו" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch contact solid" id="contact" data-depth="44">
+  <div class="wrap split2">
     <div>
-      <p class="mono label">03 · מים</p>
-      <h2 class="sw">עד שמגיעים<br>למים.</h2>
-      <p>קידוחי מים ומי תהום, כולל קידוח בתמיכת נוזל פולימרי, לחקלאות, לתעשייה ולפרויקטים בבנייה.</p>
-    </div>
-    <figure class="photo"><img src="i/rig.webp" alt="מכונת קידוח של ברקן באתר עבודה" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="sec projects" id="projects" data-layer="סלע">
-  <div class="plate" aria-hidden="true"><img src="i/l4_limestone.webp" srcset="i/l4_limestone_m.webp 1100w, i/l4_limestone.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
-  <div class="inner">
-    <p class="mono label">04 · פרויקטים</p>
-    <h2 class="sw">מה שעומד<br>על העבודה שלנו.</h2>
-    <div class="pj">
-      <figure><img src="i/p_glilot.webp" alt="מחלף גלילות" loading="lazy"><figcaption><b>מחלף גלילות</b><span class="mono">עבור אשטרום</span></figcaption></figure>
-      <figure><img src="i/p_benshemen.webp" alt="שכונת מגורים בן שמן" loading="lazy"><figcaption><b>שכונת מגורים בן שמן</b><span class="mono">עבור דניה סיבוס</span></figcaption></figure>
-      <figure><img src="i/p_site.webp" alt="קידוחים באתר בנייה" loading="lazy"><figcaption><b>בית משפט השלום בת ים</b><span class="mono">קידוחי יסודות</span></figcaption></figure>
-      <figure><img src="i/p_rig.webp" alt="מכונת קידוח כלונסאות" loading="lazy"><figcaption><b>בית ספר ד׳, תל אביב</b><span class="mono">עבור עיריית תל אביב</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec clients" id="clients" data-layer="סלע">
-  <div class="inner">
-    <p class="mono label">05 · לקוחות</p>
-    <h2 class="sw">עובדים עם הגדולים.</h2>
-  </div>
-  <div class="marquee" aria-label="רשימת לקוחות"><div class="mq">
-    <span>אשטרום</span><span>אלקטרה בנייה</span><span>קבוצת אורון</span><span>דניה סיבוס</span><span>דוניץ</span><span>דוראל</span><span>גיא את דורון לוי</span><span>רמי שבירו</span><span>שמשון זליג</span>
-    <span aria-hidden="true">אשטרום</span><span aria-hidden="true">אלקטרה בנייה</span><span aria-hidden="true">קבוצת אורון</span><span aria-hidden="true">דניה סיבוס</span><span aria-hidden="true">דוניץ</span><span aria-hidden="true">דוראל</span><span aria-hidden="true">גיא את דורון לוי</span><span aria-hidden="true">רמי שבירו</span><span aria-hidden="true">שמשון זליג</span>
-  </div></div>
-</section>
-
-<section class="sec contact" id="contact" data-layer="סלע אם">
-  <div class="plate" aria-hidden="true"><img src="i/l5_bedrock.webp" srcset="i/l5_bedrock_m.webp 1100w, i/l5_bedrock.webp 2400w" sizes="100vw" alt="" loading="lazy"></div>
-  <div class="inner split">
-    <div>
-      <p class="mono label">06 · צרו קשר</p>
-      <h2 class="sw">בואו נתחיל<br>מהיסודות.</h2>
+      <p class="idx mono">06 · צרו קשר</p>
+      <h2 class="split">בואו נתחיל מהיסודות</h2>
       <ul class="ct">
-        <li><span class="mono">טלפון</span><a href="tel:035588881" dir="ltr">03-5588881</a></li>
+        <li><span class="mono">טלפון</span><a class="num" href="tel:035588881" dir="ltr">03-5588881</a></li>
         <li><span class="mono">משרד</span><span>אלכסנדר ינאי 14, פתח תקווה</span></li>
+        <li><span class="mono">קבלן רשום</span><span class="num">34604</span></li>
       </ul>
     </div>
     <form class="form" id="form" novalidate>
       <label>שם מלא<input name="name" autocomplete="name" required></label>
       <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
-      <label>סוג העבודה<select name="type"><option>כלונסאות</option><option>CFA</option><option>בנטונייט</option><option>דיפון</option><option>מיקרופייל</option><option>בורות ספיגה</option><option>קידוח מים</option><option>אחר</option></select></label>
+      <label class="full">סוג העבודה<select name="type"><option>כלונסאות</option><option>CFA</option><option>בנטונייט</option><option>דיפון</option><option>מיקרופייל</option><option>בורות ספיגה</option><option>קידוח מים</option><option>אחר</option></select></label>
       <label class="full">פרטים על הפרויקט<textarea name="msg" rows="3"></textarea></label>
       <button class="btn full" type="submit">שליחה</button>
       <p class="msg" id="fmsg" role="status"></p>
     </form>
   </div>
-  <nav class="seo" aria-label="כל שיטות הקידוח">
+  <nav class="seo wrap" aria-label="כל שיטות הקידוח">
 <a href="https://www.barkan-drilling.co.il/soil-drilling">קידוחי קרקע</a><a href="https://www.barkan-drilling.co.il/piles-drillng">קידוח כלונסאות</a><a href="https://www.barkan-drilling.co.il/foundations-drilling">קידוח יסודות</a><a href="https://www.barkan-drilling.co.il/cfa-drillings">קידוחי CFA</a><a href="https://www.barkan-drilling.co.il/bentonite-drilling">קידוחי בנטונייט</a><a href="https://www.barkan-drilling.co.il/קידוחי-דיפון">קידוחי דיפון</a><a href="https://www.barkan-drilling.co.il/contiguous-walls">קירות דיפון</a><a href="https://www.barkan-drilling.co.il/piles-types">סוגי כלונסאות</a><a href="https://www.barkan-drilling.co.il/micropiles-drilling">מיקרופייל</a><a href="https://www.barkan-drilling.co.il/stone-micropile-boring">קידוחי אבן</a><a href="https://www.barkan-drilling.co.il/groundwater-drilling">קידוח מי תהום</a><a href="https://www.barkan-drilling.co.il/polymer-drilling-fluid">קידוחי מים</a><a href="https://www.barkan-drilling.co.il/cesspits-drillings">בורות ספיגה</a><a href="https://www.barkan-drilling.co.il/boring-piles-in-central-israel">כלונסאות במרכז</a><a href="https://www.barkan-drilling.co.il/pile-drilling-cost">מחיר קידוח כלונסאות</a><a href="https://www.barkan-drilling.co.il/drilling-machines">מכונות קידוח</a><a href="https://www.barkan-drilling.co.il/blog">בלוג קידוחים</a>
-</nav>
-<footer class="foot"><span>ברקן קידוחי קרקע בע״מ · קבלן רשום 34604</span><span class="mono">עיצוב ופיתוח: יובל בן שאול</span></footer>
+  </nav>
+  <footer class="foot wrap"><span>ברקן קידוחי קרקע בע״מ · קבלן רשום 34604</span><span>עיצוב ופיתוח: יובל בן שאול</span></footer>
 </section>
 </main>
 
-<div class="pt" aria-hidden="true"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="app.js?v=3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js?v=4"></script>
+<script type="module" src="scene.js?v=4"></script>
 </body>
 </html>
