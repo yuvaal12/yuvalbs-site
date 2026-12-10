@@ -522,3 +522,54 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
   .ix-t{font-size:26px;align-self:end}.ix-k{align-self:start}
 }
 .spec .room{outline:1px dashed var(--accent);outline-offset:-6px}
+
+/* ===== v9: living room ===== */
+.crt{position:absolute;left:48.55%;top:21.75%;width:7.45%;height:9.05%;border-radius:14%/20%;overflow:hidden;z-index:2;
+  background:radial-gradient(ellipse at 48% 42%,#5B7AA6 0%,#43608A 55%,#2D4366 100%);box-shadow:inset 0 0 .9cqw rgba(0,0,0,.55),inset 0 0 .2cqw rgba(0,0,0,.6)}
+.crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);z-index:2;pointer-events:none;animation:scan 6s linear infinite}
+.crt::after{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.22),transparent 45%);z-index:3;pointer-events:none}
+@keyframes scan{to{background-position:0 30px}}
+.crt-f{position:absolute;inset:0;width:100%;height:100%;fill:#121821;stroke:#121821;transition:opacity .2s}
+.crt .eye{transform-box:fill-box;transform-origin:center;transition:transform .08s}
+.crt.blink .eye{transform:scaleY(.12)}
+.crt-t{position:absolute;inset:0;display:grid;place-items:center;font:1.5cqw/1 VT323,monospace;color:#C9FF6A;text-shadow:0 0 .4cqw rgba(201,255,106,.7);opacity:0;transition:opacity .15s}
+.crt.msg .crt-f{opacity:0}.crt.msg .crt-t{opacity:1}
+.r-toro .char-in{position:absolute;inset:0;height:100%;animation:none}
+.r-toro .char-in img,.r-toro .char-in canvas{filter:sepia(.18) saturate(1.08) brightness(.96) contrast(1.02) drop-shadow(-.5cqw .35cqw .5cqw rgba(110,40,0,.35))}
+.r-shadow{position:absolute;left:12%;right:4%;bottom:.6%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,22,0,.55),rgba(60,22,0,0));filter:blur(.25cqw);transform:translateX(.6cqw)}
+.r-toro{filter:none}
+/* intro */
+.room .rh-l,.room .rh-r{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.room .rh-r{transition-delay:.15s}
+.room.go .rh-l,.room.go .rh-r{clip-path:inset(-20% -5% -20% -5%)}
+.room .rl-s p,.room .r-foot{opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+.room.go .rl-s p,.room.go .r-foot{opacity:1;transform:none}
+.room.go .rl-s p:nth-child(2){transition-delay:.12s}.room.go .rl-s p:nth-child(3){transition-delay:.24s}
+.room .room-img{transition:scale 2.2s cubic-bezier(.2,.7,.2,1);scale:1.06}.room.go .room-img{scale:1}
+@media (prefers-reduced-motion:reduce){.room .rh-l,.room .rh-r{clip-path:none}.room .rl-s p,.room .r-foot{opacity:1;transform:none}.crt::before{animation:none}}
+@media (max-width:760px){.crt{display:block}.crt-t{font-size:4vw}}
+
+/* ===== v10: living room with Yuval's CRT character + zoom-through ===== */
+.room{height:auto;min-height:0;background:#C0561F}
+.room-pin{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.scene{width:max(100%,calc(100svh * 2784 / 1504));aspect-ratio:2784/1504;will-change:transform}
+.room-img{position:absolute;inset:0;transition:scale 2.2s cubic-bezier(.2,.7,.2,1);scale:1.06}
+.room.go .room-img{scale:1}
+.room-img video{width:100%;height:100%;object-fit:cover;display:block}
+.crt{display:none}
+.rh-l{right:54.5%;top:12%}
+.rh-r{left:61%;top:9.5%}
+.r-toro{left:32.4%;bottom:30.6%;height:22%}
+.r-me{position:absolute;left:46.2%;bottom:6.6%;height:78%;aspect-ratio:390/1205;z-index:2;display:block}
+.r-me .char-in{position:absolute;inset:0;height:100%;animation:none}
+.r-me .char-in img,.r-me .char-in canvas{filter:sepia(.1) saturate(1.04) brightness(.97) drop-shadow(-.6cqw .4cqw .7cqw rgba(90,30,0,.32))}
+.r-me .r-shadow{left:4%;right:-6%;bottom:-.6%;height:3.4%}
+.r-me .tag,.r-toro .tag{position:absolute;left:50%;top:-30px;transform:translate(-50%,6px);white-space:nowrap;background:#F7EFE6;color:#1a1a1a;border-radius:99px;padding:6px 10px;font-size:11px;opacity:0;transition:.25s}
+.r-me:hover .tag{opacity:1;transform:translate(-50%,0)}
+.rl-s{left:62%;top:41%}
+.zoomfill{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:6}
+@media (max-width:760px){
+  .room-pin{height:auto;min-height:0;display:flex;flex-direction:column}
+  .scene{position:relative;left:50%;top:auto;transform:translateX(-50%);width:calc(64svh * 2784 / 1504);height:64svh;aspect-ratio:auto}
+  .r-me .tag{display:none}
+}
