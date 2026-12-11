@@ -681,3 +681,4 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
 .spec-sw{right:auto;left:max(16px,env(safe-area-inset-left,0px))}
 .spec-sw{transition:opacity .3s,transform .3s}
 .in-hero .spec-sw{opacity:0;transform:translateY(10px);pointer-events:none}
+.film-play[hidden]{display:none!important}

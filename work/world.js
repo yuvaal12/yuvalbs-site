@@ -6,7 +6,7 @@
 
   function alphaVideo(el) {
     const src = el.dataset.alpha, cv = el.querySelector('canvas'), img = el.querySelector('img');
-    if (rm || !cv) return;
+    if (rm || !cv || matchMedia('(pointer:coarse)').matches) return;
     const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return;
     const sh = (type, s) => { const o = gl.createShader(type); gl.shaderSource(o, s); gl.compileShader(o); return o; };
@@ -40,6 +40,7 @@
     io.observe(el);
   }
   document.querySelectorAll('[data-alpha]').forEach(alphaVideo);
+  if (matchMedia('(pointer:coarse)').matches) { const rv = document.getElementById('roomv'); if (rv) { rv.pause(); rv.removeAttribute('autoplay'); rv.querySelectorAll('source').forEach(x => x.remove()); rv.load(); } }
 
   /* depth parallax: pointer (fine pointers) + scroll */
   const layers = [...document.querySelectorAll('[data-depth]')];

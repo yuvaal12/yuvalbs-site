@@ -51,14 +51,13 @@
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,desk=matchMedia('(min-width:761px)').matches;
 const de=document.documentElement;de.classList.add('is-home');
 const room=document.getElementById('room'),sc=document.getElementById('scene'),nav=document.querySelector('.nav');
 setTimeout(()=>room.classList.add('go'),de.classList.contains('ld-quick')?300:1700);
 let lenis=null;
-if(!rm&&window.Lenis){lenis=window.lenis=new Lenis({lerp:.1,wheelMultiplier:.9,smoothWheel:true,syncTouch:false});}
+/* native scroll: no smooth-scroll library */
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
  if(desk&&!rm){
@@ -157,7 +156,8 @@ document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');
 document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
 if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
-if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});})();
+if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
+if(fv&&fb)fv.addEventListener('ended',()=>{fb.hidden=false;fv.controls=false});})();
 </script>
 <script>
 (()=>{const ld=document.getElementById('ld');if(!ld)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
