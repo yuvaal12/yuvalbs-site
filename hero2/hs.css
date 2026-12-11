@@ -194,3 +194,6 @@
 }
 .hs-c small{opacity:0!important}.hs-c:hover small{opacity:1!important}
 @media (max-width:760px){.hs-scene{transform:translate(-46%,-50%)}}
+@media (min-width:761px){.hs-mark{text-align:left;left:5vw;right:auto}}
+@media (max-width:760px){.hs-scene .hs-me{left:39%;height:45%}}
+@media (max-width:760px){.hs-scene{transform:translate(-43%,-50%)}.hs-scene .hs-me{left:40%}}
