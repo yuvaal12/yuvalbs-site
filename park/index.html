@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YUVALAND · Yuval Ben Shaul</title>
+<meta name="description" content="A design and code amusement park. Every ride is a project by Yuval Ben Shaul, design lead.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Shrikhand&family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/park/i/gate.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="/park/i/gate_m.webp" media="(max-width:760px)">
+<style>
+:root{--cream:#F6EEDC;--paper:#FBF6EA;--red:#E8402E;--red2:#C62E1E;--teal:#1BA39C;--teal2:#127A75;--mustard:#F2B705;--navy:#1D2A5C;--ink:#1a1410;
+  --sign:"Bungee",Impact,sans-serif;--inline:"Bungee Inline","Bungee",sans-serif;--script:"Shrikhand",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--cream);overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+/* nav: a park ribbon */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{font:400 18px var(--sign);letter-spacing:.02em;color:var(--cream);text-decoration:none;background:var(--red);padding:8px 14px 7px;border-radius:10px;box-shadow:0 4px 0 var(--red2),0 10px 24px -10px rgba(0,0,0,.4);transition:transform .2s}
+.logo:hover{transform:translateY(-2px) rotate(-2deg)}
+.nav .links{display:flex;gap:6px}
+.nav .links a{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--paper);padding:9px 12px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.nav .links a.tix{background:var(--mustard)}
+/* 1 · gate */
+.gate{position:relative;height:260svh}
+.gate-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#f3c79a}
+.gate-img{position:absolute;inset:0;background:url(/park/i/gate.webp) 50% 42%/cover no-repeat;transform-origin:50% 40%;will-change:transform}
+.gate-glow{position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 66%,rgba(255,210,140,.0),rgba(255,210,140,0));pointer-events:none}
+.marquee{position:absolute;left:50%;top:var(--mq-top,29%);transform:translate(-50%,-50%);width:var(--mq-w,26%);aspect-ratio:3.3/1;display:grid;place-items:center;z-index:3;will-change:transform}
+.marquee b{font:400 clamp(28px,6.4vw,120px)/.9 var(--inline);letter-spacing:.01em;color:var(--red);text-shadow:0 0 18px rgba(255,120,60,.55),0 2px 0 var(--red2);white-space:nowrap}
+.marquee b span{display:inline-block;animation:bulb 2.4s steps(1) infinite;animation-delay:calc(var(--i) * .12s)}
+@keyframes bulb{0%,100%{color:var(--red);text-shadow:0 0 22px rgba(255,120,60,.8),0 2px 0 var(--red2)}50%{color:#ff7a5c;text-shadow:0 0 6px rgba(255,120,60,.3),0 2px 0 var(--red2)}}
+.marquee small{position:absolute;bottom:4%;left:0;right:0;text-align:center;font:500 clamp(9px,.85vw,14px) var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--navy)}
+.gate-copy{position:absolute;left:0;right:0;bottom:calc(6svh + env(safe-area-inset-bottom,0px));z-index:4;text-align:center;padding:0 20px}
+.gate-copy h1{font:400 clamp(30px,4.6vw,76px)/.95 var(--script);color:var(--paper);text-shadow:0 3px 0 var(--red2),0 10px 30px rgba(80,20,0,.45)}
+.gate-copy p{margin-top:14px;font:500 clamp(14px,1.2vw,18px) var(--sans);color:var(--paper);text-shadow:0 2px 12px rgba(60,20,0,.6)}
+.ticket{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font:400 16px var(--sign);color:var(--ink);background:var(--mustard);padding:14px 22px;border-radius:8px;text-decoration:none;box-shadow:0 5px 0 #b98a00;position:relative;transition:transform .2s}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.0);box-shadow:inset 0 0 0 999px #f3c79a;transform:translateY(-50%)}
+.ticket::before{left:-7px}.ticket::after{right:-7px}
+.ticket:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.host{position:absolute;z-index:3;right:6%;bottom:2%;height:46svh;aspect-ratio:335/988;will-change:transform}
+.host img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 24px rgba(60,20,0,.35))}
+.bubble{position:absolute;z-index:4;right:calc(6% + 9svh);bottom:calc(2% + 46svh);font:400 13px var(--sign);background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:14px 14px 14px 2px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);opacity:0;transform:translateY(8px) scale(.9);transition:.4s cubic-bezier(.3,1.6,.5,1)}
+.bubble.on{opacity:1;transform:none}
+canvas#confetti{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.gate-fade{position:absolute;inset:0;z-index:6;background:var(--cream);opacity:0;pointer-events:none}
+/* 2 · map */
+.map{position:relative;padding:12vh max(20px,5vw) 10vh;background:var(--cream);overflow:hidden}
+.map-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+.kicker{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.map h2,.ride h2,.fortune h2,.booth h2{font:400 clamp(44px,7.4vw,128px)/.88 var(--sign);letter-spacing:-.01em;color:var(--navy)}
+.map h2 em{font:400 .9em var(--script);color:var(--red);letter-spacing:0}
+.map-head p{max-width:420px;font-size:17px;line-height:1.5;color:#4a4036}
+.board{position:relative;max-width:1400px;margin:6vh auto 0;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(80,40,0,.45)}
+.board img{width:100%;height:auto;aspect-ratio:2752/1536;object-fit:cover;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.board.in img{transform:none}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;text-decoration:none;opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.board.in .pin{opacity:1}
+.pin span{font:400 clamp(10px,1vw,14px) var(--sign);white-space:nowrap;background:var(--paper);color:var(--ink);padding:7px 10px;border-radius:8px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.pin i{width:2px;height:22px;background:var(--ink)}
+.pin b{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,64,46,.25);animation:ping 1.8s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 10px rgba(232,64,46,0)}}
+.pin:hover{transform:translate(-50%,-112%) rotate(-3deg)}
+.pin:hover span{background:var(--mustard)}
+/* 3 · rides */
+.ride{position:relative;height:180svh}
+.ride-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:end}
+.ride-bg{position:absolute;inset:-6% 0;background-size:cover;background-position:center;will-change:transform}
+.ride-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,5,0) 30%,rgba(20,10,5,.7) 100%),linear-gradient(90deg,rgba(20,10,5,.35),transparent 55%)}
+.ride-card{position:relative;z-index:3;margin:0 max(20px,5vw) calc(7svh + env(safe-area-inset-bottom,0px));max-width:620px;color:var(--paper)}
+.ride-no{display:inline-flex;align-items:center;gap:10px;font:400 13px var(--sign);background:var(--red);color:var(--paper);padding:8px 12px;border-radius:8px;box-shadow:0 4px 0 var(--red2)}
+.ride h2{color:var(--paper);margin-top:16px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ride h2 em{display:block;font:400 .52em/1.2 var(--script);color:var(--mustard);margin-top:.15em}
+.ride p{margin-top:14px;font-size:18px;line-height:1.5;max-width:520px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.reqs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.reqs span{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(251,246,234,.92);color:var(--ink);padding:7px 11px;border-radius:99px}
+.tall{position:absolute;z-index:3;right:max(20px,5vw);top:calc(90px + 4svh);width:clamp(110px,11vw,170px);text-align:center;background:var(--mustard);color:var(--ink);border-radius:14px;padding:14px 10px;font:400 12px/1.2 var(--sign);box-shadow:0 5px 0 #b98a00;transform:rotate(4deg)}
+.tall b{display:block;font:400 30px/1 var(--script);color:var(--red);margin:6px 0}
+.rider{position:absolute;z-index:2;right:12%;bottom:6svh;height:var(--rh,44svh);will-change:transform}
+.rider img{height:100%;width:auto;filter:drop-shadow(0 24px 24px rgba(0,0,0,.4))}
+.ride .ticket{margin-top:22px}
+.ride .ticket::before,.ride .ticket::after{box-shadow:inset 0 0 0 999px rgba(40,20,10,.6)}
+/* reveal words */
+.rv{display:inline-block;opacity:0;transform:translateY(40%) rotate(4deg);transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.in .rv{opacity:1;transform:none}
+/* 4 · fortune teller */
+.fortune{position:relative;background:var(--navy);color:var(--paper);padding:14vh max(20px,5vw);overflow:hidden}
+.fortune-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.fortune h2{color:var(--paper)}.fortune h2 em{font:400 .9em var(--script);color:var(--mustard)}
+.fortune p{margin-top:16px;font-size:18px;line-height:1.5;opacity:.85;max-width:480px}
+.machine{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1856/2304;max-height:80svh;margin:0 auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.machine img{width:100%;height:100%;object-fit:cover}
+.machine .orb{position:absolute;left:50%;top:50.5%;width:12%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff,#7fe3ff 40%,rgba(80,120,255,.2) 70%);box-shadow:0 0 40px 10px rgba(110,200,255,.6);animation:orb 2.4s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes orb{50%{box-shadow:0 0 70px 24px rgba(160,120,255,.7);transform:translate(-50%,-50%) scale(1.08)}}
+.coin{margin-top:26px;font:400 16px var(--sign);background:var(--mustard);color:var(--ink);border:0;border-radius:99px;padding:16px 24px;cursor:pointer;box-shadow:0 5px 0 #b98a00;transition:transform .2s}
+.coin:hover{transform:translateY(-2px)}
+.card{margin-top:22px;max-width:420px;background:var(--paper);color:var(--ink);border-radius:12px;padding:20px 22px;font:500 15px/1.5 var(--mono);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transform-origin:50% 0;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card.on{transform:none}
+.card b{display:block;font:400 22px var(--script);color:var(--red);margin-bottom:6px}
+/* 5 · booth / exit */
+.booth{background:var(--red);color:var(--paper);padding:14vh max(20px,5vw) 10vh;position:relative;overflow:hidden}
+.booth-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.booth h2{color:var(--paper)}.booth h2 em{font:400 .9em var(--script);color:var(--mustard)}
+.booth p{margin-top:16px;font-size:18px;line-height:1.5;max-width:520px}
+.booth .ticket::before,.booth .ticket::after{box-shadow:inset 0 0 0 999px var(--red)}
+.booth img{border-radius:22px;box-shadow:0 40px 80px -30px rgba(80,0,0,.6)}
+.stripe{height:28px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--paper) 40px 80px)}
+.foot{background:var(--ink);color:var(--paper);padding:28px max(20px,5vw);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.foot a{text-decoration:none}
+@media (max-width:760px){
+ .nav .links a:not(.tix){display:none}
+ .gate{height:220svh}
+ .gate-img{background-image:url(/park/i/gate_m.webp);background-position:50% 40%}
+ .marquee b{font-size:9.5vw}
+ .host{height:30svh;right:2%;bottom:20svh}
+ .bubble{display:none}
+ .gate-copy{bottom:calc(4svh + env(safe-area-inset-bottom,0px))}
+ .ride{height:150svh}
+ .tall{width:96px;top:calc(76px + env(safe-area-inset-top,0px));font-size:10px}.tall b{font-size:22px}
+ .rider{right:2%;bottom:auto;top:24svh;height:calc(var(--rh,44svh)*.62)}
+ .ride p{font-size:16px}
+ .fortune-grid,.booth-grid{grid-template-columns:1fr}
+ .machine{max-height:60svh}
+ .pin span{font-size:8px;padding:4px 6px}.pin i{height:10px}.board{margin-left:-20px;margin-right:-20px;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){.marquee b span,.pin b,.machine .orb{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="/park/">YUVALAND</a><nav class="links"><a href="#map">Park map</a><a href="#fortune">Fortune</a><a class="tix" href="#booth">Tickets</a></nav></header>
+
+<section class="gate" id="gate">
+ <div class="gate-stage">
+  <div class="gate-img" id="gateImg"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="marquee" id="marquee" aria-hidden="true"><b></b><small>Est. 2018 · Design &amp; code</small></div>
+  <a class="host" href="#booth" aria-label="Your host, Yuval"><img src="/park/i/me.webp" alt="Your host, Yuval, a man with a CRT monitor for a head" width="335" height="988"></a>
+  <div class="bubble" id="bubble">Welcome! One ticket, every ride</div>
+  <div class="gate-copy">
+   <h1>A design &amp; code amusement park</h1>
+   <p>Every ride is a real project I designed and built. Grab a ticket and step in</p>
+   <a class="ticket" href="#map">🎟 Enter the park</a>
+  </div>
+  <div class="gate-fade" id="gateFade"></div>
+ </div>
+</section>
+
+<section class="map" id="map">
+ <div class="map-head"><div><div class="kicker">Park map · 8 attractions</div><h2>Pick a <em>ride</em></h2></div><p>Every attraction is a project, and every project shows a different skill: brand, product, UX, code and AI</p></div>
+ <div class="board" id="board"><img src="/park/i/map.webp" alt="Isometric map of YUVALAND amusement park" loading="lazy" width="2200" height="1228">
+  <a class="pin" href="#tea" style="left:24%;top:52%"><span>Tea Cups · CHA·EKI</span><i></i><b></b></a>
+  <a class="pin" href="#coaster" style="left:50%;top:23%"><span>Bull Coaster · TORO</span><i></i><b></b></a>
+  <a class="pin" href="#drop" style="left:61%;top:30%"><span>Dino Drop · LEGA6</span><i></i><b></b></a>
+  <a class="pin" href="#carousel" style="left:32%;top:66%"><span>Coin Carousel · Richard</span><i></i><b></b></a>
+  <a class="pin" href="#snack" style="left:57%;top:62%"><span>Flame Snacks · Bernie</span><i></i><b></b></a>
+  <a class="pin" href="#maze" style="left:72%;top:48%"><span>Mirror Maze · MODI-IN</span><i></i><b></b></a>
+  <a class="pin" href="#fortune" style="left:44%;top:43%"><span>Fortune Teller · AI</span><i></i><b></b></a>
+  <a class="pin" href="#booth" style="left:78%;top:63%"><span>Ticket Booth · Contact</span><i></i><b></b></a>
+ </div>
+</section>
+
+<section class="ride" id="coaster" data-bg="/park/i/coaster.webp" data-bgm="/park/i/coaster_m.webp">
+ <div class="ride-stage"><div class="ride-bg"></div><div class="ride-shade"></div>
+  <div class="tall">You must be this tall<b>SaaS</b>to ride</div>
+  <div class="rider" style="--rh:46svh"><img src="/park/i/toro.webp" alt="TORO, the bull mascot" loading="lazy"></div>
+  <div class="ride-card"><span class="ride-no">Ride 01 · Product</span><h2><span class="rv">Bull</span> <span class="rv">Coaster</span><em>starring TORO</em></h2>
+   <p>Booking without phone calls for small businesses. I built the brand, the mascot, the product UX and the code, then shipped it</p>
+   <div class="reqs"><span>Product design</span><span>Branding</span><span>Mascot</span><span>React</span></div>
+   <a class="ticket" href="/work/toro/">🎟 Ride it</a></div>
+ </div>
+</section>
+
+<section class="ride" id="tea" data-bg="/park/i/tea.webp" data-bgm="/park/i/tea_m.webp">
+ <div class="ride-stage"><div class="ride-bg"></div><div class="ride-shade"></div>
+  <div class="tall">You must be this tall<b>Brand</b>to ride</div>
+  <div class="ride-card"><span class="ride-no">Ride 02 · Brand identity</span><h2><span class="rv">Tea</span> <span class="rv">Cups</span><em>by CHA·EKI</em></h2>
+   <p>A tea brand from the name up: naming, identity, packaging and the site. The cups spin, the system stays steady</p>
+   <div class="reqs"><span>Naming</span><span>Identity</span><span>Packaging</span><span>Web</span></div>
+   <a class="ticket" href="/work/chaeki/">🎟 Ride it</a></div>
+ </div>
+</section>
+
+<section class="ride" id="drop" data-bg="/park/i/drop.webp" data-bgm="/park/i/drop_m.webp">
+ <div class="ride-stage"><div class="ride-bg"></div><div class="ride-shade"></div>
+  <div class="tall">You must be this tall<b>Studio</b>to ride</div>
+  <div class="rider" style="--rh:52svh"><img src="/park/i/six.webp" alt="SIX, the LEGA6 triceratops" loading="lazy"></div>
+  <div class="ride-card"><span class="ride-no">Ride 03 · My studio</span><h2><span class="rv">Dino</span> <span class="rv">Drop</span><em>by LEGA6</em></h2>
+   <p>My software studio, from a fossil logo to a full 3D world. Identity, mascot, site and the products behind it</p>
+   <div class="reqs"><span>Founder</span><span>3D world</span><span>Web</span><span>Development</span></div>
+   <a class="ticket" href="/work/lega6/">🎟 Ride it</a></div>
+ </div>
+</section>
+
+<section class="ride" id="carousel" data-bg="/park/i/carousel.webp" data-bgm="/park/i/carousel_m.webp">
+ <div class="ride-stage"><div class="ride-bg"></div><div class="ride-shade"></div>
+  <div class="tall">You must be this tall<b>Fintech</b>to ride</div>
+  <div class="rider" style="--rh:44svh"><img src="/park/i/butler.webp" alt="Richard's butler" loading="lazy"></div>
+  <div class="ride-card"><span class="ride-no">Ride 04 · Fintech</span><h2><span class="rv">Coin</span> <span class="rv">Carousel</span><em>with Richard</em></h2>
+   <p>The household budget butler in WhatsApp. Type "80 pizza" and he logs it. Product, brand and app, end to end</p>
+   <div class="reqs"><span>Product</span><span>Conversation UX</span><span>Branding</span></div>
+   <a class="ticket" href="/work/richard/">🎟 Ride it</a></div>
+ </div>
+</section>
+
+<section class="ride" id="snack" data-bg="/park/i/snack.webp" data-bgm="/park/i/snack_m.webp">
+ <div class="ride-stage"><div class="ride-bg"></div><div class="ride-shade"></div>
+  <div class="tall">You must be this tall<b>AI</b>to ride</div>
+  <div class="rider" style="--rh:30svh"><img src="/park/i/bernie.webp" alt="Bernie, the flame mascot" loading="lazy"></div>
+  <div class="ride-card"><span class="ride-no">Stand 05 · Health AI</span><h2><span class="rv">Flame</span> <span class="rv">Snacks</span><em>with Bernie</em></h2>
+   <p>A nutrition coach in WhatsApp. Snap your plate, he counts it. Character, conversation design and the product</p>
+   <div class="reqs"><span>Character</span><span>AI product</span><span>UX</span></div>
+   <a class="ticket" href="/work/bernie/">🎟 Grab a bite</a></div>
+ </div>
+</section>
+
+<section class="ride" id="maze" data-bg="/park/i/maze.webp" data-bgm="/park/i/maze_m.webp">
+ <div class="ride-stage"><div class="ride-bg"></div><div class="ride-shade"></div>
+  <div class="tall">You must be this tall<b>Logo</b>to ride</div>
+  <div class="ride-card"><span class="ride-no">Ride 06 · Logo &amp; web</span><h2><span class="rv">Mirror</span> <span class="rv">Maze</span><em>for MODI-IN</em></h2>
+   <p>Business intelligence, made visible. I did everything: the logo, the UX, the design and the code of a live site</p>
+   <div class="reqs"><span>Logo</span><span>UX UI</span><span>Website</span><span>Development</span></div>
+   <a class="ticket" href="/work/modi-in/">🎟 Ride it</a></div>
+ </div>
+</section>
+
+<section class="fortune" id="fortune">
+ <div class="fortune-grid">
+  <div><div class="kicker" style="color:var(--mustard)">Attraction 07 · AI</div><h2>Ask the <em>machine</em></h2>
+   <p>AI is in every step of how I work: images, video, code and copy. Drop a coin and see what it says about you</p>
+   <button class="coin" id="coin" type="button">🪙 Drop a coin</button>
+   <div class="card" id="card" aria-live="polite"><b>Your fortune</b><span id="fortuneText">…</span></div></div>
+  <div class="machine"><img src="/park/i/fortune.webp" alt="A vintage fortune teller machine" loading="lazy"><span class="orb" aria-hidden="true"></span></div>
+ </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+<section class="booth" id="booth">
+ <div class="booth-grid">
+  <div><div class="kicker" style="color:var(--mustard)">Ticket booth · open now</div><h2>Want your own <em>ride?</em></h2>
+   <p>I am a design lead who designs brands and products, then builds them. If your team needs that, the booth is open</p>
+   <a class="ticket" href="mailto:yuvaal9@gmail.com">🎟 yuvaal9@gmail.com</a></div>
+  <img src="/park/i/booth.webp" alt="A retro ticket booth" loading="lazy" width="1000" height="1241">
+ </div>
+</section>
+<footer class="foot"><span>YUVALAND · Yuval Ben Shaul · Haifa</span><a href="/">Back to the classic site →</a></footer>
+
+<script>
+(() => {
+ const rm = matchMedia('(prefers-reduced-motion:reduce)').matches, mobile = matchMedia('(max-width:760px)').matches;
+ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
+ /* marquee letters */
+ const mb = document.querySelector('.marquee b'); mb.innerHTML = [...'YUVALAND'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+ /* place the marquee on the blank board of the gate image */
+ const gateImg = document.getElementById('gateImg'), mq = document.getElementById('marquee');
+ const IMG = mobile ? { w: 1000, h: 429 } : { w: 2200, h: 943 }, BOARD = { x: .5, y: .313, w: .325 };
+ function placeBoard() {
+  const W = innerWidth, H = innerHeight, s = Math.max(W / IMG.w, H / IMG.h), iw = IMG.w * s, ih = IMG.h * s;
+  const ox = (W - iw) * .5, oy = (H - ih) * .42;
+  mq.style.left = (ox + BOARD.x * iw) + 'px'; mq.style.top = (oy + BOARD.y * ih) + 'px'; mq.style.width = (BOARD.w * iw) + 'px';
+  mq.querySelector('b').style.fontSize = Math.min(BOARD.w * iw * .13, innerWidth * .115) + 'px';
+ }
+ placeBoard(); addEventListener('resize', placeBoard);
+ /* confetti */
+ const cv = document.getElementById('confetti'), cx = cv.getContext('2d'); let parts = [];
+ function sizeCv() { cv.width = innerWidth * Math.min(devicePixelRatio, 1.5); cv.height = innerHeight * Math.min(devicePixelRatio, 1.5); }
+ sizeCv(); addEventListener('resize', sizeCv);
+ const cols = ['#E8402E', '#1BA39C', '#F2B705', '#FBF6EA', '#1D2A5C'];
+ for (let i = 0; i < (mobile ? 50 : 110); i++) parts.push({ x: Math.random(), y: Math.random(), s: 4 + Math.random() * 6, v: .0006 + Math.random() * .0012, r: Math.random() * 6, vr: (Math.random() - .5) * .08, c: cols[i % 5], w: Math.random() * 6 });
+ /* scroll */
+ const gate = document.getElementById('gate'), fade = document.getElementById('gateFade'), host = document.querySelector('.host'), bubble = document.getElementById('bubble');
+ const rides = [...document.querySelectorAll('.ride')].map(r => { const bg = r.querySelector('.ride-bg'); bg.style.backgroundImage = `url(${mobile ? r.dataset.bgm : r.dataset.bg})`; return { r, bg, rider: r.querySelector('.rider') }; });
+ let gp = 0, t0 = performance.now(), visGate = true;
+ new IntersectionObserver(e => visGate = e[0].isIntersecting).observe(gate);
+ setTimeout(() => bubble.classList.add('on'), 1400);
+ function frame(t) {
+  requestAnimationFrame(frame);
+  const rg = gate.getBoundingClientRect(); gp = clamp(-rg.top / (rg.height - innerHeight));
+  if (visGate) {
+   const z = rm ? 0 : Math.pow(gp, 1.6);
+   const sc = 1 + z * 3.2;
+   gateImg.style.transform = `scale(${sc})`; mq.style.transform = `translate(-50%,-50%) translateY(${-z * 60}vh) scale(${1 + z * 1.5})`;
+   host.style.transform = `translate3d(${z * 40}vw,0,0)`; bubble.style.opacity = 1 - seg(gp, .05, .2);
+   document.querySelector('.gate-copy').style.opacity = 1 - seg(gp, .05, .25);
+   fade.style.opacity = seg(gp, .72, 1);
+   if (!rm) { cx.clearRect(0, 0, cv.width, cv.height); const W = cv.width, H = cv.height;
+    for (const p of parts) { p.y += p.v; p.r += p.vr; if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); } const x = (p.x + Math.sin(t / 900 + p.w) * .01) * W, y = p.y * H;
+     cx.save(); cx.translate(x, y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); } }
+  }
+  for (const { r, bg, rider } of rides) {
+   const rr = r.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) continue;
+   const p = clamp(-rr.top / (rr.height - innerHeight) * .5 + .5 * clamp(1 - rr.top / innerHeight));
+   bg.style.transform = `scale(${1.12 - p * .1}) translate3d(0,${(.5 - p) * 6}%,0)`;
+   if (rider) rider.style.transform = `translate3d(${(1 - p) * 30}vw,${Math.sin(t / 500) * 4}px,0) rotate(${(1 - p) * 8}deg)`;
+   r.classList.toggle('in', rr.top < innerHeight * .4);
+  }
+ }
+ requestAnimationFrame(frame);
+ /* map reveal */
+ new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .25 }).observe(document.getElementById('board'));
+ /* fortune */
+ const F = ['You will hire a designer who also ships the code. It will feel like cheating', 'Your next product gets a character people remember. Its name ends in a mascot', 'A brand, a design system and a React app walk into a bar. One person built all three', 'Your roadmap moves faster this quarter. The reason has a CRT for a head'];
+ let fi = 0; const card = document.getElementById('card'), ft = document.getElementById('fortuneText');
+ document.getElementById('coin').addEventListener('click', () => { card.classList.remove('on'); setTimeout(() => { ft.textContent = F[fi++ % F.length]; card.classList.add('on'); }, 250); });
+})();
+</script>
+</body>
+</html>
