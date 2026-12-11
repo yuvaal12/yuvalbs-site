@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YUVALAND · Yuval Ben Shaul</title>
+<meta name="description" content="A design and code amusement park, built on a designer's desk. Every ride is a real project by Yuval Ben Shaul">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Shrikhand&family=Caveat:wght@600&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="/park3d/v/three.module.js">
+<link rel="stylesheet" href="/park3d/ride.css?v=1"><link rel="canonical" href="https://yuvalbs.com/park/">
+</head>
+<body>
+<header class="nav"><a class="logo" href="/park/">YUVALAND</a><nav class="links"><a href="#stations" data-go="1">Stations</a><a class="tix" href="#booth">Tickets</a></nav></header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="load" id="load"><div class="load-in"><b>YUVALAND</b><span id="loadTxt">Cutting paper… 0%</span><i><em id="loadBar"></em></i></div></div>
+
+<div class="hud">
+ <div class="intro" id="intro">
+  <h1><span class="t1">YUVALAND</span><span class="t2">a design &amp; code amusement park, built on my desk</span></h1>
+  <p>Eight rides, eight real projects. Each one starts as white paper and gets painted the moment you arrive</p>
+  <div class="cue"><span>Scroll to ride</span><i></i></div>
+ </div>
+ <ol class="prog" id="prog" aria-label="Stations"></ol>
+ <div class="next" id="next"><span>Next stop</span><b id="nextName"></b></div>
+ <article class="card" id="card" aria-live="polite">
+  <div class="card-top"><span class="no" id="cNo">01</span><span class="kind" id="cKind"></span></div>
+  <h2 id="cTitle"></h2>
+  <div class="by" id="cBy"></div>
+  <p id="cText"></p>
+  <div class="tags" id="cTags"></div>
+  <div class="meter"><span>Paper</span><i><em id="cMeter"></em></i><span>Built</span></div>
+  <div class="card-cta"><a class="ticket" id="cLink" href="#">🎟 Ride it</a><button class="coin" id="coin" type="button" hidden>🪙 Drop a coin</button></div>
+  <div class="fortune" id="fortune" hidden></div>
+ </article>
+ <div class="outro" id="outro"><h2>Every ride here <em>started as paper</em></h2><p>Sketch, prototype, paint, ship. That is the job, and I do all of it</p></div>
+</div>
+
+<div id="track" class="track" aria-hidden="true"></div>
+
+<section class="flat" id="stations" hidden></section>
+
+<div class="stripe" aria-hidden="true"></div>
+<section class="booth" id="booth">
+ <div class="booth-in">
+  <div><h2>Want your own <em>ride?</em></h2>
+   <p>I am a design lead who designs brands and products, then builds them. If your team needs that, the booth is open</p>
+   <a class="ticket" href="mailto:yuvaal9@gmail.com">🎟 yuvaal9@gmail.com</a>
+   <a class="ticket alt" href="https://wa.me/972509113863?text=Hi%20Yuval%2C%20I%20rode%20YUVALAND" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="booth-art"><img src="/park3d/i/ai.webp" alt="The fortune machine with the CRT-head host" loading="lazy" width="900" height="900"></div>
+ </div>
+</section>
+<footer class="foot"><span>YUVALAND · Yuval Ben Shaul · Haifa</span><a href="/">Back to the classic site →</a></footer>
+
+<script type="importmap">{"imports":{"three":"/park3d/v/three.module.js"}}</script>
+<script type="module" src="/park3d/ride.js?v=1"></script>
+</body>
+</html>
