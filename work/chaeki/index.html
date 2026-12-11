@@ -65,7 +65,7 @@ document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');
 document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
 if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
-if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en2.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
+if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en3.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
 if(fv&&fb)fv.addEventListener('ended',()=>{fb.hidden=false;fv.controls=false});})();
 </script>
 <script>
