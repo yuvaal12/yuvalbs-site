@@ -16,25 +16,21 @@
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button><nav id="mnav"><a href="/#work">Work</a><a href="/work/system/">System</a><a href="/work/ai/">AI</a><a href="/work/lab/">Lab</a><a href="/#about">About</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV</a><a class="cta" href="mailto:yuvaal9@gmail.com">Contact</a></nav><script>(function(){var b=document.querySelector('.burger'),h=document.querySelector('.nav');if(!b)return;function t(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('menu-open',o)}b.addEventListener('click',function(){t(!h.classList.contains('open'))});h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){t(false)})});addEventListener('keydown',function(e){if(e.key==='Escape')t(false)})})()</script>
 </div></header>
 <main>
-<section class="room" id="room" aria-label="Intro">
-<div class="room-pin">
-<div class="scene" id="scene">
-<div class="room-img" data-mp="6"><video id="roomv" muted loop playsinline autoplay preload="auto" poster="/work/room2.webp" aria-hidden="true"><source src="/work/room_bg.mp4" type="video/mp4"></video></div>
-<h1 class="rh"><span class="rh-l" data-mp="22">Design<b></b></span><span class="rh-r" data-mp="18"><i>&amp;code</i></span></h1>
-<a class="r-toro" href="/work/toro/" aria-label="TORO case study" data-mp="12"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/toro.mp4"><img src="/work/chars/toro.webp" alt="" width="460" height="580"><canvas></canvas></div><span class="tag mono">TORO · booking SaaS ↗</span></a>
-<a class="r-fig r-bernie" href="/work/bernie/" aria-label="Bernie case study" data-mp="16"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/bernie.mp4"><img src="/work/chars/bernie.webp" alt="" width="280" height="340"><canvas></canvas></div><span class="tag mono">Bernie · AI coach ↗</span></a>
-<a class="r-fig r-butler" href="/work/richard/" aria-label="Richard case study" data-mp="14"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/butler.mp4"><img src="/work/chars/butler.webp" alt="" width="184" height="340"><canvas></canvas></div><span class="tag mono">Richard · fintech ↗</span></a>
-<a class="r-me" href="#about" aria-label="About Yuval" data-mp="9"><span class="r-shadow"></span><div class="char-in" data-alpha="/work/chars/yuval.mp4"><img src="/work/chars/yuval.webp" alt="" width="504" height="1000"><canvas></canvas></div><span class="tag mono">That’s me · about ↗</span></a>
-<div class="room-grade" aria-hidden="true"></div>
-<div class="r-lines rl-s mono"><p><span>&gt;</span> design lead. brands, products, ui.</p><p><span>&gt;</span> builds what he designs, in react.</p><p><span>&gt;</span> ai in every step, sketch to ship.</p></div>
-</div>
-<div class="room-ui wrap">
-<p class="rh-m" aria-hidden="true">Design<b></b> <i>&amp;code</i></p>
-<div class="r-lines rl-m mono"><p><span>&gt;</span> design lead. brands, products, ui.</p><p><span>&gt;</span> builds what he designs, in react.</p><p><span>&gt;</span> ai in every step, sketch to ship.</p></div>
-<div class="r-foot mono"><span>Haifa, Israel</span><a href="#work">Selected work ↓</a><a href="/work/Yuval_Ben_Shaul_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
-</div>
-<div class="room-shade" aria-hidden="true"></div>
-</div>
+<section class="journey" id="journey">
+  <div class="jr-stage">
+    <div class="jr-fb"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div class="jr-ch c0 on" data-ch="0"><div class="n">Design lead · Haifa</div><h2>Design<b></b><br><em>&amp;code</em></h2><p>I design brands and products, then build them myself. Scroll, and I’ll show you how</p></div>
+    <div class="jr-ch" data-ch="1"><div class="n">01 <i></i> Sketch</div><h2>It starts<br>on <em>paper</em></h2><p>Every product begins as a messy line. I find the idea before I open a tool</p></div>
+    <div class="jr-ch right" data-ch="2"><div class="n">02 <i></i> Design</div><h2>Then it gets<br>a <em>system</em></h2><p>Brands, interfaces and design systems that hold together from logo to last screen</p></div>
+    <div class="jr-ch" data-ch="3"><div class="n">03 <i></i> Code</div><h2>I build what<br>I <em>design</em></h2><p>React, components and real products. Nothing gets lost between design and dev</p></div>
+    <div class="jr-ch right" data-ch="4"><div class="n">04 <i></i> AI</div><h2>AI in every<br><em>step</em></h2><p>Image, video and code with AI, so a team of one ships like a studio</p></div>
+    <div class="jr-ch" data-ch="5"><div class="n">05 <i></i> Ship</div><h2>And it goes<br><em>live</em></h2><p>TORO, Richard, Bernie and work for brands like El Al. Here is the proof</p></div>
+
+    <div class="jr-prog" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="jr-hint" id="hint">Scroll</div>
+  </div>
 </section>
 <section class="wrap filmband">
 <div class="fb-t r"><span class="mono">Intro · 50 sec</span><h2>Meet me in fifty seconds.</h2><p>A short film I wrote, generated, edited and voiced myself. Each scene switches art style, the way my work does.</p></div>
@@ -51,16 +47,20 @@
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/hero3d/journey.css?v=3">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="/hero3d/journey.js?v=3"></script>
 <script>
 (()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,desk=matchMedia('(min-width:761px)').matches;
 const de=document.documentElement;de.classList.add('is-home');
-const room=document.getElementById('room'),sc=document.getElementById('scene'),nav=document.querySelector('.nav');
+const room=document.getElementById('room')||document.getElementById('journey'),sc=document.getElementById('scene'),nav=document.querySelector('.nav');
 setTimeout(()=>room.classList.add('go'),de.classList.contains('ld-quick')?300:1700);
 let lenis=null;
 /* native scroll: no smooth-scroll library */
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
- if(desk&&!rm){
+ if(desk&&!rm&&sc){
   const st={trigger:room,start:'top top',end:'bottom top',scrub:true};
   gsap.to(sc,{yPercent:18,scale:1.06,ease:'none',scrollTrigger:st});
   gsap.to('.rh-l',{yPercent:-70,ease:'none',scrollTrigger:st});
@@ -77,7 +77,7 @@ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
  gsap.utils.toArray('.me figure').forEach((f,i)=>gsap.from(f,{y:80,rotate:i%2?3:-3,opacity:0,duration:1.1,ease:'power3.out',delay:i*.08,scrollTrigger:{trigger:'.me',start:'top 85%'}}));
 }
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();lenis.scrollTo(t,{offset:-60})}}));
-const mpEls=[...sc.querySelectorAll('[data-mp]')];let mx=0,my=0,cx=0,cy=0;
+const mpEls=sc?[...sc.querySelectorAll('[data-mp]')]:[];let mx=0,my=0,cx=0,cy=0;
 if(!rm&&matchMedia('(hover:hover)').matches){addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  (function loop(){cx+=(mx-cx)*.06;cy+=(my-cy)*.06;mpEls.forEach(el=>{const k=+el.dataset.mp;el.style.translate=`${(-cx*k).toFixed(2)}px ${(-cy*k*.6).toFixed(2)}px`});requestAnimationFrame(loop)})();}
 const v=document.getElementById('roomv');if(rm&&v){v.removeAttribute('autoplay');v.pause()}
