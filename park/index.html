@@ -7,15 +7,15 @@
 <meta name="description" content="A design and code amusement park, built on a designer's desk. Every ride is a real project by Yuval Ben Shaul">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Shrikhand&family=Caveat:wght@600&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="/park3d/v/three.module.js">
-<link rel="stylesheet" href="/park3d/ride.css?v=3"><link rel="canonical" href="https://yuvalbs.com/park/">
+<link rel="stylesheet" href="/park3d/ride.css?v=6"><link rel="canonical" href="https://yuvalbs.com/park/">
 </head>
 <body>
-<header class="nav"><a class="logo" href="/park/">YUVALAND</a><nav class="links"><a href="#stations" data-go="1">Stations</a><a class="tix" href="#booth">Tickets</a></nav></header>
+<header class="nav"><a class="logo" href="/park/">YUVALAND</a><nav class="links"><a href="#stations" data-go="1">Stations</a><button class="snd" id="snd" type="button" aria-pressed="false">🔈 Sound</button><a class="tix" href="#booth">Tickets</a></nav></header>
 
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div><div class="streak" id="streak" aria-hidden="true"></div>
 
 <div class="load" id="load"><div class="load-in"><b>YUVALAND</b><span id="loadTxt">Cutting paper… 0%</span><i><em id="loadBar"></em></i></div></div>
 
@@ -57,6 +57,6 @@
 <footer class="foot"><span>YUVALAND · Yuval Ben Shaul · Haifa</span><a href="/">Back to the classic site →</a></footer>
 
 <script type="importmap">{"imports":{"three":"/park3d/v/three.module.js"}}</script>
-<script type="module" src="/park3d/ride.js?v=2"></script>
+<script type="module" src="/park3d/ride.js?v=6"></script>
 </body>
 </html>
