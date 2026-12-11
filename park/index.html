@@ -4,126 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yuvaland · Yuval Ben Shaul</title>
-<meta name="description" content="A living amusement park of design and code. Every ride is a real project by Yuval Ben Shaul. Click a ride to see it, or ride it">
+<meta name="description" content="Yuval Ben Shaul, design lead who designs and builds. A living miniature park where every ride is a real project, followed by the full portfolio">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,50;1,9..144,400..700,50&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="/park3d/v/three.module.js">
+<link rel="preload" as="image" href="/park/m/base.webp">
 <style>
-:root{--cream:#F4EEE2;--paper:#FBF7EE;--ink:#17130e;--mute:#6d6356;--line:rgba(23,19,14,.14);--red:#E8402E;--c:#E8402E;
+:root{--cream:#F4EEE2;--paper:#FBF7EE;--ink:#17130e;--mute:#6d6356;--line:rgba(23,19,14,.14);--red:#E8402E;
  --disp:"Fraunces",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#e9dcc4;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--cream);scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.tilt{position:fixed;inset:0;pointer-events:none;z-index:1;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask:linear-gradient(180deg,#000 0%,transparent 22%,transparent 78%,#000 100%);mask:linear-gradient(180deg,#000 0%,transparent 22%,transparent 78%,#000 100%)}
-.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(130% 100% at 50% 50%,transparent 60%,rgba(60,35,10,.28))}
-/* top bar */
-.bar{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));background:linear-gradient(var(--cream),rgba(244,238,226,0));pointer-events:none}
 .bar>*{pointer-events:auto}
-.brand{display:grid;gap:2px;text-decoration:none}
-.brand b{font:italic 600 30px/1 var(--disp);letter-spacing:-.01em}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font:italic 600 28px/1 var(--disp);letter-spacing:-.01em}
 .brand span{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.acts{display:flex;gap:8px}
-.btn{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(251,247,238,.9);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:99px;cursor:pointer;text-decoration:none}
+.nav{display:flex;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:99px;cursor:pointer;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
 .btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-/* hint */
-.hint{position:fixed;z-index:5;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:18px;align-items:center;background:rgba(251,247,238,.9);backdrop-filter:blur(8px);border:1px solid var(--line);padding:11px 18px;border-radius:99px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:opacity .5s,transform .5s;white-space:nowrap}
-.hint.off{opacity:0;transform:translate(-50%,10px);pointer-events:none}
-.hint i{font-style:normal;color:var(--mute)}
-.intro{position:fixed;z-index:4;left:max(20px,4vw);bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:520px;pointer-events:none;transition:opacity .6s}
-.intro h1{font:400 clamp(40px,5.2vw,84px)/.95 var(--disp);letter-spacing:-.025em}
-.intro h1 em{font-style:italic;color:var(--red)}
-.intro p{margin-top:12px;font-size:16px;line-height:1.5;color:#3b3329;max-width:400px}
-.intro.off{opacity:0}
-/* tooltip */
-.tip{position:fixed;z-index:9;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:12px;display:grid;gap:2px;opacity:0;transition:opacity .15s}
-.tip.on{opacity:1}.tip b{font:italic 600 20px var(--disp)}.tip span{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-/* panel */
-.panel{position:fixed;z-index:8;top:calc(84px + env(safe-area-inset-top,0px));right:max(20px,2vw);bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 40px));background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 80px -40px rgba(60,30,10,.5);display:flex;flex-direction:column;overflow:hidden;transform:translateX(calc(100% + 40px));transition:transform .7s cubic-bezier(.2,.9,.2,1)}
-.panel.on{transform:none}
-.panel.riding{transform:translateX(calc(100% + 40px))}
-.p-img{position:relative;aspect-ratio:16/10;background:#e9e1d2;overflow:hidden;flex:none}
-.p-img img{width:100%;height:100%;object-fit:cover}
-.p-img::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--c)}
-.p-body{padding:20px 22px 22px;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.p-top{display:flex;align-items:center;gap:10px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.p-top b{color:var(--paper);background:var(--c);padding:4px 8px;border-radius:99px;font-weight:500}
-.p-body h2{font:600 clamp(40px,4vw,56px)/.92 var(--disp);font-style:italic;letter-spacing:-.02em}
-.p-by{font:400 20px/1.25 var(--disp);color:#3b3329}
-.p-body p{font-size:15px;line-height:1.55;color:#3b3329}
-.p-role{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px;font-size:14px;line-height:1.45}
-.p-role small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.p-tags{display:flex;flex-wrap:wrap;gap:6px}.p-tags span{font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);padding:6px 9px;border-radius:99px}
-.p-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.p-cta .btn{font-size:11.5px}
-.p-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(251,247,238,.92);font:500 18px var(--sans);cursor:pointer}
-.fortune{font:italic 400 19px/1.35 var(--disp);border:1px dashed var(--line);padding:10px 12px;border-radius:12px}
-.exit{position:fixed;z-index:9;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.4s}
-.exit.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-/* index */
-.idx{position:fixed;z-index:20;inset:0;background:var(--cream);overflow:auto;padding:calc(90px + env(safe-area-inset-top,0px)) max(20px,5vw) 60px;opacity:0;pointer-events:none;transition:opacity .4s}
-.idx.on{opacity:1;pointer-events:auto}
-.idx h2{font:400 clamp(44px,7vw,110px)/.9 var(--disp);letter-spacing:-.03em}.idx h2 em{font-style:italic;color:var(--red)}
-.idx ul{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.idx li{display:grid;gap:8px}
-.idx li button{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
-.idx li img{grid-column:1/-1;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:6px;transition:transform .5s}
-.idx li button:hover img{transform:translateY(-4px) rotate(-.6deg)}
-.idx .n{font:500 11px var(--mono);color:var(--mute)}.idx b{font:italic 600 26px var(--disp)}.idx i{grid-column:2;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-style:normal}
-.idx li a{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--red)}
-.idx .close{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:max(20px,2vw)}
-.idx .contact{margin-top:60px;border-top:1px solid var(--line);padding-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.idx .contact p{font:400 26px var(--disp);margin-right:auto}
-/* loader */
-.load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--cream);transition:opacity .9s,visibility .9s}
-.load.done{opacity:0;visibility:hidden}
-.load div{display:grid;justify-items:center;gap:14px}.load b{font:italic 600 clamp(48px,8vw,96px) var(--disp)}
-.load span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.load i{width:200px;height:2px;background:var(--line);overflow:hidden}.load em{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
-body.flat #gl,body.flat .hint,body.flat .intro,body.flat .tilt{display:none}
-@media (max-width:760px){
- .brand b{font-size:24px}.acts .btn.hide-m{display:none}
- .panel{top:auto;left:10px;right:10px;width:auto;height:min(68svh,560px);bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(calc(100% + 30px))}
- .panel.riding{transform:translateY(calc(100% + 30px))}
- .p-img{aspect-ratio:16/8}
- .intro{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.intro p{font-size:14px}
- .hint{gap:10px;font-size:10px;padding:9px 13px}.hint .hide-m{display:none}
- .idx ul{grid-template-columns:1fr 1fr;gap:16px}
+/* hero */
+.hero{padding:calc(92px + env(safe-area-inset-top,0px)) max(20px,4vw) 26px;display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:end;max-width:1500px;margin:0 auto}
+.hero h1{font:400 clamp(46px,6.6vw,108px)/.92 var(--disp);letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p{font-size:17px;line-height:1.55;color:#3b3329;max-width:460px}
+.hero .who{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .who span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:7px 10px;border-radius:99px}
+/* the park */
+.park{position:relative;max-width:1600px;margin:0 auto;padding:0 max(12px,2vw)}
+.scroller{overflow:hidden;border-radius:26px;box-shadow:0 40px 90px -50px rgba(60,30,10,.55)}
+.stage{position:relative;width:100%;aspect-ratio:2400/1340;background:#2e7a66 url(/park/m/base.webp) center/cover;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 62%,rgba(40,20,5,.28));z-index:5}
+.ride{position:absolute;transform:translate(-50%,-86%);cursor:pointer;z-index:2;filter:drop-shadow(0 18px 14px rgba(20,30,20,.35));transition:transform .5s cubic-bezier(.2,1.4,.4,1),filter .4s;background:none;border:0;padding:0}
+.ride img,.ride canvas{display:block;width:100%;height:auto}
+.ride canvas{position:absolute;pointer-events:none;opacity:0;transition:opacity .35s}
+.ride.live canvas{opacity:1}.ride.live>img{opacity:0;transition:opacity .35s .15s}
+.ride:hover,.ride:focus-visible,.ride.on{transform:translate(-50%,-90%) scale(1.07);filter:drop-shadow(0 26px 20px rgba(20,30,20,.45));z-index:4;outline:none}
+.label{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 12px 7px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:transform .3s;pointer-events:none}
+.label i{width:20px;height:20px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:500 9px var(--mono);color:#fff;font-style:normal}
+.label b{font:italic 600 17px/1 var(--disp)}
+.label span{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);max-width:0;overflow:hidden;transition:max-width .45s}
+.ride:hover .label span,.ride:focus-visible .label span,.ride.on .label span{max-width:260px}
+.ride.up .label{top:auto;bottom:100%;transform:translate(-50%,-6px)}
+.howto{position:absolute;z-index:6;left:18px;bottom:16px;background:rgba(251,247,238,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:9px 14px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sign{position:absolute;z-index:3;left:50.4%;top:47%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.sign b{display:block;font:italic 600 clamp(20px,3vw,46px)/1 var(--disp);color:var(--paper);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.sign span{font:500 clamp(8px,.8vw,11px) var(--mono);letter-spacing:.2em;color:var(--paper);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* card */
+.card{position:fixed;z-index:40;inset:0;display:grid;place-items:center;padding:20px;background:rgba(23,19,14,.35);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.card.on{opacity:1;pointer-events:auto}
+.card-in{width:min(920px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--paper);border-radius:24px;display:grid;grid-template-columns:1.1fr 1fr;transform:translateY(24px) scale(.98);transition:transform .5s cubic-bezier(.2,1.2,.3,1);position:relative}
+.card.on .card-in{transform:none}
+.c-img{position:relative;background:#e9e1d2;min-height:100%}
+.c-img img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.c-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c)}
+.c-body{padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px}
+.c-top{display:flex;align-items:center;gap:10px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.c-top b{color:#fff;background:var(--c);padding:4px 8px;border-radius:99px;font-weight:500}
+.c-body h2{font:italic 600 clamp(42px,4.4vw,64px)/.92 var(--disp);letter-spacing:-.02em}
+.c-by{font:400 21px/1.25 var(--disp);color:#3b3329}
+.c-body p{font-size:15.5px;line-height:1.55;color:#3b3329}
+.c-role{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px;font-size:14px;line-height:1.45}
+.c-role small{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.c-tags{display:flex;flex-wrap:wrap;gap:6px}.c-tags span{font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);padding:6px 9px;border-radius:99px}
+.c-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.c-close{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font:500 18px var(--sans);cursor:pointer}
+.c-nav{display:flex;gap:6px}
+/* work index */
+.sec{max-width:1500px;margin:0 auto;padding:14vh max(20px,4vw) 0}
+.sec h2{font:400 clamp(40px,5.6vw,92px)/.92 var(--disp);letter-spacing:-.03em}
+.sec h2 em{font-style:italic;color:var(--red)}
+.sec .lead{margin-top:14px;max-width:560px;font-size:17px;line-height:1.55;color:#3b3329}
+.list{margin-top:6vh;display:grid;grid-template-columns:repeat(2,1fr);gap:34px 26px}
+.item{text-decoration:none;display:block}
+.item .im{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#e6ddcc}
+.item .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.item:hover .im img{transform:scale(1.04)}
+.item .im .ride-th{position:absolute;right:14px;bottom:12px;width:20%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.item:hover .ride-th{transform:translateY(-6px) rotate(-3deg)}
+.item .meta{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:baseline;padding:14px 2px 0}
+.item .n{font:500 11px var(--mono);color:var(--mute)}
+.item h3{font:italic 600 30px/1 var(--disp)}
+.item .ar{font:400 22px var(--disp);color:var(--red);transition:transform .3s}.item:hover .ar{transform:translate(3px,-3px)}
+.item .k{grid-column:2/4;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.item .d{grid-column:2/4;font-size:14.5px;line-height:1.5;color:#3b3329;margin-top:4px}
+.more{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.caps{margin-top:6vh;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.caps div{background:var(--cream);padding:22px}
+.caps b{display:block;font:italic 600 24px var(--disp);margin-bottom:6px}
+.caps span{font-size:14px;line-height:1.5;color:#3b3329}
+.contact{max-width:1500px;margin:16vh auto 0;padding:0 max(20px,4vw) 10vh}
+.contact-in{background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(28px,6vw,80px);display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:end}
+.contact h2{font:400 clamp(44px,6vw,100px)/.9 var(--disp);letter-spacing:-.03em}.contact h2 em{font-style:italic;color:#F2B705}
+.contact p{font-size:17px;line-height:1.55;opacity:.85;margin-bottom:20px}
+.contact .btn{background:transparent;color:var(--paper);border-color:rgba(251,247,238,.3);margin:0 6px 6px 0}.contact .btn.dark{background:var(--paper);color:var(--ink)}
+.foot{max-width:1500px;margin:0 auto;padding:0 max(20px,4vw) 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.foot a{text-decoration:none}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;gap:14px}.brand span{display:none}.nav .hide-m{display:none}
+ .scroller{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:20px}.scroller::-webkit-scrollbar{display:none}
+ .stage{width:230%}
+ .label span{display:none}.howto{position:sticky;left:12px}
+ .card{padding:0;align-items:end}.card-in{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:88svh}.c-img img{min-height:0;aspect-ratio:16/9}
+ .list{grid-template-columns:1fr}.caps{grid-template-columns:1fr 1fr}.contact-in{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.panel,.idx,.hint{transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="gl" aria-label="An interactive amusement park. Each ride is a project; use the All projects button for a list"></canvas>
-<div class="tilt" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="/park/"><b>Yuvaland</b><span>Yuval Ben Shaul · Design &amp; code</span></a>
- <div class="acts"><button class="btn" id="idxOpen" type="button">All projects</button><a class="btn dark hide-m" href="mailto:yuvaal9@gmail.com">Contact</a></div></header>
-<div class="intro" id="intro"><h1>Every ride here is a <em>real project</em></h1><p>Brands, products and code I designed and built. Walk around, hover a ride to wake it up, click to see it, or ride it</p></div>
-<div class="hint" id="hint"><span>Drag <i>· move</i></span><span>Scroll <i>· zoom</i></span><span class="hide-m">Shift+drag <i>· turn</i></span><span>Click a ride</span></div>
-<div class="tip" id="tip"></div>
-<aside class="panel" id="panel" aria-live="polite">
- <div class="p-img"><img id="pImg" src="" alt=""><button class="p-close" id="pClose" type="button" aria-label="Close">✕</button></div>
- <div class="p-body">
-  <div class="p-top"><b id="pNo">01</b><span id="pKind"></span></div>
-  <h2 id="pTitle"></h2><div class="p-by" id="pBy"></div>
-  <p id="pText"></p>
-  <div class="p-role"><small>What I did</small><span id="pRole"></span></div>
-  <div class="p-tags" id="pTags"></div>
-  <div class="p-cta"><button class="btn dark" id="pRide" type="button">▶ Ride it</button><a class="btn" id="pLink" href="#">Open the case study ↗</a><button class="btn" id="coin" type="button">Drop a coin</button></div>
-  <div class="fortune" id="fortune" hidden></div>
- </div>
-</aside>
-<button class="btn dark exit" id="exitRide" type="button">Get off the ride</button>
-<section class="idx" id="idx" aria-label="All projects">
- <button class="btn close" id="idxClose" type="button">Back to the park</button>
- <h2>All <em>projects</em></h2>
- <ul id="idxList"></ul>
- <div class="contact"><p>Want your own ride? Let's talk</p><a class="btn dark" href="mailto:yuvaal9@gmail.com">yuvaal9@gmail.com</a><a class="btn" href="https://wa.me/972509113863?text=Hi%20Yuval%2C%20I%20visited%20Yuvaland" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="/work/Yuval_Ben_Shaul_CV.pdf">CV</a><a class="btn" href="/">Classic site</a></div>
+<nav class="nav"><a class="btn hide-m" href="#park">The park</a><a class="btn" href="#work">Work</a><a class="btn dark" href="#contact">Contact</a></nav></header>
+
+<section class="hero">
+ <h1>A small park of things I <em>designed</em> and <em>built</em></h1>
+ <div><p>I'm Yuval, a design lead who designs brands and products, then builds them. Every ride in this park is a real project. Hover a ride to wake it up, click to see the work</p>
+ <div class="who"><span>Brand</span><span>Product UX UI</span><span>Code</span><span>Characters</span><span>AI</span></div></div>
 </section>
-<div class="load" id="load"><div><b>Yuvaland</b><span id="loadTxt">Building the park 0%</span><i><em id="loadBar"></em></i></div></div>
-<script type="importmap">{"imports":{"three":"/park3d/v/three.module.js"}}</script>
-<script type="module" src="/park3d/game.js?v=1"></script>
-<script>setTimeout(function(){var i=document.getElementById('intro');document.getElementById('gl').addEventListener('pointerdown',function(){i.classList.add('off')},{once:true});},100)</script>
+
+<section class="park" id="park" aria-label="The park: every ride is a project">
+ <div class="scroller"><div class="stage" id="stage">
+  <div class="sign" aria-hidden="true"><b>Yuvaland</b><span>est. 2018</span></div>
+  <button class="ride" type="button" data-k="toro" style="left:32.3%;top:23.5%;width:16.5%;--c:#13B5CA" aria-label="TORO: booking app for small businesses"><img src="/park/m/toro.webp" alt="" loading="eager"><span class="label"><i>1</i><b>TORO</b><span>booking app for small businesses</span></span></button><button class="ride" type="button" data-k="modi" style="left:50.5%;top:21.5%;width:13.5%;--c:#111111" aria-label="MODI-IN: business intelligence firm"><img src="/park/m/modi.webp" alt="" loading="eager"><span class="label"><i>2</i><b>MODI-IN</b><span>business intelligence firm</span></span></button><button class="ride" type="button" data-k="richard" style="left:79.0%;top:27.0%;width:11.5%;--c:#7aa300" aria-label="Richard: budget butler in WhatsApp"><img src="/park/m/richard.webp" alt="" loading="eager"><span class="label"><i>3</i><b>Richard</b><span>budget butler in WhatsApp</span></span></button><button class="ride" type="button" data-k="elal" style="left:71.8%;top:42.0%;width:12.0%;--c:#1F2F86" aria-label="El Al: airport queue screens"><img src="/park/m/elal.webp" alt="" loading="eager"><span class="label"><i>4</i><b>El Al</b><span>airport queue screens</span></span></button><button class="ride" type="button" data-k="bernie" style="left:70.3%;top:72.0%;width:11.0%;--c:#F45A21" aria-label="Bernie: calorie coach in WhatsApp"><img src="/park/m/bernie.webp" alt="" loading="eager"><span class="label"><i>5</i><b>Bernie</b><span>calorie coach in WhatsApp</span></span></button><button class="ride" type="button" data-k="ai" style="left:50.6%;top:77.0%;width:10.0%;--c:#1D2A5C" aria-label="AI Lab: how I work with AI"><img src="/park/m/ai.webp" alt="" loading="eager"><span class="label"><i>6</i><b>AI Lab</b><span>how I work with AI</span></span></button><button class="ride" type="button" data-k="lega6" style="left:29.2%;top:73.0%;width:6.0%;--c:#123B33" aria-label="LEGA6: my product studio"><img src="/park/m/lega6.webp" alt="" loading="eager"><span class="label"><i>7</i><b>LEGA6</b><span>my product studio</span></span></button><button class="ride" type="button" data-k="chaeki" style="left:23.4%;top:47.0%;width:12.0%;--c:#2F7A5B" aria-label="CHA·EKI: a tea brand on rails"><img src="/park/m/chaeki.webp" alt="" loading="eager"><span class="label"><i>8</i><b>CHA·EKI</b><span>a tea brand on rails</span></span></button>
+ </div></div>
+ <div class="howto">Hover a ride · click to open</div>
+</section>
+
+<section class="sec" id="work">
+ <h2>The <em>work</em>, plainly</h2>
+ <p class="lead">Same projects, no rides. Each one opens a full case study</p>
+ <div class="list"><a class="item" href="/work/toro/"><div class="im"><img src="/w/toro_ui.webp" alt="TORO" loading="lazy"><img class="ride-th" src="/park/m/toro.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">01</span><h3>TORO</h3><span class="ar">↗</span><span class="k">Product · SaaS</span><span class="d">Booking for small businesses that never answer the phone. A mascot people remember and a product their customers actually use</span></div></a><a class="item" href="/work/modi-in/"><div class="im"><img src="/n/mo_desk.webp" alt="MODI-IN" loading="lazy"><img class="ride-th" src="/park/m/modi.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">02</span><h3>MODI-IN</h3><span class="ar">↗</span><span class="k">Logo &amp; website</span><span class="d">An OSINT and business-intelligence firm. Raw data goes in, one clear answer comes out. The live site and the logo are mine</span></div></a><a class="item" href="/work/richard/"><div class="im"><img src="/n/x_ri_bill.webp" alt="Richard" loading="lazy"><img class="ride-th" src="/park/m/richard.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">03</span><h3>Richard</h3><span class="ar">↗</span><span class="k">Product · Fintech</span><span class="d">Type &quot;80 pizza&quot; in WhatsApp and the butler logs it. The whole family sees what is left this month</span></div></a><a class="item" href="/work/in-the-field/"><div class="im"><img src="/n/x_elal_sign.webp" alt="El Al" loading="lazy"><img class="ride-th" src="/park/m/elal.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">04</span><h3>El Al</h3><span class="ar">↗</span><span class="k">UI systems</span><span class="d">Queue screens at the El Al counters in Ben Gurion Airport, and a queue kiosk for Yochananof supermarkets</span></div></a><a class="item" href="/work/bernie/"><div class="im"><img src="/b/overview.webp" alt="Bernie" loading="lazy"><img class="ride-th" src="/park/m/bernie.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">05</span><h3>Bernie</h3><span class="ar">↗</span><span class="k">Product · Health AI</span><span class="d">Snap your plate in WhatsApp and Bernie counts it. Plus an app and a track that connects users to their dietitian</span></div></a><a class="item" href="/work/ai/"><div class="im"><img src="/work/film_poster.jpg" alt="AI Lab" loading="lazy"><img class="ride-th" src="/park/m/ai.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">06</span><h3>AI Lab</h3><span class="ar">↗</span><span class="k">AI</span><span class="d">AI is in every step of how I work: images, video, characters and code. This whole park was made that way</span></div></a><a class="item" href="/work/lega6/"><div class="im"><img src="/n/lg7_products.webp" alt="LEGA6" loading="lazy"><img class="ride-th" src="/park/m/lega6.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">07</span><h3>LEGA6</h3><span class="ar">↗</span><span class="k">My studio</span><span class="d">My digital product studio. Identity, a dinosaur mascot and a 3D jungle site where the mascot steps out of the logo</span></div></a><a class="item" href="/work/chaeki/"><div class="im"><img src="/ch/kv_hero.webp" alt="CHA·EKI" loading="lazy"><img class="ride-th" src="/park/m/chaeki.webp" alt="" loading="lazy"></div><div class="meta"><span class="n">08</span><h3>CHA·EKI</h3><span class="ar">↗</span><span class="k">Brand identity</span><span class="d">A Japanese tea brand built as a railway: six tea regions, six flavors, and packs that work like train tickets</span></div></a></div>
+ <div class="caps"><div><b>Brand</b><span>Names, identities, logos, packaging and the characters that carry them</span></div><div><b>Product</b><span>UX and UI for apps and SaaS, from flows to design systems</span></div><div><b>Code</b><span>I build what I design, in React, and ship it</span></div><div><b>AI</b><span>Images, video, characters and AI-assisted code in every step</span></div></div>
+ <div class="more"><a class="btn" href="/work/system/">TORO design system ↗</a><a class="btn" href="/work/ai/">How I use AI ↗</a><a class="btn" href="/work/lab/">Lab ↗</a><a class="btn" href="/work/Yuval_Ben_Shaul_CV.pdf">CV ↗</a></div>
+</section>
+
+<section class="contact" id="contact"><div class="contact-in">
+ <h2>Want your own <em>ride?</em></h2>
+ <div><p>I lead design teams and I still design and build myself. If your team needs that, let's talk</p>
+ <a class="btn dark" href="mailto:yuvaal9@gmail.com">yuvaal9@gmail.com</a><a class="btn" href="https://wa.me/972509113863?text=Hi%20Yuval%2C%20I%20visited%20Yuvaland" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></section>
+<footer class="foot"><span>Yuval Ben Shaul · Haifa</span><a href="/">Classic site ↗</a></footer>
+
+<div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="card-in" id="cardIn">
+  <button class="c-close" id="cClose" type="button" aria-label="Close">✕</button>
+  <div class="c-img"><img id="cImg" src="" alt=""></div>
+  <div class="c-body">
+   <div class="c-top"><b id="cNo"></b><span id="cKind"></span></div>
+   <h2 id="cTitle"></h2><div class="c-by" id="cBy"></div>
+   <p id="cText"></p>
+   <div class="c-role"><small>What I did</small><span id="cRole"></span></div>
+   <div class="c-tags" id="cTags"></div>
+   <div class="c-cta"><a class="btn dark" id="cLink" href="#">Open the case study ↗</a><span class="c-nav"><button class="btn" id="cPrev" type="button" aria-label="Previous project">←</button><button class="btn" id="cNext" type="button" aria-label="Next project">→</button></span></div>
+  </div>
+ </div>
+</div>
+<script>window.RIDES=[{"k": "toro", "no": "01", "title": "TORO", "kind": "Product \u00b7 SaaS", "one": "booking app for small businesses", "by": "Booking without phone calls", "text": "Booking for small businesses that never answer the phone. A mascot people remember and a product their customers actually use", "role": "Brand, mascot, product UX UI, design system and React code", "tags": ["Product design", "Mascot", "Design system", "React"], "href": "/work/toro/", "img": "/w/toro_ui.webp", "c": "#13B5CA", "x": 0.323, "y": 0.235, "w": 0.165, "ar": 1.0747, "vx": 0.1416, "vy": 0.2153, "vw": 1.2832, "vh": 1.3782}, {"k": "modi", "no": "02", "title": "MODI-IN", "kind": "Logo & website", "one": "business intelligence firm", "by": "Business intelligence, made visible", "text": "An OSINT and business-intelligence firm. Raw data goes in, one clear answer comes out. The live site and the logo are mine", "role": "Logo, UX UI, design and development of the live site", "tags": ["Logo", "UX UI", "Website", "Code"], "href": "/work/modi-in/", "img": "/n/mo_desk.webp", "c": "#111111", "x": 0.505, "y": 0.215, "w": 0.135, "ar": 1.1799, "vx": 0.1416, "vy": 0.287, "vw": 1.2832, "vh": 1.5148}, {"k": "richard", "no": "03", "title": "Richard", "kind": "Product \u00b7 Fintech", "one": "budget butler in WhatsApp", "by": "The household budget butler", "text": "Type \"80 pizza\" in WhatsApp and the butler logs it. The whole family sees what is left this month", "role": "Product, conversation UX, UI, brand and development", "tags": ["Product", "Conversation UX", "Branding", "Code"], "href": "/work/richard/", "img": "/n/x_ri_bill.webp", "c": "#7aa300", "x": 0.79, "y": 0.27, "w": 0.115, "ar": 0.7945, "vx": 0.3076, "vy": 0.1667, "vw": 1.6151, "vh": 1.2832}, {"k": "elal", "no": "04", "title": "El Al", "kind": "UI systems", "one": "airport queue screens", "by": "Read in one glance", "text": "Queue screens at the El Al counters in Ben Gurion Airport, and a queue kiosk for Yochananof supermarkets", "role": "Screen UI and wayfinding for public spaces", "tags": ["Screen UI", "Wayfinding", "Public space"], "href": "/work/in-the-field/", "img": "/n/x_elal_sign.webp", "c": "#1F2F86", "x": 0.718, "y": 0.42, "w": 0.12, "ar": 1.0747, "vx": 0.1416, "vy": 0.2153, "vw": 1.2832, "vh": 1.3782}, {"k": "bernie", "no": "05", "title": "Bernie", "kind": "Product \u00b7 Health AI", "one": "calorie coach in WhatsApp", "by": "A calorie coach with a flame", "text": "Snap your plate in WhatsApp and Bernie counts it. Plus an app and a track that connects users to their dietitian", "role": "Product, UX UI, character and conversation design", "tags": ["Character", "AI product", "UX UI"], "href": "/work/bernie/", "img": "/b/overview.webp", "c": "#F45A21", "x": 0.703, "y": 0.72, "w": 0.11, "ar": 0.7665, "vx": 0.3366, "vy": 0.1667, "vw": 1.6732, "vh": 1.2832}, {"k": "ai", "no": "06", "title": "AI Lab", "kind": "AI", "one": "how I work with AI", "by": "Ask the host", "text": "AI is in every step of how I work: images, video, characters and code. This whole park was made that way", "role": "AI images, video, characters and AI-assisted code", "tags": ["AI images", "AI video", "Prompting", "Code"], "href": "/work/ai/", "img": "/work/film_poster.jpg", "c": "#1D2A5C", "x": 0.506, "y": 0.77, "w": 0.1, "ar": 0.8968, "vx": 0.2151, "vy": 0.1667, "vw": 1.4302, "vh": 1.2832}, {"k": "lega6", "no": "07", "title": "LEGA6", "kind": "My studio", "one": "my product studio", "by": "Software that survives", "text": "My digital product studio. Identity, a dinosaur mascot and a 3D jungle site where the mascot steps out of the logo", "role": "Founder. Identity, mascot, 3D website and development", "tags": ["Founder", "Identity", "3D web", "Development"], "href": "/work/lega6/", "img": "/n/lg7_products.webp", "c": "#123B33", "x": 0.292, "y": 0.73, "w": 0.06, "ar": 0.4494, "vx": 0.9302, "vy": 0.1667, "vw": 2.8603, "vh": 1.2832}, {"k": "chaeki", "no": "08", "title": "CHA\u00b7EKI", "kind": "Brand identity", "one": "a tea brand on rails", "by": "A tea brand on rails", "text": "A Japanese tea brand built as a railway: six tea regions, six flavors, and packs that work like train tickets", "role": "Name, identity, packaging and the website", "tags": ["Naming", "Identity", "Packaging", "Web"], "href": "/work/chaeki/", "img": "/ch/kv_hero.webp", "c": "#2F7A5B", "x": 0.234, "y": 0.47, "w": 0.12, "ar": 1.2369, "vx": 0.1416, "vy": 0.324, "vw": 1.2832, "vh": 1.5876}];</script>
+<script src="/park/map.js?v=1" defer></script>
 </body>
 </html>
