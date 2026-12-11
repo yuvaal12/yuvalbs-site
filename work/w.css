@@ -683,3 +683,4 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
 .in-hero .spec-sw{opacity:0;transform:translateY(10px);pointer-events:none}
 .film-play[hidden]{display:none!important}
 [style*="t-modi-in"]{letter-spacing:0!important;word-spacing:0}
+html,body{overflow-x:clip!important;overflow-y:visible!important}
