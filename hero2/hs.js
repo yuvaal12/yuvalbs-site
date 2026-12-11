@@ -5,7 +5,7 @@
   const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
   const blue = $('.hs-blue'), pink = $('.hs-pink'), out = $('.hs-out');
   const mark = $('.hs-mark'), me = $('.hs-me'), toro = $('.hs-toro'), big = $('.hs-big');
-  const peeks = $$('.hs-peek'), cast = $$('.hs-c');
+  const peeks = $$('.hs-peek'), cast = $$('.hs-c'); const yW = $('.hs-y'), eW = $('.hs-mark em'); const scene = matchMedia('(min-width:761px)').matches ? $('.hs-scene') : null;
   const says = $$('.hs-say').map(el => ({ el, w: [...el.querySelectorAll('w')], a: +el.dataset.a, b: +el.dataset.b }));
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -23,9 +23,11 @@
     sx += (mx - sx) * .08; sy += (my - sy) * .08;
     // 1 · the set
     const a1 = seg(p, 0, .2);
-    mark.style.transform = `translate3d(${sx * -14}px,${-a1 * 18}vh,0)`;
+    mark.style.transform = `translate3d(${sx * -14}px,${-a1 * 10}vh,0)`;
+    if (yW) yW.style.transform = `translateX(${-a1 * 30}vw)`; if (eW) eW.style.transform = `translateX(${a1 * 30}vw)`;
     me.style.transform = `translate3d(${sx * 18}px,${sy * 6}px,0) scale(${1 + a1 * .06})`;
     toro.style.translate = `${sx * 30}px ${sy * 10}px`;
+    if (scene) scene.style.transform = `translate(-50%,-50%) translate3d(0,${a1 * 6}%,0) scale(${1 + a1 * .08})`;
     // 2 · blue rises, sentence writes itself
     const b = io(seg(p, .14, .26)); blue.style.clipPath = `inset(${(1 - b) * 100}% 0 0 0)`;
     // 3 · giant word with the cast peeking
@@ -41,5 +43,8 @@
     de.classList.toggle('in-hero', inView && target < .97);
     if (Math.abs(target - p) > .0004 || Math.abs(mx - sx) > .001) raf = requestAnimationFrame(tick);
   }
+  setTimeout(() => root.classList.add('go'), document.documentElement.classList.contains('ld-quick') ? 250 : 1500);
+  const plate = root.querySelector('video.hs-plate');
+  if (plate && !rm && matchMedia('(min-width:761px)').matches) { plate.src = '/work/room_bg.mp4'; plate.play().catch(() => {}); new IntersectionObserver(e => e[0].isIntersecting ? plate.play().catch(() => {}) : plate.pause()).observe(root); }
   read(); tick();
 })();

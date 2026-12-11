@@ -18,13 +18,14 @@
 <main>
 <section class="hs" id="hs" aria-label="Intro">
 <div class="hs-stage">
- <div class="hs-layer hs-wall"></div>
- <div class="hs-layer hs-floor"></div>
- <h1 class="hs-mark" aria-label="Yuval, design and code">YUVAL<i></i><em>design</em></h1>
- <div class="hs-lamp" aria-hidden="true"><i></i><b></b><u></u><em></em></div>
- <div class="hs-stool" aria-hidden="true"><b></b><s></s><s></s><s></s></div>
- <a class="hs-toro" href="/work/toro/" aria-label="TORO case study"><img src="/w/toro_full.webp" alt="TORO, the bull mascot I designed" width="900" height="1158"></a>
- <a class="hs-me" href="#about" aria-label="About me"><span class="hs-shadow"></span><div class="char-in" data-alpha="/work/chars/yuval.mp4"><img src="/work/chars/yuval.webp" alt="Me, as a man with a CRT monitor for a head" width="504" height="1000"><canvas></canvas></div></a>
+ <div class="hs-scene" id="hsScene">
+  <video class="hs-plate" muted loop playsinline preload="metadata" poster="/work/room2.webp" aria-hidden="true"></video>
+  <img class="hs-plate hs-plate-m" src="/work/room2_m.webp" alt="" aria-hidden="true">
+  <div class="hs-dust" aria-hidden="true"><i style="--x:0%;--d:6s;--l:0.0s"></i><i style="--x:37%;--d:7s;--l:1.3s"></i><i style="--x:74%;--d:8s;--l:2.6s"></i><i style="--x:11%;--d:9s;--l:3.9000000000000004s"></i><i style="--x:48%;--d:10s;--l:5.2s"></i><i style="--x:85%;--d:6s;--l:6.5s"></i><i style="--x:22%;--d:7s;--l:0.8000000000000007s"></i><i style="--x:59%;--d:8s;--l:2.0999999999999996s"></i><i style="--x:96%;--d:9s;--l:3.4000000000000004s"></i><i style="--x:33%;--d:10s;--l:4.700000000000001s"></i><i style="--x:70%;--d:6s;--l:6.0s"></i><i style="--x:7%;--d:7s;--l:0.3000000000000007s"></i><i style="--x:44%;--d:8s;--l:1.6000000000000014s"></i><i style="--x:81%;--d:9s;--l:2.900000000000002s"></i><i style="--x:18%;--d:10s;--l:4.199999999999999s"></i><i style="--x:55%;--d:6s;--l:5.5s"></i></div>
+  <a class="hs-toro" href="/work/toro/" aria-label="TORO case study" data-cur="TORO"><span class="hs-cs"></span><div class="char-in" data-alpha="/work/chars/toro.mp4"><img src="/work/chars/toro.webp" alt="TORO, the bull mascot I designed" width="230" height="290"><canvas></canvas></div></a>
+  <a class="hs-me" href="#about" aria-label="About me" data-cur="Hi"><span class="hs-shadow"></span><div class="char-in" data-alpha="/work/chars/yuval.mp4"><img src="/work/chars/yuval.webp" alt="Me, as a man with a CRT monitor for a head" width="504" height="1000"><canvas></canvas></div></a>
+ </div>
+ <h1 class="hs-mark" aria-label="Yuval, design and code"><span class="hs-y" aria-hidden="true"><b style="--i:0">Y</b><b style="--i:1">U</b><b style="--i:2">V</b><b style="--i:3">A</b><b style="--i:4">L</b></span><i aria-hidden="true"></i><em aria-hidden="true">design</em></h1>
  <p class="hs-note"><span>a working designer, design lead at a media company</span><span>designs brands and products, then builds them in code</span><span>AI in every step, Haifa, Israel</span></p>
  <div class="hs-scroll">Scroll ↓</div>
 
@@ -41,11 +42,11 @@
  <div class="hs-layer hs-pink">
   <p class="hs-say" data-a=".7" data-b=".86"><span class="k">// the cast</span><w>Meet</w> <w>the</w> <w>cast.</w> <w>Brands</w> <w>I</w> <w>designed,</w> <w>built</w> <w>and</w> <em><w>shipped</w></em></p>
   <div class="hs-cast">
-   <div class="hs-c" style="--h:min(30svh,20vw)"><small>TORO · booking SaaS</small><img src="/w/toro_full.webp" alt="TORO"><a href="/work/toro/" aria-label="TORO case study"></a></div>
-   <div class="hs-c" style="--h:min(17svh,11vw)"><small>Bernie · AI coach</small><img src="/g/bernie3d_cut.webp" alt="Bernie"><a href="/work/bernie/" aria-label="Bernie case study"></a></div>
-   <div class="hs-c" style="--h:min(40svh,26vw)"><small>Me · design lead</small><img src="/work/chars/yuval.webp" alt="Me"><a href="#about" aria-label="About me"></a></div>
-   <div class="hs-c" style="--h:min(31svh,21vw)"><small>Richard · fintech</small><img src="/g/butler_cut.webp" alt="Richard's butler"><a href="/work/richard/" aria-label="Richard case study"></a></div>
-   <div class="hs-c" style="--h:min(30svh,20vw)"><small>LEGA6 · my studio</small><img src="/lega6/i/six_pilot.webp" alt="SIX, the LEGA6 mascot"><a href="/work/lega6/" aria-label="LEGA6 case study"></a></div>
+   <div class="hs-c" data-k="toro"><small>TORO · booking SaaS</small><img src="/w/toro_full.webp" alt="TORO"><a href="/work/toro/" aria-label="TORO case study" data-cur="TORO"></a></div>
+   <div class="hs-c" data-k="bernie"><small>Bernie · AI coach</small><img src="/g/bernie3d_cut.webp" alt="Bernie"><a href="/work/bernie/" aria-label="Bernie case study" data-cur="Bernie"></a></div>
+   <div class="hs-c" data-k="butler"><small>Richard · fintech</small><img src="/g/butler_cut.webp" alt="Richard's butler"><a href="/work/richard/" aria-label="Richard case study" data-cur="Richard"></a></div>
+   <div class="hs-c" data-k="six"><small>LEGA6 · my studio</small><img src="/lega6/i/six_pilot.webp" alt="SIX, the LEGA6 mascot"><a href="/work/lega6/" aria-label="LEGA6 case study" data-cur="LEGA6"></a></div>
+   <div class="hs-c" data-k="me"><small>Me · design lead</small><img src="/work/chars/yuval.webp" alt="Me"><a href="#about" aria-label="About me" data-cur="Hi"></a></div>
   </div>
   <div class="hs-table" aria-hidden="true"></div>
  </div>
@@ -68,8 +69,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/hero2/hs.css?v=4">
-<script src="/hero2/hs.js?v=4" defer></script>
+<link rel="stylesheet" href="/hero2/hs.css?v=8">
+<script src="/hero2/hs.js?v=8" defer></script>
 <script>
 (()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,desk=matchMedia('(min-width:761px)').matches;
 const de=document.documentElement;de.classList.add('is-home');
