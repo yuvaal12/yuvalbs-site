@@ -2,7 +2,7 @@
 const IW=2784,IH=1504,R=window.RIDES,ORDER=window.ORDER,PK=window.PARK;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),world=$('world'),camEl=$('cam'),pl=$('pl'),plsh=$('plsh'),jungle=$('jungle'),jv=$('jv');
-const lgl=pl.querySelector('.lgl'),lgr=pl.querySelector('.lgr'),tor=pl.querySelector('.tor');
+const lgl=pl.querySelector('.lgl'),lgr=pl.querySelector('.lgr'),tor=pl.querySelector('.tor'),sda=pl.querySelector('.sda'),sdb=pl.querySelector('.sdb');let lvx=0,lvy=0;
 const cards={};document.querySelectorAll('.pk-card').forEach(c=>cards[c.dataset.k]=c);
 const dockB={};document.querySelectorAll('.dock button').forEach(b=>dockB[b.dataset.k]=b);
 const dinos=[...jungle.querySelectorAll('.dino')];
@@ -50,7 +50,7 @@ function step(dt){
  const sp=(mob?330:380);const n=Math.hypot(vx,vy)||1;
  if(vx||vy){const [nx,ny]=inWalk(me.x+vx/n*sp*dt,me.y+vy/n*sp*dt*.9);
   if(target&&Math.hypot(nx-me.x,ny-me.y)<.05){target=null}
-  me.x=nx;me.y=ny;me.moving=Math.min(1,me.moving+dt*6);me.phase+=dt*9.5;if(Math.abs(vx)>.15)me.dir=vx<0?-1:1}
+  lvx=vx/n;lvy=vy/n;me.x=nx;me.y=ny;me.moving=Math.min(1,me.moving+dt*6);me.phase+=dt*9.5;if(Math.abs(vx)>.15)me.dir=vx<0?-1:1}
  else me.moving=Math.max(0,me.moving-dt*6);
  // draw player: perspective scale by depth, legs swing, body bobs
  const per=.8+.4*((me.y-450)/1050);const h=(mob?230:200)*per,w=h*335/988;
@@ -58,7 +58,10 @@ function step(dt){
  const m=reduce?0:me.moving,sw=Math.sin(me.phase)*24*m;
  lgl.style.transform=`rotate(${sw}deg)`;lgr.style.transform=`rotate(${-sw}deg)`;
  tor.style.transform=`translateY(${-Math.abs(Math.cos(me.phase))*2.2*m}%) rotate(${Math.sin(me.phase)*1.5*m}deg)`;
- pl.style.transform=`scaleX(${me.dir}) rotate(${me.dir*3*m}deg)`;
+ const side=me.moving>.15&&(Math.abs(lvx)>.3||lvy<-.3);
+ pl.classList.toggle('side',side);
+ if(side){const a=Math.sin(me.phase)>0;sda.classList.toggle('on',a);sdb.classList.toggle('on',!a);pl.style.transform=`scaleX(${me.dir>0?-1:1}) translateY(${-Math.abs(Math.cos(me.phase))*1.5}%)`}
+ else pl.style.transform=`scaleX(${me.dir}) rotate(${me.dir*3*m}deg)`;
  plsh.style.left=(me.x-45*per)+'px';plsh.style.top=(me.y-11*per)+'px';plsh.style.transform=`scale(${per*(1-.12*Math.abs(Math.cos(me.phase))*m)})`;
  // nearest ride
  let best=null,bd=1e9;for(const k in AP){const d=Math.hypot((AP[k].x-me.x),(AP[k].y-me.y)*1.3);if(d<bd){bd=d;best=k}}
