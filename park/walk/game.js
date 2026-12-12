@@ -168,10 +168,6 @@ function drawFx(now){
  // twinkles
  tw.forEach(p=>{const a=.35+.65*Math.max(0,Math.sin(t*p.sp+p.ph));const r=(mob?7:6)*(.6+a);
   const gr=g.createRadialGradient(p.x*CW,p.y*CH,0,p.x*CW,p.y*CH,r);gr.addColorStop(0,`rgba(255,240,220,${a*.75})`);gr.addColorStop(1,'rgba(255,200,255,0)');g.fillStyle=gr;g.fillRect(p.x*CW-r,p.y*CH-r,r*2,r*2)});
- // ride glows
- Object.values(R).forEach((r,i)=>{const a=.18+.14*Math.sin(t*2+i);const x=r.fx*CW,y=(r.fy+r.h*.45)*CH,rr=r.h*CH*.55;
-  const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,hexa(r.c2,a));gr.addColorStop(1,hexa(r.c2,0));g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rr,rr*.38,0,0,6.28);g.fill()});
-
  // fireworks
  if(!reduce&&t>nextFw){firework();nextFw=t+.5+Math.random()*1.1}
  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx*dt*60;s.y+=s.vy*dt*60;s.vy+=.025*dt*60;s.vx*=.985;s.vy*=.985;s.l-=dt*.55;
