@@ -27,8 +27,9 @@ function camGoal(){
 function applyCam(dt){
  const g=camGoal(),k=reduce?1:1-Math.pow(.0015,dt);
  cam.x+=(g.x-cam.x)*k;cam.y+=(g.y-cam.y)*k;cam.s=Math.exp(Math.log(cam.s)+(Math.log(g.s)-Math.log(cam.s))*k);
- let tx=vw/2-cam.x*cam.s,ty=vh/2-cam.y*cam.s;
- tx=cl(tx,vw-IW*cam.s,0);ty=cl(ty,vh-IH*cam.s,0);
+ let tx,ty;
+ if(!mob){const top=64,s=Math.min(vw/IW,(vh-top)/IH);cam.s=s;tx=(vw-IW*s)/2;ty=top+((vh-top)-IH*s)/2}
+ else{tx=vw/2-cam.x*cam.s;ty=vh/2-cam.y*cam.s;tx=cl(tx,vw-IW*cam.s,0);ty=cl(ty,vh-IH*cam.s,0)}
  world.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${cam.s})`;
  const b=me.moving*(reduce?0:1);
  
@@ -227,6 +228,8 @@ const hx={};function hexa(h,a){let c=hx[h];if(!c){const n=parseInt(h.slice(1),16
 const hv=document.getElementById('hv');
 if(hv&&!reduce&&window.PARK_VIDEO){hv.src=innerWidth<760?'/park/walk/hero_m.mp4':'/park/walk/hero.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'));hv.play().catch(()=>{});}
 
+// one short looping film per ride, masked to the ride itself
+if(!reduce)document.querySelectorAll('video.rv').forEach(v=>{v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.play().catch(()=>{})});
 // boot
 const bg=$('bg');
 const startTw=()=>initTw();if(bg.complete)startTw();else bg.addEventListener('load',startTw);
