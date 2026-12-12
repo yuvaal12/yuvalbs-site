@@ -160,6 +160,7 @@ function drawFx(now){
  // ride glows
  Object.values(R).forEach((r,i)=>{const a=.18+.14*Math.sin(t*2+i);const x=r.fx*CW,y=(r.fy+r.h*.45)*CH,rr=r.h*CH*.55;
   const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,hexa(r.c2,a));gr.addColorStop(1,hexa(r.c2,0));g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rr,rr*.38,0,0,6.28);g.fill()});
+ drawStatics(t);
  // fireworks
  if(!reduce&&t>nextFw){firework();nextFw=t+.5+Math.random()*1.1}
  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx*dt*60;s.y+=s.vy*dt*60;s.vy+=.025*dt*60;s.vx*=.985;s.vy*=.985;s.l-=dt*.55;
@@ -176,9 +177,43 @@ function drawFx(now){
  walkers.sort((a,b)=>Math.sin(a.a)-Math.sin(b.a));
  walkers.forEach(w=>{if(!reduce)w.a+=w.v*dt;const R0=w.ring;const rx=R0.rx*(1+w.dr),ry=R0.ry*(1+w.dr);
   const fx=R0.cx+Math.cos(w.a)*rx,fy=R0.cy+Math.sin(w.a)*ry;
-  if(HR.some(b=>fx>b[0]&&fx<b[0]+b[2]&&fy>b[1]&&fy<b[1]+b[3]))return;
+  const hid=HR.some(b=>fx>b[0]&&fx<b[0]+b[2]&&fy>b[1]&&fy<b[1]+b[3]);w.al=(w.al??(hid?0:1))+((hid?0:1)-(w.al??0))*Math.min(1,dt*3);
+  if(w.al<.02)return;
   const x=fx*CW,y=fy*CH;const per=.8+.4*((fy-.3)/.7);
-  person(x,y,(mob?24:20)*per*(CW/1856),w,t)});
+  g.globalAlpha=w.al;person(x,y,(mob?24:20)*per*(CW/1856),w,t);g.globalAlpha=1});
+}
+
+// ---- code-driven motion for rides the film leaves still ----
+function drawStatics(t){
+ const k=SX;
+ // MODI-IN: spinning lime globe + two sweeping beams
+ const gx=1808*k,gy=1068*k,gr=53*k;
+ g.save();g.beginPath();g.arc(gx,gy,gr,0,6.28);g.clip();
+ g.strokeStyle='rgba(200,255,61,.85)';g.lineWidth=1.6;g.shadowColor='#C8FF3D';g.shadowBlur=8;
+ for(let i=0;i<6;i++){const ph=((t*.35+i/6)%1)*Math.PI;const w=Math.abs(Math.cos(ph))*gr;g.globalAlpha=.25+.6*Math.sin(ph);g.beginPath();g.ellipse(gx,gy,w,gr,0,0,6.28);g.stroke()}
+ g.restore();g.globalAlpha=1;
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<2;i++){const a=Math.sin(t*.7+i*Math.PI)*.9+(i?.4:-.4),L=260*k;const x=gx,y=gy-gr;
+  const gr2=g.createLinearGradient(x,y,x+Math.sin(a)*L,y-Math.cos(a)*L);gr2.addColorStop(0,'rgba(200,255,61,.35)');gr2.addColorStop(1,'rgba(200,255,61,0)');
+  g.fillStyle=gr2;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(a-.07)*L,y-Math.cos(a-.07)*L);g.lineTo(x+Math.sin(a+.07)*L,y-Math.cos(a+.07)*L);g.closePath();g.fill()}
+ // LEGA6: drop-tower ring riding up and down the bone tower
+ const ty=(990+125*(1-Math.cos(t*.9)))*k,tx=715*k;
+ const rg=g.createRadialGradient(tx,ty,0,tx,ty,60*k);rg.addColorStop(0,'rgba(61,242,181,.55)');rg.addColorStop(1,'rgba(61,242,181,0)');g.fillStyle=rg;g.fillRect(tx-60*k,ty-60*k,120*k,120*k);
+ g.globalCompositeOperation='source-over';
+ g.strokeStyle='#3DF2B5';g.lineWidth=4*k;g.shadowColor='#3DF2B5';g.shadowBlur=14;g.beginPath();g.ellipse(tx,ty,48*k,13*k,0,0,6.28);g.stroke();
+ for(let i=0;i<10;i++){const a=i/10*6.28+t*.6;g.fillStyle=i%2?'#ECFFF6':'#3DF2B5';g.beginPath();g.arc(tx+Math.cos(a)*48*k,ty+Math.sin(a)*13*k,2.6*k,0,6.28);g.fill()}
+ g.shadowBlur=0;
+ // Ticket booth: crystal ball pulse with orbiting sparks
+ const bx=1260*k,by=1268*k,p=.5+.5*Math.sin(t*2.2);
+ g.globalCompositeOperation='lighter';
+ const cb=g.createRadialGradient(bx,by,0,bx,by,(40+20*p)*k);cb.addColorStop(0,`rgba(255,236,190,${.35+.35*p})`);cb.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=cb;g.beginPath();g.arc(bx,by,(40+20*p)*k,0,6.28);g.fill();
+ for(let i=0;i<5;i++){const a=t*1.6+i*1.256;g.fillStyle='rgba(255,230,170,.9)';g.beginPath();g.arc(bx+Math.cos(a)*36*k,by+Math.sin(a)*12*k-6*k,1.8*k,0,6.28);g.fill()}
+ g.globalCompositeOperation='source-over';
+ // Yochananof: the queue number ticks over
+ const n=String(40+Math.floor(t/2.4)%60).padStart(3,'0');
+ g.fillStyle='#1a0505';g.fillRect(1214*k,478*k,34*k,17*k);
+ g.fillStyle='#FF2A2A';g.shadowColor='#FF2A2A';g.shadowBlur=6;g.font=`700 ${13*k}px "JetBrains Mono",monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,1231*k,487*k);g.shadowBlur=0;g.textAlign='start';
+ g.globalCompositeOperation='lighter';
 }
 const hx={};function hexa(h,a){let c=hx[h];if(!c){const n=parseInt(h.slice(1),16);c=hx[h]=[n>>16,(n>>8)&255,n&255]}return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
 // living video layer (whole park, loops)
