@@ -3,7 +3,7 @@ const IW=2784,IH=1504,R=window.RIDES,ORDER=window.ORDER,PK=window.PARK;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),world=$('world'),camEl=$('cam'),pl=$('pl'),plsh=$('plsh'),jungle=$('jungle'),jv=$('jv');
 const lgl=pl.querySelector('.lgl'),lgr=pl.querySelector('.lgr'),tor=pl.querySelector('.tor');
-const cards={};document.querySelectorAll('.card').forEach(c=>cards[c.dataset.k]=c);
+const cards={};document.querySelectorAll('.pk-card').forEach(c=>cards[c.dataset.k]=c);
 const dockB={};document.querySelectorAll('.dock button').forEach(b=>dockB[b.dataset.k]=b);
 const dinos=[...jungle.querySelectorAll('.dino')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,7 +71,7 @@ function start(){}
 // pointer: click the ground to walk there, click a ride to walk up to it
 function toWorld(cx,cy){const r=stage.getBoundingClientRect();const m=new DOMMatrix(getComputedStyle(world).transform);return [(cx-r.left-m.e)/m.a,(cy-r.top-m.f)/m.d]}
 stage.addEventListener('click',e=>{
- if(e.target.closest('.card,.dock,.jungle,.start,a,button:not(.hot)'))return;
+ if(e.target.closest('.pk-card,.dock,.jungle,.start,a,button:not(.hot)'))return;
  const h=e.target.closest('.hot');if(h){walkTo(h.dataset.k);return}
  const [x,y]=toWorld(e.clientX,e.clientY);[target]=[{x,y}];[target.x,target.y]=inWalk(x,y);targetK=null;
 });
