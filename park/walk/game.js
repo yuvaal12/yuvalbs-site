@@ -63,8 +63,19 @@ function step(dt){
  let best=null,bd=1e9;for(const k in AP){const d=Math.hypot((AP[k].x-me.x),(AP[k].y-me.y)*1.3);if(d<bd){bd=d;best=k}}
  const near=bd<(mob?240:260)?best:null;
  if(near!==active){if(active){cards[active]&&cards[active].classList.remove('on');dockB[active]&&dockB[active].classList.remove('on')}
-  active=near;if(active){cards[active]&&cards[active].classList.add('on');dockB[active]&&dockB[active].classList.add('on')}}
+  active=near;if(active){cards[active]&&cards[active].classList.add('on');dockB[active]&&dockB[active].classList.add('on')}
+  setMgo(active);skUpd()}
 }
+const SK={};document.querySelectorAll('.skt').forEach(i=>SK[i.dataset.k]=i);let hov=null;
+document.querySelectorAll('.hot').forEach(h=>{h.addEventListener('mouseenter',()=>{hov=h.dataset.k;skUpd()});h.addEventListener('mouseleave',()=>{hov=null;skUpd()})});
+function skUpd(){for(const k in SK)SK[k].classList.toggle('on',k===hov||k===active)}
+const mgo=$('mgo');const BC={toro:['#13B5CA','#06202A'],richard:['#C8FF3D','#0E0E0E'],bernie:['#F45A21','#fff'],chaeki:['#2F7A5B','#fff'],elal:['#1F2F86','#fff'],lega6:['#18A37F','#fff'],modi:['#111','#C8FF3D'],yochananof:['#E30613','#fff'],ai:['#FF3DB8','#fff'],logo:['#2D4BFF','#fff']};
+function setMgo(k){
+ if(!k){mgo.hidden=true;return}
+ const r=R[k],lab=k==='ai'?'▶ Watch my intro film':k==='lega6'?'Enter the LEGA6 jungle →':k==='logo'?'About me ↓':'Open '+r.title+' →';
+ mgo.textContent=lab;mgo.href=k==='logo'?'#about':r.href;mgo.dataset.k=k;const c=BC[k]||['#2D4BFF','#fff'];mgo.style.setProperty('--mc',c[0]);mgo.style.setProperty('--mt',c[1]);mgo.hidden=false;
+}
+mgo.addEventListener('click',e=>{const k=mgo.dataset.k;if(k==='ai'||k==='lega6'){e.preventDefault();e.stopPropagation();openRide(k)}});
 function activate(k,arrived){ if(k==='ai'&&arrived){} }
 function walkTo(k){start();const a=AP[k];target={x:a.x,y:a.y};targetK=k;[target.x,target.y]=inWalk(target.x,target.y)}
 function start(){}
@@ -160,7 +171,7 @@ function drawFx(now){
  // ride glows
  Object.values(R).forEach((r,i)=>{const a=.18+.14*Math.sin(t*2+i);const x=r.fx*CW,y=(r.fy+r.h*.45)*CH,rr=r.h*CH*.55;
   const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,hexa(r.c2,a));gr.addColorStop(1,hexa(r.c2,0));g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rr,rr*.38,0,0,6.28);g.fill()});
- drawStatics(t);
+
  // fireworks
  if(!reduce&&t>nextFw){firework();nextFw=t+.5+Math.random()*1.1}
  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx*dt*60;s.y+=s.vy*dt*60;s.vy+=.025*dt*60;s.vx*=.985;s.vy*=.985;s.l-=dt*.55;
