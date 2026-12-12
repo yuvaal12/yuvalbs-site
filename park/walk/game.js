@@ -28,7 +28,7 @@ function applyCam(dt){
  const g=camGoal(),k=reduce?1:1-Math.pow(.0015,dt);
  cam.x+=(g.x-cam.x)*k;cam.y+=(g.y-cam.y)*k;cam.s=Math.exp(Math.log(cam.s)+(Math.log(g.s)-Math.log(cam.s))*k);
  let tx,ty;
- if(!mob){const top=64,s=Math.min(vw/IW,(vh-top)/IH);cam.s=s;tx=(vw-IW*s)/2;ty=top+((vh-top)-IH*s)/2}
+ if(!mob){const top=0,s=Math.min(vw/IW,(vh-top)/IH);cam.s=s;tx=(vw-IW*s)/2;ty=top+((vh-top)-IH*s)/2}
  else{tx=vw/2-cam.x*cam.s;ty=vh/2-cam.y*cam.s;tx=cl(tx,vw-IW*cam.s,0);ty=cl(ty,vh-IH*cam.s,0)}
  world.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${cam.s})`;
  const b=me.moving*(reduce?0:1);
