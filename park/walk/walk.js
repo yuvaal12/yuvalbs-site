@@ -1,6 +1,6 @@
 (()=>{
-const IW=2784,IH=1504,R=window.RIDES,ORDER=window.ORDER;
-const stage=document.getElementById('stage'),world=document.getElementById('world'),walk=document.getElementById('walk');
+const IW=2784,IH=1504,R=window.RIDES,ORDER=window.ORDER,PK=window.PARK;
+const stage=document.getElementById('stage'),world=document.getElementById('world'),camEl=document.getElementById('cam'),walk=document.getElementById('walk');
 const intro=document.getElementById('intro'),prog=document.getElementById('prog'),jungle=document.getElementById('jungle'),jv=document.getElementById('jv');
 const cards=[...document.querySelectorAll('.card')],dots=[...prog.querySelectorAll('button')],dinos=[...jungle.querySelectorAll('.dino')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,7 @@ function build(){
   let s=Math.max(c*1.05,(mob?.42:.6)*vh/(r.h*IH));
   const left=r.fx<.5;
   const ox=mob?.5:(left?.34:.66),oy=mob?.36:.52;
-  const kf={fx:r.fx,fy:r.fy,s,ox,oy};
+  const kf={fx:r.fx,fy:r.fy,s,ox,oy,ride:true,k};
   K.push({t,...kf});stops.push({k,t0:t,t1:t+.55,i});t+=.55;K.push({t,...kf});
   if(k==='lega6'){
    J.a=t+.15;J.b=t+.85;J.c=t+2.1;J.d=t+2.6;
@@ -32,12 +32,26 @@ function build(){
  t+=1.1;K.push({t,...ov});t+=.6;K.push({t,...ov});TOT=t;
  walk.style.height=(TOT*100+100)+'vh';
 }
+let TV=0,BOB=0,ROLL=0;
 function cam(t){
  let i=0;while(i<K.length-2&&K[i+1].t<=t)i++;
- const a=K[i],b=K[i+1];const u=b.t>a.t?ss(cl((t-a.t)/(b.t-a.t),0,1)):0;
+ const a=K[i],b=K[i+1];const raw=b.t>a.t?cl((t-a.t)/(b.t-a.t),0,1):0;const u=ss(raw);
  const L=(x,y)=>x+(y-x)*u;
  let s=Math.exp(L(Math.log(a.s),Math.log(b.s)));
  let fx=L(a.fx,b.fx),fy=L(a.fy,b.fy),ox=L(a.ox,b.ox),oy=L(a.oy,b.oy);
+ const walking=a.ride&&b.ride&&a.k!==b.k;
+ if(walking){
+  // walk along the plaza ring instead of flying straight across
+  const C=PK.rings[0],rx=C.rx*1.25,ry=C.ry*1.25;
+  const pa=Math.atan2((a.fy-C.cy)/ry,(a.fx-C.cx)/rx),pb0=Math.atan2((b.fy-C.cy)/ry,(b.fx-C.cx)/rx);
+  let d=pb0-pa;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  const ra=Math.hypot((a.fx-C.cx)/rx,(a.fy-C.cy)/ry),rb=Math.hypot((b.fx-C.cx)/rx,(b.fy-C.cy)/ry);
+  const ang=pa+d*u,rr=ra+(rb-ra)*u+.12*Math.sin(Math.PI*u);
+  fx=C.cx+Math.cos(ang)*rr*rx;fy=C.cy+Math.sin(ang)*rr*ry;
+  TV=Math.sin(Math.PI*raw);
+  s*=1+.55*TV;ox=.5+(ox-.5)*(1-TV);oy=.5+(oy-.5)*(1-TV)+.06*TV;
+ } else TV=0;
+ BOB=Math.sin(t*46)*TV;ROLL=Math.sin(t*23)*TV;
  let tx=ox*vw-fx*IW*s,ty=oy*vh-fy*IH*s;
  tx=cl(tx,vw-IW*s,0);ty=cl(ty,vh-IH*s,0);
  return {tx,ty,s};
@@ -47,6 +61,8 @@ function progress(){const r=walk.getBoundingClientRect();return cl(-r.top/(r.hei
 function apply(t){
  if(diving)return;
  const c=cam(t);world.style.transform=`translate3d(${c.tx}px,${c.ty}px,0) scale(${c.s})`;
+ camEl.style.transform=reduce?'':`translateY(${BOB*7}px) rotateX(${TV*14}deg) rotateZ(${ROLL*.35}deg)`;
+ fgX=c.tx;
  intro.style.opacity=cl(1-t/.6,0,1);intro.style.visibility=t>.6?'hidden':'visible';
  stage.classList.toggle('over',t<.5||t>TOT-.8);
  prog.style.opacity=(t>.6&&t<TOT-1)?1:0;
@@ -72,7 +88,7 @@ function apply(t){
 }
 function loop(){
  tgt=progress();curT+=(tgt-curT)*(reduce?1:.12);if(Math.abs(tgt-curT)<.0005)curT=tgt;
- apply(curT);drawFx(performance.now());requestAnimationFrame(loop);
+ apply(curT);const nw=performance.now();drawFx(nw);drawFg(nw);requestAnimationFrame(loop);
 }
 function goTo(t){const r=walk.getBoundingClientRect();const y=scrollY+r.top+(t/TOT)*(r.height-vh);scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 dots.forEach((d,i)=>d.addEventListener('click',()=>goTo((stops[i].t0+stops[i].t1)/2)));
@@ -174,7 +190,25 @@ function drawFx(now){
   const x=fx*CW,y=fy*CH;const per=.8+.4*((fy-.3)/.7);
   person(x,y,(mob?24:20)*per*(CW/1856),w,t)});
 }
+// foreground: lamps, trees and passers-by sliding past while walking
+const fg=document.getElementById('fg'),fgc=fg.getContext('2d');let fgX=0;
+const FGI=[];for(let i=0;i<14;i++)FGI.push({x:i*260+Math.random()*120,t:i%3,c:P[i%P.length],h:.5+Math.random()*.4});
+function drawFg(now){
+ const w=fg.width=fg.clientWidth,h=fg.height=fg.clientHeight;if(!w)return;
+ fgc.clearRect(0,0,w,h);if(TV<.02||reduce)return;
+ fgc.globalAlpha=Math.min(1,TV*1.4);const span=14*260;
+ FGI.forEach(o=>{let x=((o.x+fgX*1.9)%span+span)%span-260;x=x*w/1600*1.2;
+  fgc.filter='blur(6px)';
+  if(o.t===0){fgc.fillStyle='#0a0614';fgc.fillRect(x,h*(1-o.h*.9),14,h);fgc.fillStyle=o.c;fgc.shadowColor=o.c;fgc.shadowBlur=40;fgc.beginPath();fgc.arc(x+7,h*(1-o.h*.9),16,0,6.28);fgc.fill();fgc.shadowBlur=0}
+  else if(o.t===1){fgc.fillStyle='#07040f';fgc.beginPath();fgc.ellipse(x,h*1.02,170,h*o.h*.55,0,0,6.28);fgc.fill()}
+  else{fgc.fillStyle='#0b0718';const ph=Math.sin(now/180+o.x);fgc.beginPath();fgc.arc(x,h*(1-o.h*.62),22,0,6.28);fgc.fill();fgc.fillRect(x-28,h*(1-o.h*.62)+20,56,h);
+   fgc.strokeStyle='rgba(11,7,24,1)';fgc.lineWidth=18;fgc.beginPath();fgc.moveTo(x-10,h*.98);fgc.lineTo(x-10-ph*14,h*1.1);fgc.stroke()}
+ });fgc.filter='none';fgc.globalAlpha=1;
+}
 const hx={};function hexa(h,a){let c=hx[h];if(!c){const n=parseInt(h.slice(1),16);c=hx[h]=[n>>16,(n>>8)&255,n&255]}return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
+// living video layer (whole park, loops)
+const hv=document.getElementById('hv');
+if(hv&&!reduce&&window.PARK_VIDEO){hv.src=innerWidth<760?'/park/walk/hero_m.mp4':'/park/walk/hero.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'));hv.play().catch(()=>{});}
 // boot
 build();
 const bg=document.getElementById('bg');
