@@ -106,7 +106,7 @@ const cv=document.getElementById('fx'),g=cv.getContext('2d'),CW=cv.width,CH=cv.h
 const P=['#FF3DB8','#36E4FF','#FFC23D','#B26BFF','#7CFF5B','#FF6A3D'];
 const F=window.PARK;// plaza + sky + beams
 const HR=Object.values(R).map(r=>r.hot);
-let tw=[],walkers=[],sparks=[],nextFw=0;
+let drops=[],tw=[],walkers=[],sparks=[],nextFw=0;
 function initTw(){
  const img=document.getElementById('bg');const w=232,h=125;
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
@@ -160,6 +160,11 @@ function drawFx(now){
   if(s.l<=0){sparks.splice(i,1);continue}
   g.fillStyle=hexa(s.c,s.l);g.beginPath();g.arc(s.x,s.y,2.2*s.l+.6,0,6.28);g.fill();
   g.fillStyle=hexa(s.c,s.l*.25);g.beginPath();g.arc(s.x,s.y,7*s.l,0,6.28);g.fill()}
+ // fountain spray
+ const FL=R.logo;if(FL&&!reduce){const bx=FL.fx*CW,byy=(FL.fy+FL.h*.2)*CH,rx=FL.h*CH*.42,ry=rx*.32;
+  for(let i=0;i<4;i++){const a=Math.random()*6.28;drops.push({x:bx+Math.cos(a)*rx,y:byy+Math.sin(a)*ry,vx:-Math.cos(a)*.35,vy:-(2.2+Math.random()*1.2),l:1,c:Math.random()<.5?'#9FF8FF':'#E59BFF'})}}
+ for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.x+=d.vx*dt*60;d.y+=d.vy*dt*60;d.vy+=.09*dt*60;d.l-=dt*.9;if(d.l<=0){drops.splice(i,1);continue}
+  g.fillStyle=hexa(d.c,d.l*.8);g.beginPath();g.arc(d.x,d.y,1.6,0,6.28);g.fill()}
  g.globalCompositeOperation='source-over';
  // people
  walkers.sort((a,b)=>Math.sin(a.a)-Math.sin(b.a));
