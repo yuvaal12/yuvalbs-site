@@ -1,7 +1,8 @@
 (()=>{
 const IW=2784,IH=1504,R=window.RIDES,ORDER=window.ORDER,PK=window.PARK;
 const $=id=>document.getElementById(id);
-const stage=$('stage'),world=$('world'),camEl=$('cam'),pl=$('pl'),plsh=$('plsh'),startEl=$('start'),jungle=$('jungle'),jv=$('jv');
+const stage=$('stage'),world=$('world'),camEl=$('cam'),pl=$('pl'),plsh=$('plsh'),jungle=$('jungle'),jv=$('jv');
+const lgl=pl.querySelector('.lgl'),lgr=pl.querySelector('.lgr'),tor=pl.querySelector('.tor');
 const cards={};document.querySelectorAll('.card').forEach(c=>cards[c.dataset.k]=c);
 const dockB={};document.querySelectorAll('.dock button').forEach(b=>dockB[b.dataset.k]=b);
 const dinos=[...jungle.querySelectorAll('.dino')];
@@ -13,16 +14,15 @@ const cover=()=>Math.max(vw/IW,vh/IH);
 const AP={};for(const k in R){const r=R[k];AP[k]={x:r.fx*IW,y:(r.hot[1]+r.hot[3])*IH+(k==='logo'?40:30)}}
 const PC={x:1417,y:955,rx:980,ry:505};
 const FB={x:R.logo.fx*IW,y:(R.logo.hot[1]+R.logo.hot[3])*IH-95,rx:270,ry:118};
-const P0={x:AP.ai.x+150,y:Math.min(AP.ai.y+10,1450)};
+const P0={x:1540,y:1420};
 const me={x:P0.x,y:P0.y,dir:1,moving:0,phase:0};
-let target=null,targetK=null,started=false,overlay=null,active=null;
+let target=null,targetK=null,started=true,overlay=null,active=null;
+document.getElementById('park').classList.add('live');
 const keys={};
 // camera
 const cam={x:IW/2,y:IH/2,s:cover()};
 function camGoal(){
- if(!started)return {x:IW/2,y:IH/2,s:cover()};
- const z=cover()*(mob?1.75:1.9);
- return {x:me.x,y:me.y-(mob?120:90),s:z};
+ return {x:me.x,y:me.y-60,s:cover()};
 }
 function applyCam(dt){
  const g=camGoal(),k=reduce?1:1-Math.pow(.0015,dt);
@@ -31,7 +31,7 @@ function applyCam(dt){
  tx=cl(tx,vw-IW*cam.s,0);ty=cl(ty,vh-IH*cam.s,0);
  world.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${cam.s})`;
  const b=me.moving*(reduce?0:1);
- camEl.style.transform=`translateY(${Math.sin(me.phase*2)*2.5*b}px) rotateX(${4*b}deg)`;
+ 
 }
 function inWalk(x,y){
  // keep inside the plaza, outside the fountain basin
@@ -49,15 +49,16 @@ function step(dt){
  const sp=(mob?330:380);const n=Math.hypot(vx,vy)||1;
  if(vx||vy){const [nx,ny]=inWalk(me.x+vx/n*sp*dt,me.y+vy/n*sp*dt*.9);
   if(target&&Math.hypot(nx-me.x,ny-me.y)<.05){target=null}
-  me.x=nx;me.y=ny;me.moving=Math.min(1,me.moving+dt*6);me.phase+=dt*11;if(Math.abs(vx)>.15)me.dir=vx<0?-1:1}
+  me.x=nx;me.y=ny;me.moving=Math.min(1,me.moving+dt*6);me.phase+=dt*9.5;if(Math.abs(vx)>.15)me.dir=vx<0?-1:1}
  else me.moving=Math.max(0,me.moving-dt*6);
- // draw player: perspective scale by depth
- const per=.78+.42*((me.y-450)/1050);const h=210*per;
- pl.style.width=(h*0.34)+'px';
- pl.style.left=(me.x-h*0.17)+'px';pl.style.top=(me.y-h)+'px';
- const bob=reduce?0:Math.abs(Math.sin(me.phase))*7*me.moving,tilt=reduce?0:Math.sin(me.phase)*3*me.moving;
- pl.style.transform=`translateY(${-bob}px) rotate(${tilt}deg) scaleX(${me.dir})`;
- plsh.style.left=(me.x-45*per)+'px';plsh.style.top=(me.y-11*per)+'px';plsh.style.transform=`scale(${per})`;
+ // draw player: perspective scale by depth, legs swing, body bobs
+ const per=.8+.4*((me.y-450)/1050);const h=(mob?230:200)*per,w=h*335/988;
+ pl.style.width=w+'px';pl.style.left=(me.x-w/2)+'px';pl.style.top=(me.y-h)+'px';
+ const m=reduce?0:me.moving,sw=Math.sin(me.phase)*24*m;
+ lgl.style.transform=`rotate(${sw}deg)`;lgr.style.transform=`rotate(${-sw}deg)`;
+ tor.style.transform=`translateY(${-Math.abs(Math.cos(me.phase))*2.2*m}%) rotate(${Math.sin(me.phase)*1.5*m}deg)`;
+ pl.style.transform=`scaleX(${me.dir}) rotate(${me.dir*3*m}deg)`;
+ plsh.style.left=(me.x-45*per)+'px';plsh.style.top=(me.y-11*per)+'px';plsh.style.transform=`scale(${per*(1-.12*Math.abs(Math.cos(me.phase))*m)})`;
  // nearest ride
  let best=null,bd=1e9;for(const k in AP){const d=Math.hypot((AP[k].x-me.x),(AP[k].y-me.y)*1.3);if(d<bd){bd=d;best=k}}
  const near=bd<(mob?240:260)?best:null;
@@ -66,14 +67,12 @@ function step(dt){
 }
 function activate(k,arrived){ if(k==='ai'&&arrived){} }
 function walkTo(k){start();const a=AP[k];target={x:a.x,y:a.y};targetK=k;[target.x,target.y]=inWalk(target.x,target.y)}
-function start(){if(started)return;started=true;startEl.classList.add('off');document.getElementById('park').classList.add('live');stage.focus({preventScroll:true})}
-$('go').addEventListener('click',()=>{start()});
+function start(){}
 // pointer: click the ground to walk there, click a ride to walk up to it
 function toWorld(cx,cy){const r=stage.getBoundingClientRect();const m=new DOMMatrix(getComputedStyle(world).transform);return [(cx-r.left-m.e)/m.a,(cy-r.top-m.f)/m.d]}
 stage.addEventListener('click',e=>{
  if(e.target.closest('.card,.dock,.jungle,.start,a,button:not(.hot)'))return;
  const h=e.target.closest('.hot');if(h){walkTo(h.dataset.k);return}
- if(!started){start();return}
  const [x,y]=toWorld(e.clientX,e.clientY);[target]=[{x,y}];[target.x,target.y]=inWalk(x,y);targetK=null;
 });
 Object.entries(dockB).forEach(([k,b])=>b.addEventListener('click',e=>{e.stopPropagation();walkTo(k)}));
