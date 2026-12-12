@@ -1,5 +1,5 @@
 (()=>{
-const IW=2784,IH=1504,R=window.RIDES,ORDER=window.ORDER;
+const IW=2752,IH=1536,R=window.RIDES,ORDER=window.ORDER;
 const stage=document.getElementById('stage'),world=document.getElementById('world'),walk=document.getElementById('walk');
 const intro=document.getElementById('intro'),prog=document.getElementById('prog'),jungle=document.getElementById('jungle'),jv=document.getElementById('jv');
 const cards=[...document.querySelectorAll('.card')],dots=[...prog.querySelectorAll('button')],dinos=[...jungle.querySelectorAll('.dino')];
