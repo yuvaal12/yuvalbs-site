@@ -349,7 +349,7 @@ h1,.foot-h,.next b,.card-t h3,.cs h2,.sec-h h2,.lead-g h3,.more-i b,.guide h3,.g
   .c-toro{left:36%;right:auto;bottom:2%;height:74%}
   .c-butler{right:3%;bottom:4%;height:94%}
   .char .tag{display:none}
-  .filmband{grid-template-columns:1fr;gap:24px}
+  .filmband{grid-template-columns:minmax(0,1fr);gap:24px}
 }
 @media (prefers-reduced-motion:reduce){.char-in{animation:none}}
 .spec .char{outline:1px dashed var(--accent);outline-offset:4px}

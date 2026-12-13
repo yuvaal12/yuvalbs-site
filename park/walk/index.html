@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/work/w.css?v=18">
+<link rel="stylesheet" href="/work/w.css?v=19">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,50;1,9..144,400..700,50&family=JetBrains+Mono:wght@400;500&family=Jost:wght@600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E8%8C%B6&display=swap">
 <link rel="preload" as="image" href="/park/walk/park.webp">
@@ -122,7 +122,7 @@
 <section class="wrap filmband"><div class="bulbs" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i></div>
 <div class="fb-t r"><span class="mono">Intro · 50 sec</span><h2>Meet me in fifty seconds.</h2><p>A short film I wrote, generated, edited and voiced myself. Each scene switches art style, the way my work does.</p></div>
 <figure class="film r" id="film">
-<video id="filmv" src="/work/film_loop.mp4" poster="/work/film_poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Intro film preview"></video>
+<video id="filmv" src="/work/film_loop_he.mp4" poster="/work/film_poster_he.jpg" muted loop playsinline autoplay preload="auto" aria-label="Intro film preview"></video>
 <button class="film-play" id="filmb" type="button" data-cur="Play" aria-label="Play my 50-second intro with sound"><span class="fp-btn"><svg class="fp-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="fpc" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#fpc" textLength="292">PLAY INTRO · SOUND ON · 0:50 · </textPath></text></svg><span class="fp-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></span></button>
 <figcaption class="mono">Self-made film · AI image &amp; video, script, edit and voice</figcaption>
 </figure>
@@ -240,7 +240,7 @@ document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');
 document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
 if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
-if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en6.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
 if(fv&&fb)fv.addEventListener('ended',()=>{fb.hidden=false;fv.controls=false});})();
 </script>
 <script>

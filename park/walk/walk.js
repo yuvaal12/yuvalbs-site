@@ -104,7 +104,7 @@ function openIntro(){
  const fx=r.sx,fy=r.sy;
  world.style.transform=`translate3d(${vw/2-fx*IW*s}px,${vh/2-fy*IH*s}px,0) scale(${s})`;
  setTimeout(()=>{
-  sv.src=(innerWidth<innerHeight)?'/a/hero_v_en.mp4':'/a/hero_en.mp4';sv.muted=true;snd.textContent='Sound on';
+  sv.src=(innerWidth<innerHeight)?'/a/hero_v.mp4':'/a/hero.mp4';sv.muted=true;snd.textContent='Sound on';
   scr.classList.add('on');sv.play().catch(()=>{});document.getElementById('sx').focus();
  },reduce?0:650);
 }

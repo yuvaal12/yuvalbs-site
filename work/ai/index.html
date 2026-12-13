@@ -5,7 +5,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/work/w.css?v=18">
+<link rel="stylesheet" href="/work/w.css?v=19">
 <link rel="stylesheet" href="/park/brand.css?v=7">
 <script src="/park/brand.js?v=7" defer></script>
 </head><body>
@@ -25,7 +25,7 @@
 <div class="ai-g"><div class="ai-i r"><div class="ai-m"><img src="/a/mk_swiss.webp" alt="Concept" loading="lazy" decoding="async"></div>
 <span class="mono">01 · Midjourney · Flux</span><h3>Concept</h3><p>Moodboards and directions in minutes, so the team argues about ideas, not about blank pages.</p></div><div class="ai-i r"><div class="ai-m"><img src="/n/x_toro_sheet.webp" alt="Character" loading="lazy" decoding="async"></div>
 <span class="mono">02 · Midjourney · Flux · Photoshop</span><h3>Character</h3><p>A mascot designed once as a pose sheet, then reused across product, site and ads.</p></div><div class="ai-i r"><div class="ai-m"><video src="/v/lg7_higgsfield.mp4" poster="/w/tv_barber.webp" muted loop playsinline preload="none" data-auto></video></div>
-<span class="mono">03 · Kling · Runway · Higgsfield</span><h3>Motion</h3><p>Short films and product videos from stills, directed shot by shot.</p></div><div class="ai-i r"><div class="ai-m"><video src="/v/lg7_elevenlabs.mp4" poster="/work/film_poster.jpg" muted loop playsinline preload="none" data-auto></video></div>
+<span class="mono">03 · Kling · Runway · Higgsfield</span><h3>Motion</h3><p>Short films and product videos from stills, directed shot by shot.</p></div><div class="ai-i r"><div class="ai-m"><video src="/v/lg7_elevenlabs.mp4" poster="/work/film_poster_he.jpg" muted loop playsinline preload="none" data-auto></video></div>
 <span class="mono">04 · ElevenLabs</span><h3>Voice</h3><p>Narration in Hebrew and English that sounds like a person, not a narrator.</p></div><div class="ai-i r"><div class="ai-m"><video src="/v/lg7_claude.mp4" poster="/n/lg7_hero.webp" muted loop playsinline preload="none" data-auto></video></div>
 <span class="mono">05 · Claude · Cursor · Copilot</span><h3>Code</h3><p>Sites and products shipped with AI pair-programming, then reviewed line by line.</p></div><div class="ai-i r"><div class="ai-m"><video src="/v/lg7_gemini.mp4" poster="/n/lg7_studio.webp" muted loop playsinline preload="none" data-auto></video></div>
 <span class="mono">06 · Gemini · Claude</span><h3>Research</h3><p>Faster desk research and copy drafts, always checked against real sources.</p></div></div>
@@ -61,7 +61,7 @@ document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');
 document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
 if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
-if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en6.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
 if(fv&&fb)fv.addEventListener('ended',()=>{fb.hidden=false;fv.controls=false});})();
 </script>
 <script>

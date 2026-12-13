@@ -5,7 +5,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/work/w.css?v=18">
+<link rel="stylesheet" href="/work/w.css?v=19">
 <link rel="stylesheet" href="/park/brand.css?v=7">
 <script src="/park/brand.js?v=7" defer></script>
 </head><body>
@@ -21,7 +21,7 @@
 <a class="back mono" href="/">← Home</a>
 <h1 class="r">Lab</h1>
 <p class="lede r">Experiments outside client briefs: films, characters, packaging and style studies. This is where I try new AI tools before they reach real work.</p>
-<div class="lab-g"><div class="lab-i r"><div class="lab-m"><video src="/a/hero_en.mp4" poster="/work/film_poster.jpg" muted loop playsinline preload="none" controls></video></div><h3>Intro film</h3><p>A 50-second self-introduction: script, AI image and video, edit, music and voice. Each scene switches art style, from 3D clay to Art Deco to synthwave.</p></div><div class="lab-i r"><div class="lab-m"><video src="/v/toro_sheet.mp4" poster="/n/x_toro_sheet.webp" muted loop playsinline preload="none" controls></video></div><h3>TORO character</h3><p>A 3D mascot built as a pose sheet, then animated for the product, the site and ads.</p></div><div class="lab-i r"><div class="lab-m"><video src="/v/jak_pack.mp4" poster="/n/x_jak_grid.webp" muted loop playsinline preload="none" controls></video></div><h3>Jakamiro packaging</h3><p>Packaging exploration, from flat design to animated product shots.</p></div><div class="lab-i r"><div class="lab-m"><img src="/a/mk_swiss.webp" alt="One layout, many languages" loading="lazy" decoding="async"></div><h3>One layout, many languages</h3><p>The same content pushed through different visual styles: Swiss, pop, pixel, deco and synthwave.</p></div></div>
+<div class="lab-g"><div class="lab-i r"><div class="lab-m"><video src="/a/hero.mp4" poster="/work/film_poster_he.jpg" muted loop playsinline preload="none" controls></video></div><h3>Intro film</h3><p>A 50-second self-introduction: script, AI image and video, edit, music and voice. Each scene switches art style, from 3D clay to Art Deco to synthwave.</p></div><div class="lab-i r"><div class="lab-m"><video src="/v/toro_sheet.mp4" poster="/n/x_toro_sheet.webp" muted loop playsinline preload="none" controls></video></div><h3>TORO character</h3><p>A 3D mascot built as a pose sheet, then animated for the product, the site and ads.</p></div><div class="lab-i r"><div class="lab-m"><video src="/v/jak_pack.mp4" poster="/n/x_jak_grid.webp" muted loop playsinline preload="none" controls></video></div><h3>Jakamiro packaging</h3><p>Packaging exploration, from flat design to animated product shots.</p></div><div class="lab-i r"><div class="lab-m"><img src="/a/mk_swiss.webp" alt="One layout, many languages" loading="lazy" decoding="async"></div><h3>One layout, many languages</h3><p>The same content pushed through different visual styles: Swiss, pop, pixel, deco and synthwave.</p></div></div>
 <div class="g-six r"><div><img src="/a/mk_swiss.webp" alt="swiss" loading="lazy" decoding="async"></div><div><img src="/a/mk_pop.webp" alt="pop" loading="lazy" decoding="async"></div><div><img src="/a/mk_pixel.webp" alt="pixel" loading="lazy" decoding="async"></div><div><img src="/a/mk_deco.webp" alt="deco" loading="lazy" decoding="async"></div><div><img src="/a/mk_synth.webp" alt="synth" loading="lazy" decoding="async"></div><div><img src="/a/mk_sketch.webp" alt="sketch" loading="lazy" decoding="async"></div></div>
 <a class="next r" href="/" ><span class="mono">The full playground (Hebrew)</span><b>Visit the original site →</b></a>
 </article></main>
@@ -49,7 +49,7 @@ document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');
 document.querySelectorAll('.reels video').forEach(v=>{if(rm)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.4});o.observe(v)});
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmb');
 if(fv&&rm){fv.removeAttribute('autoplay');fv.pause()}
-if(fb)fb.addEventListener('click',()=>{fv.src='/work/intro_en6.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
+if(fb)fb.addEventListener('click',()=>{fv.src='/a/hero.mp4';fv.loop=false;fv.muted=false;fv.controls=true;fv.currentTime=0;fv.play().catch(()=>{});fb.hidden=true;document.getElementById('film').classList.add('on')});
 if(fv&&fb)fv.addEventListener('ended',()=>{fb.hidden=false;fv.controls=false});})();
 </script>
 <script>

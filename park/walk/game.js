@@ -114,7 +114,7 @@ addEventListener('pointermove',e=>{if(overlay!=='jungle')return;const px=e.clien
 const scr=$('screen'),sv=$('sv'),snd=$('snd');
 function openIntro(){
  overlay='intro';
- sv.src=(innerWidth<innerHeight)?'/a/hero_v_en.mp4':'/a/hero_en.mp4';sv.muted=true;snd.textContent='Sound on';
+ sv.src=(innerWidth<innerHeight)?'/a/hero_v.mp4':'/a/hero.mp4';sv.muted=true;snd.textContent='Sound on';
  scr.classList.add('on');sv.play().catch(()=>{});$('sx').focus();
 }
 function closeIntro(){scr.classList.remove('on');sv.pause();overlay=null;stage.focus({preventScroll:true})}
