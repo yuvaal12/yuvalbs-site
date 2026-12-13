@@ -11,8 +11,8 @@ const W=[
  ['/work/modi-in/','modi','MODI-IN','Logo & website · Business intelligence','/n/mo_hero.webp','Logo, website and development for an OSINT and business-intelligence firm: raw data turning into an answer.'],
  ['/work/campaign/','','Eli Dukorsky','Campaign · Municipal election','/n/dk2m_bus.webp','A mayoral campaign for Kiryat Bialik: one visual language across billboards, buses, social, a landing page and merchandise.']];
 const hdr=document.querySelector('header.nav,.nav');const link=hdr&&hdr.querySelector('#mnav a[href="/#work"]');
-if(!hdr||!link||!matchMedia('(hover:hover) and (min-width:961px)').matches)return;
-const css=`.mm{position:absolute;left:50%;top:calc(100% + 6px);width:min(1080px,calc(100vw - 48px));transform:translate(-50%,-8px);opacity:0;visibility:hidden;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;z-index:30;background:#fff;color:#141414;border:1px solid #E4E1D8;border-radius:22px;box-shadow:0 30px 80px -30px rgba(20,20,20,.35);overflow:hidden;font-size:15px}
+if(!hdr||!link)return;const wide=()=>innerWidth>760;
+const css=`.mm{position:absolute;left:50%;top:calc(100% + 6px);width:min(1080px,calc(100vw - 32px));transform:translate(-50%,-8px);opacity:0;visibility:hidden;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;z-index:30;background:#fff;color:#141414;border:1px solid #E4E1D8;border-radius:22px;box-shadow:0 30px 80px -30px rgba(20,20,20,.35);overflow:hidden;font-size:15px}
 .mm.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .mm-b{display:flex;justify-content:space-between;padding:14px 22px 0}.mm-b i{width:6px;height:6px;border-radius:50%;background:#E4E1D8;transition:background .3s calc(var(--i)*25ms),box-shadow .3s calc(var(--i)*25ms)}
 .mm.on .mm-b i{background:var(--bc);box-shadow:0 0 8px var(--bc)}
@@ -28,7 +28,7 @@ const css=`.mm{position:absolute;left:50%;top:calc(100% + 6px);width:min(1080px,
 .mm-p .im{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#F3F2EE}
 .mm-p .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:opacity .25s}
 .mm-p h4{margin:0;font-size:20px;line-height:1.2}.mm-p p{margin:0;color:#4A4945;line-height:1.5}
-.mm-f{display:flex;justify-content:space-between;gap:16px;padding:14px 22px;border-top:1px solid #ECE9E1;font:13px var(--mono,ui-monospace,monospace)}
+.mm-l .k{display:block}@media (max-width:1000px){.mm-l .k{display:none}.mm-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.mm-f{display:flex;justify-content:space-between;gap:16px;padding:14px 22px;border-top:1px solid #ECE9E1;font:13px var(--mono,ui-monospace,monospace)}
 .mm-f a{color:#141414;text-decoration:none}.mm-f a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.mm,.mm.on,.mm-b i,.mm-l .ic img{transition:none}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -45,7 +45,7 @@ const show=i=>{const w=W[i];as.forEach(a=>a.classList.toggle('mm-on',+a.dataset.
 const here=W.findIndex(w=>location.pathname.startsWith(w[0]));show(here<0?0:here);
 as.forEach(a=>{a.addEventListener('mouseenter',()=>show(+a.dataset.i));a.addEventListener('focus',()=>show(+a.dataset.i))});
 link.setAttribute('aria-haspopup','true');link.setAttribute('aria-expanded','false');link.setAttribute('aria-controls','megawork');
-let t;const open=()=>{clearTimeout(t);mm.classList.add('on');link.setAttribute('aria-expanded','true')},close=()=>{t=setTimeout(()=>{mm.classList.remove('on');link.setAttribute('aria-expanded','false')},160)};
+let t;const open=()=>{if(!wide())return;clearTimeout(t);mm.classList.add('on');link.setAttribute('aria-expanded','true')},close=()=>{t=setTimeout(()=>{mm.classList.remove('on');link.setAttribute('aria-expanded','false')},160)};
 [link,mm].forEach(e=>{e.addEventListener('mouseenter',open);e.addEventListener('mouseleave',close)});
 link.addEventListener('focus',open);mm.addEventListener('focusout',e=>{if(!mm.contains(e.relatedTarget)&&e.relatedTarget!==link)close()});
 link.addEventListener('blur',e=>{if(!mm.contains(e.relatedTarget))close()});
