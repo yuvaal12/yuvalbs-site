@@ -55,7 +55,7 @@ $$('[data-demo]').forEach(el=>{let on=false;new IntersectionObserver(e=>{if(e[0]
 
 /* terminal */
 const tpre=$('#tpre');let term=()=>{};
-if(tpre){const TL=[['p','$ '],['w','lega6 new toro --stack react,node'],['','\n'],['ok','✓ '],['','auth · payments · whatsapp-bot\n\n'],['p','$ '],['w','lega6 ai attach --agent booking'],['','\n'],['ok','✓ '],['','agent online · hebrew + english\n\n'],['p','$ '],['w','lega6 test'],['','\n'],['ok','✓ '],['','all tests passed\n\n'],['p','$ '],['w','lega6 deploy --prod'],['','\n'],['ok','▲ '],['w','live → toro.lega6.com'],['','\n']];
+if(tpre){const TL=[['p','$ '],['w','lega6 new toro --stack react,node'],['','\n'],['ok','✓ '],['','auth · payments · whatsapp-bot\n\n'],['p','$ '],['w','lega6 ai attach --agent booking'],['','\n'],['ok','✓ '],['','agent online · hebrew + english\n\n'],['p','$ '],['w','lega6 test'],['','\n'],['ok','✓ '],['','all tests passed\n\n'],['p','$ '],['w','lega6 deploy --prod'],['','\n'],['ok','▲ '],['w','preview → yuvalbs.com/toro'],['','\n']];
   const TOT=TL.reduce((a,b)=>a+b[1].length,0);term=p=>{let n=Math.round(TOT*p),h='';for(const [c,t] of TL){if(n<=0)break;const s=t.slice(0,n);n-=s.length;h+=c?`<span class="${c}">${s}</span>`:s}tpre.innerHTML=h+'<span class="caret"></span>'};term(RM?1:0)}
 
 /* calendar cells for the morph */
